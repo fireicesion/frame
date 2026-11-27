@@ -26,7 +26,7 @@ pub(super) fn video_filter_spec(
     match target {
         VideoFilterRangeTarget::Brightness => video_spec(
             target,
-            "Brightness",
+            "亮度",
             enabled,
             available,
             value,
@@ -36,11 +36,11 @@ pub(super) fn video_filter_spec(
             "%",
         ),
         VideoFilterRangeTarget::Contrast => video_spec(
-            target, "Contrast", enabled, available, value, 100, 0, 200, "%",
+            target, "对比度", enabled, available, value, 100, 0, 200, "%",
         ),
         VideoFilterRangeTarget::Saturation => video_spec(
             target,
-            "Saturation",
+            "饱和度",
             enabled,
             available,
             value,
@@ -50,14 +50,14 @@ pub(super) fn video_filter_spec(
             "%",
         ),
         VideoFilterRangeTarget::Gamma => video_spec(
-            target, "Gamma", enabled, available, value, 100, 10, 300, "%",
+            target, "伽马", enabled, available, value, 100, 10, 300, "%",
         ),
         VideoFilterRangeTarget::Hue => video_spec(
-            target, "Hue", enabled, available, value, 0, -180, 180, " deg",
+            target, "色相", enabled, available, value, 0, -180, 180, " deg",
         ),
         VideoFilterRangeTarget::Temperature => video_spec(
             target,
-            "Temperature",
+            "色温",
             enabled,
             available,
             value,
@@ -67,11 +67,11 @@ pub(super) fn video_filter_spec(
             " K",
         ),
         VideoFilterRangeTarget::Sharpen => video_spec(
-            target, "Sharpen", enabled, available, value, 25, 0, 100, "%",
+            target, "锐化", enabled, available, value, 25, 0, 100, "%",
         ),
         VideoFilterRangeTarget::GaussianBlur => video_spec(
             target,
-            "Gaussian Blur",
+            "高斯模糊",
             enabled,
             available,
             value,
@@ -81,10 +81,10 @@ pub(super) fn video_filter_spec(
             "%",
         ),
         VideoFilterRangeTarget::Deband => {
-            video_spec(target, "Deband", enabled, available, value, 25, 0, 100, "%")
+            video_spec(target, "去色带", enabled, available, value, 25, 0, 100, "%")
         }
         VideoFilterRangeTarget::Vignette => video_spec(
-            target, "Vignette", enabled, available, value, 35, 0, 100, "%",
+            target, "暗角", enabled, available, value, 35, 0, 100, "%",
         ),
     }
 }
@@ -203,16 +203,16 @@ pub(super) const fn video_handle_id(target: VideoFilterRangeTarget) -> &'static 
 
 pub(super) const fn video_slider_label(target: VideoFilterRangeTarget) -> &'static str {
     match target {
-        VideoFilterRangeTarget::Brightness => "Brightness",
-        VideoFilterRangeTarget::Contrast => "Contrast",
-        VideoFilterRangeTarget::Saturation => "Saturation",
-        VideoFilterRangeTarget::Gamma => "Gamma",
-        VideoFilterRangeTarget::Hue => "Hue",
-        VideoFilterRangeTarget::Temperature => "Temperature",
-        VideoFilterRangeTarget::Sharpen => "Sharpen",
-        VideoFilterRangeTarget::GaussianBlur => "Gaussian blur",
-        VideoFilterRangeTarget::Deband => "Deband",
-        VideoFilterRangeTarget::Vignette => "Vignette",
+        VideoFilterRangeTarget::Brightness => "亮度",
+        VideoFilterRangeTarget::Contrast => "对比度",
+        VideoFilterRangeTarget::Saturation => "饱和度",
+        VideoFilterRangeTarget::Gamma => "伽马",
+        VideoFilterRangeTarget::Hue => "色相",
+        VideoFilterRangeTarget::Temperature => "色温",
+        VideoFilterRangeTarget::Sharpen => "锐化",
+        VideoFilterRangeTarget::GaussianBlur => "高斯模糊",
+        VideoFilterRangeTarget::Deband => "去色带",
+        VideoFilterRangeTarget::Vignette => "暗角",
     }
 }
 

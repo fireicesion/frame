@@ -37,7 +37,7 @@ pub(in crate::app) fn preview_overlay_controls(
             preview_overlay_icon_button_with_focus(
                 "replace",
                 assets::ICON_FILE_IMAGE,
-                "Replace overlay image",
+                "替换叠加图像",
                 ButtonVariant::Ghost,
                 enabled,
                 focuses.first,
@@ -66,7 +66,7 @@ pub(in crate::app) fn preview_overlay_controls(
             frame_icon_button(
                 "preview-overlay-remove",
                 assets::ICON_TRASH,
-                "Remove overlay",
+                "移除叠加",
                 FrameIconButtonVariant::DestructiveGhost,
                 enabled,
                 FrameIconButtonSize {
@@ -88,7 +88,7 @@ pub(in crate::app) fn preview_overlay_controls(
             preview_overlay_icon_button_with_focus(
                 "done",
                 assets::ICON_CHECK,
-                "Done editing overlay",
+                "完成叠加编辑",
                 ButtonVariant::Primary,
                 enabled,
                 focuses.last,

@@ -40,7 +40,7 @@ pub(in crate::app) fn settings_video_filters_tab(
             cx,
         ))
         .child(
-            settings_field("Color Adjustments", palette)
+            settings_field("颜色调整", palette)
                 .child(settings_video_filter_range_field(
                     video_filter_spec(
                         VideoFilterRangeTarget::Brightness,
@@ -91,7 +91,7 @@ pub(in crate::app) fn settings_video_filters_tab(
                 )),
         )
         .child(
-            settings_field("Tone", palette)
+            settings_field("色调", palette)
                 .child(settings_video_filter_range_field(
                     video_filter_spec(
                         VideoFilterRangeTarget::Hue,
@@ -118,7 +118,7 @@ pub(in crate::app) fn settings_video_filters_tab(
                 )),
         )
         .child(
-            settings_field("Detail", palette)
+            settings_field("细节", palette)
                 .child(settings_video_filter_range_field(
                     video_filter_spec(
                         VideoFilterRangeTarget::Sharpen,
@@ -145,7 +145,7 @@ pub(in crate::app) fn settings_video_filters_tab(
                 )),
         )
         .child(
-            settings_field("Cleanup", palette)
+            settings_field("清理中", palette)
                 .child(settings_video_denoise_control(
                     filters.denoise_enabled,
                     filters.denoise_strength,
@@ -168,7 +168,7 @@ pub(in crate::app) fn settings_video_filters_tab(
                 )),
         )
         .child(
-            settings_field("Style", palette)
+            settings_field("风格", palette)
                 .child(settings_video_filter_range_field(
                     video_filter_spec(
                         VideoFilterRangeTarget::Vignette,
@@ -191,7 +191,7 @@ pub(in crate::app) fn settings_video_filters_tab(
         );
 
     if !is_image_source {
-        content = content.child(settings_field("Motion", palette).child(
+        content = content.child(settings_field("动态", palette).child(
             settings_video_stabilization_control(
                 filters.stabilization_enabled,
                 available_filters.deshake,
@@ -201,7 +201,7 @@ pub(in crate::app) fn settings_video_filters_tab(
                 cx,
             ),
         ));
-        content = content.child(settings_field("Interlace", palette).child(
+        content = content.child(settings_field("隔行扫描", palette).child(
             settings_video_deinterlace_control(
                 filters.deinterlace,
                 settings_disabled || !available_filters.bwdif,

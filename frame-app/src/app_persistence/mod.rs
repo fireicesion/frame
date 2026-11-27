@@ -91,7 +91,7 @@ impl AppPersistence {
     /// Returns [`AppPersistenceError::ConfigDirectoryUnavailable`] when the
     /// operating system does not expose a usable config directory.
     pub fn platform() -> Result<Self, AppPersistenceError> {
-        let project_dirs = ProjectDirs::from("", "", "Frame")
+        let project_dirs = ProjectDirs::from("", "", "帧")
             .ok_or(AppPersistenceError::ConfigDirectoryUnavailable)?;
         Ok(Self::from_settings_path(
             project_dirs.config_dir().join(SETTINGS_FILE_NAME),

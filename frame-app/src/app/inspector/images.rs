@@ -128,14 +128,14 @@ fn settings_images_pixel_format_section(
     }
     let list = frame_option_field(
         "images-pixel-format-select",
-        "Pixel format",
+        "像素格式",
         list,
         palette,
         window,
         cx,
     );
 
-    settings_field("Pixel format", palette).child(list)
+    settings_field("像素格式", palette).child(list)
 }
 
 fn settings_images_encoding_section(
@@ -150,10 +150,10 @@ fn settings_images_encoding_section(
         "webp" => settings_image_webp_section(config, settings_disabled, palette, window, cx),
         "png" => settings_image_png_section(config, settings_disabled, palette, window, cx),
         "tiff" => settings_image_tiff_section(config, settings_disabled, palette, window, cx),
-        "bmp" => settings_field("BMP encoding", palette)
-            .child(settings_hint_text("BMP output is uncompressed.", palette)),
-        _ => settings_field("Image encoding", palette).child(settings_hint_text(
-            "Select an image format to tune encoding.",
+        "bmp" => settings_field("BMP 编码", palette)
+            .child(settings_hint_text("BMP 输出未压缩。", palette)),
+        _ => settings_field("图像编码", palette).child(settings_hint_text(
+            "选择图像格式以调整编码。",
             palette,
         )),
     }
@@ -166,15 +166,15 @@ fn settings_image_jpeg_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("JPEG encoding", palette)
+    settings_field("JPEG 编码", palette)
         .child(settings_image_range_field(
-            "Quality",
+            "质量",
             format!("{}%", config.image_jpeg_quality),
             config.image_jpeg_quality,
             1,
             100,
-            "Smallest",
-            "Best quality",
+            "最小",
+            "最佳质量",
             SettingsImageRangeTarget::JpegQuality,
             settings_disabled,
             palette,
@@ -184,7 +184,7 @@ fn settings_image_jpeg_section(
         .child(settings_image_option_list(
             image_jpeg_huffman_options(config, settings_disabled),
             "image-jpeg-huffman",
-            "JPEG Huffman coding",
+            "JPEG 霍夫曼编码",
             palette,
             window,
             cx,
@@ -199,7 +199,7 @@ fn settings_image_webp_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("WebP encoding", palette)
+    settings_field("WebP 编码", palette)
         .child(settings_image_webp_mode_grid(
             config,
             settings_disabled,
@@ -209,23 +209,23 @@ fn settings_image_webp_section(
         ))
         .child(settings_image_range_field(
             if config.image_webp_lossless {
-                "Effort"
+                "力度"
             } else {
-                "Quality"
+                "质量"
             },
             format!("{}%", config.image_webp_quality),
             config.image_webp_quality,
             0,
             100,
             if config.image_webp_lossless {
-                "Fastest"
+                "最快"
             } else {
-                "Smallest"
+                "最小"
             },
             if config.image_webp_lossless {
-                "Smallest"
+                "最小"
             } else {
-                "Best quality"
+                "最佳质量"
             },
             SettingsImageRangeTarget::WebpQuality,
             settings_disabled,
@@ -234,13 +234,13 @@ fn settings_image_webp_section(
             cx,
         ))
         .child(settings_image_range_field(
-            "Compression effort",
+            "压缩力度",
             config.image_webp_compression.to_string(),
             config.image_webp_compression,
             0,
             6,
-            "Fastest",
-            "Smallest",
+            "最快",
+            "最小",
             SettingsImageRangeTarget::WebpCompression,
             settings_disabled,
             palette,
@@ -250,7 +250,7 @@ fn settings_image_webp_section(
         .child(settings_image_option_list(
             image_webp_preset_options(config, settings_disabled),
             "image-webp-preset",
-            "WebP preset",
+            "WebP 预设",
             palette,
             window,
             cx,
@@ -265,15 +265,15 @@ fn settings_image_png_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("PNG compression", palette)
+    settings_field("PNG 压缩", palette)
         .child(settings_image_range_field(
-            "Compression level",
+            "压缩级别",
             config.image_png_compression.to_string(),
             config.image_png_compression,
             0,
             9,
-            "Fastest",
-            "Smallest",
+            "最快",
+            "最小",
             SettingsImageRangeTarget::PngCompression,
             settings_disabled,
             palette,
@@ -283,7 +283,7 @@ fn settings_image_png_section(
         .child(settings_image_option_list(
             image_png_prediction_options(config, settings_disabled),
             "image-png-prediction",
-            "PNG prediction",
+            "PNG 预测",
             palette,
             window,
             cx,
@@ -298,10 +298,10 @@ fn settings_image_tiff_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("TIFF compression", palette).child(settings_image_option_list(
+    settings_field("TIFF 压缩", palette).child(settings_image_option_list(
         image_tiff_compression_options(config, settings_disabled),
         "image-tiff-compression",
-        "TIFF compression",
+        "TIFF 压缩",
         palette,
         window,
         cx,
@@ -317,7 +317,7 @@ fn settings_image_webp_mode_grid(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let mut grid = Vec::new();
-    for (lossless, label) in [(false, "Lossy"), (true, "Lossless")] {
+    for (lossless, label) in [(false, "有损"), (true, "无损")] {
         grid.push(FrameOption::new(
             format!("image-webp-mode-{label}"),
             label,
@@ -337,7 +337,7 @@ fn settings_image_webp_mode_grid(
     }
     frame_option_field(
         "image-webp-mode-select",
-        "WebP compression mode",
+        "WebP 压缩模式",
         grid,
         palette,
         window,
@@ -528,10 +528,10 @@ const fn settings_image_range_slider_id(target: SettingsImageRangeTarget) -> &'s
 
 const fn settings_image_range_slider_label(target: SettingsImageRangeTarget) -> &'static str {
     match target {
-        SettingsImageRangeTarget::JpegQuality => "JPEG quality",
-        SettingsImageRangeTarget::WebpQuality => "WebP quality",
-        SettingsImageRangeTarget::WebpCompression => "WebP compression",
-        SettingsImageRangeTarget::PngCompression => "PNG compression",
+        SettingsImageRangeTarget::JpegQuality => "JPEG 质量",
+        SettingsImageRangeTarget::WebpQuality => "WebP 质量",
+        SettingsImageRangeTarget::WebpCompression => "WebP 压缩",
+        SettingsImageRangeTarget::PngCompression => "PNG 压缩",
     }
 }
 

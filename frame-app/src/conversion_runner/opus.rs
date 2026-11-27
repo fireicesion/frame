@@ -188,7 +188,7 @@ fn scan_track(
     }
     let mut command = runtime.command.clone();
     command.args = [
-        "-v".into(), "error".into(), "-select_streams".into(), index.to_string().into(),
+        "-v".into(), "错误".into(), "-select_streams".into(), index.to_string().into(),
         "-read_intervals".into(), window.interval()?.into(),
         "-show_packets".into(), "-show_streams".into(), "-show_format".into(),
         "-show_entries".into(),

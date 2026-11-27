@@ -32,9 +32,9 @@ impl Action {
     }
     const fn label(self) -> &'static str {
         match self {
-            Self::Cancel => "Cancel",
-            Self::Reveal => "Show in folder",
-            Self::Open => "Open image",
+            Self::Cancel => "取消",
+            Self::Reveal => "在文件夹中显示",
+            Self::Open => "打开图像",
         }
     }
     fn apply(self, root: &mut FrameRoot, window: &mut Window, cx: &mut Context<FrameRoot>) {
@@ -156,7 +156,7 @@ impl FrameRoot {
             panel = panel.child(
                 frame_dialog_close_button(
                     "source-frame-close",
-                    "Close source frame dialog",
+                    "关闭源画面帧对话框",
                     open,
                     &close_focus,
                     palette,
@@ -174,26 +174,26 @@ impl FrameRoot {
 
 fn source_frame_message(state: &SourceFrameExportRenderState) -> (&'static str, String) {
     match &state.status {
-        SourceFrameExportStatus::Idle => ("Source frame", String::new()),
+        SourceFrameExportStatus::Idle => ("源画面帧", String::new()),
         SourceFrameExportStatus::Exporting => (
-            "Exporting source frame…",
-            "Saving a PNG from the source, without conversion settings.".into(),
+            "正在导出源画面帧…",
+            "正在从源保存 PNG，不使用转换设置。".into(),
         ),
         SourceFrameExportStatus::Cancelling => (
-            "Cancelling export…",
-            "Waiting for the export to stop. A file already saved will remain available.".into(),
+            "正在取消导出…",
+            "等待导出停止。已保存的文件仍可使用。".into(),
         ),
         SourceFrameExportStatus::Saved => (
-            "Source frame saved",
+            "源画面帧已保存",
             state
                 .result_name
                 .clone()
-                .unwrap_or_else(|| "Your PNG is ready.".into()),
+                .unwrap_or_else(|| "你的 PNG 已准备就绪。".into()),
         ),
         SourceFrameExportStatus::Cancelled => {
-            ("Export cancelled", "No new source frame was saved.".into())
+            ("导出已取消", "未保存新的源画面帧。".into())
         }
-        SourceFrameExportStatus::Error(error) => ("Unable to export source frame", error.clone()),
+        SourceFrameExportStatus::Error(error) => ("无法导出源画面帧", error.clone()),
     }
 }
 

@@ -70,7 +70,7 @@ impl FileItem {
             }
             FileStatus::Completed => "ready".to_string(),
             FileStatus::Queued => "queued".to_string(),
-            FileStatus::Error => "error".to_string(),
+            FileStatus::Error => "错误".to_string(),
             FileStatus::Idle => "idle".to_string(),
         }
     }

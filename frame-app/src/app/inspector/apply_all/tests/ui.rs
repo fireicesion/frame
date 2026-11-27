@@ -73,7 +73,7 @@ fn assert_reason(cx: &mut VisualTestContext, expected: &str) {
             .nodes
             .iter()
             .find(|(_, node)| {
-                node.role() == gpui::Role::Button && node.label() == Some("Apply to files…")
+                node.role() == gpui::Role::Button && node.label() == Some("应用到文件…")
             })
             .expect("Apply to all AX button");
         assert!(button.is_disabled());
@@ -103,7 +103,7 @@ fn output_button_visibility_keyboard_prompt_cancel_and_render_sync() {
                         serde_json::from_str(&window.debug_a11y_tree_json().unwrap()).unwrap();
                     tree["gpui_focus"]
                         .as_str()
-                        .is_some_and(|id| tree["nodes"][id]["aria"]["label"] == "Apply to files…")
+                        .is_some_and(|id| tree["nodes"][id]["aria"]["label"] == "应用到文件…")
                 });
                 if focused {
                     break;
@@ -112,12 +112,12 @@ fn output_button_visibility_keyboard_prompt_cancel_and_render_sync() {
             assert!(focused, "keyboard must reach Apply to all");
             press(cx, "enter");
             let (title, detail) = pending_prompt(cx).expect("native prompt opened");
-            assert_eq!(title, "Apply output settings?");
+            assert_eq!(title, "应用输出设置？");
             assert!(detail.contains("All files: 1 file; 0 skipped."));
             assert_eq!(detail.lines().count(), 3);
             assert!(!detail.contains("Applying to all"));
             let before = root.read_with(cx, |root, _| root.file_queue.files().to_vec());
-            answer_prompt(cx, "Cancel");
+            answer_prompt(cx, "取消");
             draw(cx);
             assert_eq!(
                 root.read_with(cx, |root, _| root.file_queue.files().to_vec()),
@@ -291,7 +291,7 @@ fn preset_batch_confirmation_reports_selected_all_and_skipped_counts() {
     );
     assert_eq!(detail.lines().count(), 3);
     assert!(!detail.contains("Each file keeps"));
-    answer_prompt(cx, "Cancel");
+    answer_prompt(cx, "取消");
     draw(cx);
     assert_eq!(
         root.read_with(cx, |root, _| root.file_queue.files().to_vec()),
@@ -322,7 +322,7 @@ fn selected_preset_reports_modified_after_fps_edit() {
             .iter()
             .find(|(_, node)| node.label() == Some("Balanced MP4"))
             .unwrap();
-        assert_eq!(preset.description(), Some("Modified"));
+        assert_eq!(preset.description(), Some("已修改"));
     });
     root.update(cx, |root, cx| {
         assert!(root.apply_preset_to_selected("balanced-mp4"));

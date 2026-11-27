@@ -56,7 +56,7 @@ pub struct AspectOption {
 pub const ASPECT_OPTIONS: [AspectOption; 16] = [
     AspectOption {
         id: "free",
-        display: "Free",
+        display: "空闲",
         ratio: None,
     },
     AspectOption {

@@ -48,12 +48,12 @@ pub(in crate::app) fn settings_audio_tab(
     );
     if config.processing_mode == ProcessingMode::Copy {
         encoding = encoding.child(settings_hint_text(
-            "Stream copy keeps source audio settings.",
+            "流复制保留源音频设置。",
             palette,
         ));
     } else if mp2_original_channels_are_unsupported(config, metadata) {
         encoding = encoding.child(settings_hint_text(
-            "MP2 supports mono and stereo audio.",
+            "MP2 支持单声道和立体声音频。",
             palette,
         ));
     }
@@ -62,7 +62,7 @@ pub(in crate::app) fn settings_audio_tab(
     }
     let content = crate::app::components::frame_field_group()
         .child(
-            settings_field("Codec", palette).child(settings_audio_codec_list(
+            settings_field("编解码器", palette).child(settings_audio_codec_list(
                 config,
                 available_encoders,
                 settings_disabled,
@@ -72,7 +72,7 @@ pub(in crate::app) fn settings_audio_tab(
             )),
         )
         .child(
-            settings_field("Channels", palette).child(settings_audio_channels_grid(
+            settings_field("声道", palette).child(settings_audio_channels_grid(
                 config,
                 metadata,
                 settings_disabled,
@@ -86,8 +86,8 @@ pub(in crate::app) fn settings_audio_tab(
     let track_options = audio_track_options(config, metadata, settings_disabled);
     if track_options.is_empty() {
         return content.child(
-            settings_field("Source tracks", palette)
-                .child(settings_hint_text("No audio tracks.", palette)),
+            settings_field("源轨道", palette)
+                .child(settings_hint_text("无音频轨道。", palette)),
         );
     }
 
@@ -96,7 +96,7 @@ pub(in crate::app) fn settings_audio_tab(
         list = list.child(settings_audio_track_button(&option, palette, window, cx));
     }
 
-    content.child(settings_field("Source tracks", palette).child(list))
+    content.child(settings_field("源轨道", palette).child(list))
 }
 
 pub(in crate::app) fn settings_audio_channels_grid(
@@ -129,7 +129,7 @@ pub(in crate::app) fn settings_audio_channels_grid(
     }
     frame_option_field(
         "audio-channels-select",
-        "Channels",
+        "声道",
         grid,
         palette,
         window,
@@ -184,7 +184,7 @@ fn settings_audio_encoding_controls(
     let mut controls = div().flex().flex_col().gap_3();
     if show_vbr_toggle {
         controls = controls
-            .child(settings_field_label("Quality control", palette))
+            .child(settings_field_label("质量控制", palette))
             .child(settings_audio_bitrate_mode_grid(
                 config,
                 controls_disabled,
@@ -199,18 +199,18 @@ fn settings_audio_encoding_controls(
             let value = parse_audio_value(&config.audio_quality, range.default_value)
                 .clamp(range.min, range.max);
             let lower_label = if range.lower_is_better {
-                "Best"
+                "最佳"
             } else {
-                "Smallest"
+                "最小"
             };
             let upper_label = if range.lower_is_better {
-                "Smallest"
+                "最小"
             } else {
-                "Best"
+                "最佳"
             };
             controls = controls.child(settings_audio_range_field(
                 SettingsAudioRangeSpec {
-                    label: "Quality level",
+                    label: "质量级别",
                     value_label: format!("Q {value}"),
                     value,
                     min: range.min,
@@ -238,10 +238,10 @@ fn settings_audio_encoding_controls(
     }
 
     if config.audio_codec == "libopus" {
-        controls = controls.child(settings_field("Variable bitrate", palette).child(
+        controls = controls.child(settings_field("可变比特率", palette).child(
             frame_boolean_field(
                 "audio-opus-vbr",
-                "Variable bitrate",
+                "可变比特率",
                 config.opus_vbr,
                 !controls_disabled,
                 ["No", "Yes"],
@@ -268,7 +268,7 @@ fn settings_audio_bitrate_mode_grid(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let mut grid = Vec::new();
-    for (mode, label) in [("bitrate", "Target Bitrate"), ("vbr", "Variable Bitrate")] {
+    for (mode, label) in [("bitrate", "目标比特率"), ("vbr", "可变比特率")] {
         let selected = config.audio_bitrate_mode == mode;
         let enabled =
             !disabled && (mode == "bitrate" || audio_codec_supports_vbr(&config.audio_codec));
@@ -290,7 +290,7 @@ fn settings_audio_bitrate_mode_grid(
     }
     frame_option_field(
         "audio-bitrate-mode-select",
-        "Quality control",
+        "质量控制",
         grid,
         palette,
         window,
@@ -308,7 +308,7 @@ fn settings_audio_bitrate_field(
     cx: &Context<FrameRoot>,
 ) -> gpui::Div {
     crate::app::components::frame_field()
-        .child(settings_field_label("Bitrate (kbps)", palette))
+        .child(settings_field_label("比特率 (kbps)", palette))
         .child(frame_text_input(
             FrameTextInputSpec {
                 id: "settings-audio-bitrate-field",
@@ -318,7 +318,7 @@ fn settings_audio_bitrate_field(
                     &config.audio_bitrate
                 },
                 placeholder: if is_lossless {
-                    "Bitrate ignored"
+                    "忽略比特率"
                 } else {
                     "128"
                 },
@@ -396,7 +396,7 @@ fn settings_audio_range_slider(
             SettingsAudioRangeTarget::Quality => "settings-audio-quality-slider",
         },
         match target {
-            SettingsAudioRangeTarget::Quality => "Audio quality",
+            SettingsAudioRangeTarget::Quality => "音频质量",
         },
         fraction,
         disabled,
@@ -531,7 +531,7 @@ pub(in crate::app) fn settings_audio_codec_list(
         .collect();
     frame_select_field(
         "audio-codec-select",
-        "Audio codec",
+        "音频编解码器",
         choices,
         palette,
         window,

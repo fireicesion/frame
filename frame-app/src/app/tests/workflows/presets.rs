@@ -190,7 +190,7 @@ fn preset_lineage_is_bound_to_file_identity_and_pruned_with_removed_files() {
 
 #[test]
 fn current_file_preset_requires_ready_metadata_without_using_stale_probe_data() {
-    for state in ["missing", "loading", "error"] {
+    for state in ["missing", "loading", "错误"] {
         let mut root = FrameRoot::new();
         root.file_queue
             .add_file(FileItem::from_path("source", "/tmp/source.mp4", 1));

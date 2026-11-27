@@ -69,7 +69,7 @@ pub fn init_app(cx: &mut App, name: impl Into<SharedString>) {
     ]);
     cx.set_menus(vec![Menu {
         name: name.into(),
-        items: vec![MenuItem::action("Quit", Quit)],
+        items: vec![MenuItem::action("退出", Quit)],
         disabled: false,
     }]);
     cx.on_window_closed(|cx, _| {
@@ -104,7 +104,7 @@ pub fn frame_window_options(bounds: Bounds<Pixels>) -> WindowOptions {
     WindowOptions {
         window_bounds: Some(WindowBounds::Windowed(bounds)),
         titlebar: Some(TitlebarOptions {
-            title: Some("Frame".into()),
+            title: Some("帧".into()),
             appears_transparent: true,
             traffic_light_position: Some(point(
                 px(crate::TITLEBAR_MACOS_NATIVE_TRAFFIC_LIGHT_X),

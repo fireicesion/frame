@@ -79,11 +79,11 @@ pub(in crate::app) fn preview_viewport(
         .track_focus(focuses.viewport)
         .tab_stop(pan_enabled || transport_enabled)
         .role(gpui::Role::Pane)
-        .aria_label("Preview canvas")
+        .aria_label("预览画布")
         .aria_description(if transport_enabled {
             "Space plays or pauses. Tab reveals playback and trim controls. Arrow keys pan the zoomed preview."
         } else {
-            "Use arrow keys to pan the zoomed preview."
+            "使用方向键平移放大的预览。"
         })
         .focus_visible_style(move |style| {
             focus_ring_above_content(focus_visible_ring(style, palette))
@@ -287,20 +287,20 @@ pub(in crate::app) fn preview_viewport_content(
 
     if state.selected_file_name.is_none() {
         return content
-            .child(theme::ui_text("Drop files or use Add Source"))
+            .child(theme::ui_text("拖放文件或使用“添加源文件”"))
             .into_any_element();
     }
 
     let content = match state.metadata_status {
         PreviewMetadataStatus::Idle | PreviewMetadataStatus::Loading => {
-            content.child(theme::ui_text("Analyzing source..."))
+            content.child(theme::ui_text("正在分析源文件…"))
         }
         PreviewMetadataStatus::Error => {
             let mut error = content
                 .role(gpui::Role::Alert)
-                .aria_label("Preview unavailable")
+                .aria_label("预览不可用")
                 .text_color(color(palette.danger))
-                .child(theme::ui_text("Preview unavailable"));
+                .child(theme::ui_text("预览不可用"));
             if let Some(message) = state.metadata_error.as_deref() {
                 error = error.child(
                     div()
@@ -316,9 +316,9 @@ pub(in crate::app) fn preview_viewport_content(
             if let Some(message) = state.runtime_error.as_deref() {
                 return content
                     .role(gpui::Role::Alert)
-                    .aria_label("Preview unavailable")
+                    .aria_label("预览不可用")
                     .text_color(color(palette.danger))
-                    .child(theme::ui_text("Preview unavailable"))
+                    .child(theme::ui_text("预览不可用"))
                     .child(
                         div()
                             .max_w(theme::ui_rem(320.0))
@@ -335,7 +335,7 @@ pub(in crate::app) fn preview_viewport_content(
 
             if state.availability.media_kind == PreviewMediaKind::Unknown {
                 return content
-                    .child(theme::ui_text("Preview unavailable"))
+                    .child(theme::ui_text("预览不可用"))
                     .into_any_element();
             }
 

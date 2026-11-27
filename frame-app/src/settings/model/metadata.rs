@@ -23,9 +23,9 @@ impl MetadataMode {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Preserve => "Preserve",
-            Self::Clean => "Clean",
-            Self::Replace => "Replace",
+            Self::Preserve => "保留",
+            Self::Clean => "清理",
+            Self::Replace => "替换",
         }
     }
 
@@ -33,10 +33,10 @@ impl MetadataMode {
     pub const fn description(self) -> &'static str {
         match self {
             Self::Preserve => {
-                "Keeps original metadata. Values entered below will overwrite specific fields."
+                "保留原始元数据。下方输入的值将覆盖特定字段。"
             }
-            Self::Clean => "Removes all metadata tags from the output file.",
-            Self::Replace => "Removes original metadata and adds only the values entered below.",
+            Self::Clean => "从输出文件中移除所有元数据标签。",
+            Self::Replace => "移除原始元数据，仅添加下方输入的值。",
         }
     }
 
@@ -111,14 +111,14 @@ impl MetadataField {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Title => "Title",
-            Self::Artist => "Artist",
-            Self::Album => "Album",
-            Self::Genre => "Genre",
-            Self::Date => "Date / Year",
-            Self::Comment => "Comment",
-            Self::ServiceName => "Service name",
-            Self::ServiceProvider => "Service provider",
+            Self::Title => "标题",
+            Self::Artist => "艺术家",
+            Self::Album => "专辑",
+            Self::Genre => "流派",
+            Self::Date => "日期 / 年份",
+            Self::Comment => "评论",
+            Self::ServiceName => "服务名称",
+            Self::ServiceProvider => "服务提供者",
         }
     }
 

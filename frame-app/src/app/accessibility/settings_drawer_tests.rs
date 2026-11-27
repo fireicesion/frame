@@ -132,7 +132,7 @@ fn settings_drawer_escape_closes_the_nested_select_before_the_drawer() {
     press(cx, "escape");
     assert!(root.read_with(cx, |root, _| root.settings_ui.is_open));
     assert!(!root.read_with(cx, |root, _| root.settings_ui.theme_popover.is_open()));
-    assert_eq!(keyboard_tests::focused_node(cx)["aria"]["label"], "Theme");
+    assert_eq!(keyboard_tests::focused_node(cx)["aria"]["label"], "主题");
     press(cx, "escape");
     assert!(!root.read_with(cx, |root, _| root.settings_ui.is_open));
     assert_eq!(focus(cx), trigger);

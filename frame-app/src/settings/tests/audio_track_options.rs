@@ -9,7 +9,7 @@ fn metadata_with_tracks() -> SourceMetadata {
                 codec: "aac".to_string(),
                 channels: Some("2".to_string()),
                 language: Some("eng".to_string()),
-                label: Some("Main".to_string()),
+                label: Some("主".to_string()),
                 bitrate_kbps: Some(192.0),
                 ..AudioTrack::default()
             },

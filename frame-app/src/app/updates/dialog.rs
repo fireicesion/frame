@@ -143,7 +143,7 @@ pub(in crate::app) fn update_dialog_header(
     .child(
         frame_dialog_close_button(
             "update-dialog-close",
-            "Close update dialog",
+            "关闭更新对话框",
             !status.is_busy(),
             close_focus,
             palette,
@@ -245,8 +245,8 @@ pub(in crate::app) fn update_dialog_footer(
     frame_dialog_footer(palette, window)
         .children(
             [
-                ("update-dialog-cancel", "Cancel", ButtonVariant::Ghost),
-                ("update-dialog-later", "Later", ButtonVariant::Outline),
+                ("update-dialog-cancel", "取消", ButtonVariant::Ghost),
+                ("update-dialog-later", "稍后", ButtonVariant::Outline),
             ]
             .into_iter()
             .map(|(id, label, variant)| {
@@ -290,8 +290,8 @@ pub(in crate::app) fn update_dialog_primary_action(
         UpdateStatus::Available(_) => action_button(
             "update-dialog-download",
             assets::ICON_DOWNLOAD_02,
-            Some("Download"),
-            "Download",
+            Some("下载"),
+            "下载",
             ButtonVariant::Primary,
             true,
             palette,
@@ -305,7 +305,7 @@ pub(in crate::app) fn update_dialog_primary_action(
         })),
         UpdateStatus::ReadyToInstall(_) => frame_text_button(
             "update-dialog-install",
-            "Install and restart",
+            "安装并重启",
             ButtonVariant::Primary,
             false,
             install_ready,
@@ -320,7 +320,7 @@ pub(in crate::app) fn update_dialog_primary_action(
         })),
         UpdateStatus::Error(_) => frame_text_button(
             "update-dialog-dismiss",
-            "Dismiss",
+            "关闭",
             ButtonVariant::Primary,
             false,
             true,
@@ -336,7 +336,7 @@ pub(in crate::app) fn update_dialog_primary_action(
         })),
         UpdateStatus::Downloading { .. } | UpdateStatus::Installing => frame_text_button(
             "update-dialog-busy",
-            "Working",
+            "工作中",
             ButtonVariant::Primary,
             false,
             false,
@@ -349,7 +349,7 @@ pub(in crate::app) fn update_dialog_primary_action(
         | UpdateStatus::UpToDate
         | UpdateStatus::Disabled(_) => frame_text_button(
             "update-dialog-close",
-            "Close",
+            "关闭",
             ButtonVariant::Primary,
             false,
             true,
@@ -369,14 +369,14 @@ pub(in crate::app) fn update_dialog_primary_action(
 pub(in crate::app) const fn update_dialog_kicker(status: &UpdateStatus) -> Option<&'static str> {
     match status {
         UpdateStatus::Available(_) => None,
-        UpdateStatus::Downloading { .. } => Some("Downloading update"),
-        UpdateStatus::ReadyToInstall(_) => Some("Ready to install"),
-        UpdateStatus::Installing => Some("Installing update"),
-        UpdateStatus::Error(_) => Some("Update error"),
-        UpdateStatus::Checking => Some("Checking for updates"),
-        UpdateStatus::UpToDate => Some("No update available"),
-        UpdateStatus::Disabled(_) => Some("Updates disabled"),
-        UpdateStatus::Idle => Some("Updates"),
+        UpdateStatus::Downloading { .. } => Some("正在下载更新"),
+        UpdateStatus::ReadyToInstall(_) => Some("准备安装"),
+        UpdateStatus::Installing => Some("正在安装更新"),
+        UpdateStatus::Error(_) => Some("更新错误"),
+        UpdateStatus::Checking => Some("正在检查更新"),
+        UpdateStatus::UpToDate => Some("没有可用更新"),
+        UpdateStatus::Disabled(_) => Some("更新已禁用"),
+        UpdateStatus::Idle => Some("更新"),
     }
 }
 
@@ -387,12 +387,12 @@ pub(in crate::app) fn update_dialog_title(status: &UpdateStatus) -> String {
         UpdateStatus::ReadyToInstall(package) => {
             format!("Frame {} is ready to install", package.version)
         }
-        UpdateStatus::Installing => "Installing update and restarting".to_string(),
-        UpdateStatus::Error(_) => "Frame could not complete the update".to_string(),
-        UpdateStatus::Checking => "Checking for updates".to_string(),
-        UpdateStatus::UpToDate => "Frame is up to date".to_string(),
+        UpdateStatus::Installing => "正在安装更新并重启".to_string(),
+        UpdateStatus::Error(_) => "Frame 无法完成更新".to_string(),
+        UpdateStatus::Checking => "正在检查更新".to_string(),
+        UpdateStatus::UpToDate => "Frame 已是最新版本".to_string(),
         UpdateStatus::Disabled(explanation) => explanation.clone(),
-        UpdateStatus::Idle => "Frame updates".to_string(),
+        UpdateStatus::Idle => "Frame 更新".to_string(),
     }
 }
 
@@ -404,30 +404,30 @@ pub(in crate::app) fn update_dialog_summary(
     match status {
         UpdateStatus::Available(_) if has_notes => None,
         UpdateStatus::Available(_) => Some(
-            "A signed update is available, but this release did not include notes.".to_string()
+            "有可用的已签名更新，但此版本未包含更新说明。".to_string()
         ),
         UpdateStatus::Downloading { .. } => Some(
-            "Keep Frame open while the update package is downloaded and verified.".to_string()
+            "下载并验证更新包时请保持 Frame 打开。".to_string()
         ),
         UpdateStatus::ReadyToInstall(_) if !install_ready => {
             Some(UPDATE_INSTALL_WAIT_MESSAGE.to_string())
         }
         UpdateStatus::ReadyToInstall(_) => Some(
-            "The update was downloaded and verified. Frame will restart to finish installation."
+            "更新已下载并验证。Frame 将重启以完成安装。"
                 .to_string()
         ),
         UpdateStatus::Installing => Some(
-            "Frame is handing installation to the bundled update helper.".to_string()
+            "Frame 正在将安装交给附带的更新助手。".to_string()
         ),
         UpdateStatus::Error(_) => Some(
-            "The updater stopped before installation completed. You can dismiss this and try again."
+            "更新程序在安装完成前停止。你可以关闭此提示并重试。"
                 .to_string()
         ),
         UpdateStatus::Checking => Some(
-            "Frame is checking the latest signed release manifest.".to_string()
+            "Frame 正在检查最新的已签名版本清单。".to_string()
         ),
-        UpdateStatus::UpToDate => Some("No newer signed release is available.".to_string()),
+        UpdateStatus::UpToDate => Some("没有更新的已签名版本。".to_string()),
         UpdateStatus::Disabled(explanation) => Some(explanation.clone()),
-        UpdateStatus::Idle => Some("No update check is running.".to_string()),
+        UpdateStatus::Idle => Some("没有正在运行的更新检查。".to_string()),
     }
 }

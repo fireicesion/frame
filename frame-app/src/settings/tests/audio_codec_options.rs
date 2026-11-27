@@ -28,7 +28,7 @@ fn marks_flac_incompatible_for_mp4() {
 
     assert_eq!(
         codec_option(&options, "flac").disabled_reason,
-        Some("Incompatible container")
+        Some("不兼容的容器")
     );
 }
 

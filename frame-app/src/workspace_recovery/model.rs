@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 
 pub(super) const MAX_BYTES: usize = 16 * 1024 * 1024;
 const MAX_FILES: usize = 10_000;
-pub(super) const INTERRUPTED: &str = "Interrupted when Frame closed. Start again when ready.";
+pub(super) const INTERRUPTED: &str = "Frame 关闭时中断。准备好后请重新开始。";
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -76,9 +76,9 @@ impl RecoverySnapshot {
             } else if !source_exists {
                 file.status = FileStatus::Error;
                 file.conversion_error = Some(if interrupted {
-                    "Interrupted when Frame closed. Source file is no longer available.".into()
+                    "Frame 关闭时中断。源文件不再可用。".into()
                 } else {
-                    "Source file is no longer available.".into()
+                    "源文件不再可用。".into()
                 });
             } else if interrupted {
                 file.status = FileStatus::Error;
@@ -86,7 +86,7 @@ impl RecoverySnapshot {
             } else if saved.status == SavedStatus::Error {
                 file.status = FileStatus::Error;
                 file.conversion_error = Some(saved.conversion_error.unwrap_or_else(|| {
-                    "The previous conversion did not complete successfully.".into()
+                    "上一次转换未成功完成。".into()
                 }));
             }
             if source_exists {
@@ -218,7 +218,7 @@ impl From<&FileItem> for SavedFile {
             },
             conversion_error: if missing_result {
                 Some(
-                    "The previous result path was not recorded. Select this file to convert again."
+                    "未记录上次的结果路径。选择此文件以再次转换。"
                         .into(),
                 )
             } else {

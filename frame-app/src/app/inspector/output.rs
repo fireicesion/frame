@@ -36,7 +36,7 @@ pub(in crate::app) fn settings_output_tab(
     });
     crate::app::components::frame_field_group()
         .child(
-            settings_field("Processing mode", palette)
+            settings_field("处理模式", palette)
                 .child(settings_processing_mode_grid(
                     config,
                     metadata,
@@ -50,7 +50,7 @@ pub(in crate::app) fn settings_output_tab(
         .child(
             crate::app::inspector::panel::settings_fields_grid()
                 .child(
-                    settings_field("Output name", palette).child(settings_output_name_field(
+                    settings_field("输出名称", palette).child(settings_output_name_field(
                         output_name,
                         settings_disabled,
                         output_name_focus,
@@ -60,7 +60,7 @@ pub(in crate::app) fn settings_output_tab(
                     )),
                 )
                 .child(
-                    settings_field("Container", palette).child(settings_container_grid(
+                    settings_field("容器", palette).child(settings_container_grid(
                         config,
                         metadata,
                         settings_disabled,
@@ -71,12 +71,12 @@ pub(in crate::app) fn settings_output_tab(
                 ),
         )
         .child(settings_hint_text(
-            "Output is saved to the default folder selected in Settings.",
+            "输出保存到设置中选择的默认文件夹。",
             palette,
         ))
         .when_some(dimensions, |panel, (width, height)| {
             panel.child(crate::app::inspector::shared::settings_value_row(
-                "Output dimensions",
+                "输出尺寸",
                 format!("{width} × {height} px"),
                 palette,
             ))
@@ -118,7 +118,7 @@ pub(in crate::app) fn settings_processing_mode_grid(
     }
     frame_option_field(
         "processing-mode-select",
-        "Processing mode",
+        "处理模式",
         grid,
         palette,
         window,
@@ -171,7 +171,7 @@ pub(in crate::app) fn settings_container_grid(
             },
         ));
     }
-    frame_select_field("container-select", "Container", grid, palette, window, cx)
+    frame_select_field("container-select", "容器", grid, palette, window, cx)
 }
 
 pub(in crate::app) fn settings_output_name_field(

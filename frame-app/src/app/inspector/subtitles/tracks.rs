@@ -29,7 +29,7 @@ pub(super) fn settings_external_subtitles_section(
     let needs_unavailable_dvbsub =
         config.container.eq_ignore_ascii_case("m2t") && !state.available_encoders.dvbsub;
     let enabled = !state.settings_disabled && !needs_unavailable_dvbsub;
-    let mut section = settings_field("External files", palette)
+    let mut section = settings_field("外部文件", palette)
         .child(settings_subtitle_file_button(
             SettingsSubtitleMode::Selectable,
             enabled,
@@ -42,13 +42,13 @@ pub(super) fn settings_external_subtitles_section(
             if needs_unavailable_dvbsub {
                 "Selectable .sup/PGS requires the DVB subtitle encoder, which is unavailable in the active FFmpeg runtime. Text subtitles can still be burned in."
             } else {
-                "Embedded as switchable tracks in the exported file; they are not shown in the preview."
+                "作为可切换轨道嵌入导出文件；不会在预览中显示。"
             },
             palette,
         ));
 
     if config.external_subtitle_tracks.is_empty() {
-        return section.child(settings_hint_text("No external subtitle files", palette));
+        return section.child(settings_hint_text("无外部字幕文件", palette));
     }
 
     let selected_index = state
@@ -82,7 +82,7 @@ pub(super) fn settings_external_subtitles_section(
         .gap_2()
         .child(div().flex_1().min_w_0().child(frame_option_field(
             "external-subtitle-track-select",
-            "External subtitle file",
+            "外部字幕文件",
             choices,
             palette,
             window,
@@ -102,7 +102,7 @@ pub(super) fn settings_external_subtitles_section(
             .is_some_and(|extension| extension.eq_ignore_ascii_case("sup"))
     {
         section = section.child(settings_hint_text(
-            "Unavailable as selectable; use Burn-in",
+            "不可作为可选字幕；请使用内嵌",
             palette,
         ));
     }
@@ -232,7 +232,7 @@ pub(super) fn settings_external_subtitle_editor(
     if visibility.language {
         fields = fields.child(
             crate::app::components::frame_field()
-                .child(settings_field_label("Language", palette))
+                .child(settings_field_label("语言", palette))
                 .child(frame_text_input(
                     FrameTextInputSpec {
                         id: "settings-external-subtitle-language",
@@ -251,12 +251,12 @@ pub(super) fn settings_external_subtitle_editor(
     if visibility.descriptive {
         fields = fields.child(
             crate::app::components::frame_field()
-                .child(settings_field_label("Title", palette))
+                .child(settings_field_label("标题", palette))
                 .child(frame_text_input(
                     FrameTextInputSpec {
                         id: "settings-external-subtitle-title",
                         value: title,
-                        placeholder: "Optional label",
+                        placeholder: "可选标签",
                         disabled: !enabled,
                         focus: title_focus,
                         kind: FrameTextInputKind::ExternalSubtitleTitle,
@@ -276,7 +276,7 @@ pub(super) fn settings_external_subtitle_editor(
         .child(fields);
     if visibility.has_any() && config.metadata.mode != MetadataMode::Preserve {
         editor = editor.child(settings_hint_text(
-            "Language and title are saved here but exported only when Metadata is set to Preserve.",
+            "语言和标题保存在此处，但仅在元数据设为“保留”时导出。",
             palette,
         ));
     }
@@ -285,13 +285,13 @@ pub(super) fn settings_external_subtitle_editor(
         for (id, label, selected, apply) in [
             (
                 "settings-external-subtitle-default",
-                "Default",
+                "默认",
                 is_default,
                 apply_external_subtitle_default as fn(&mut ConversionConfig, usize, bool) -> bool,
             ),
             (
                 "settings-external-subtitle-forced",
-                "Forced",
+                "强制",
                 is_forced,
                 apply_external_subtitle_forced,
             ),

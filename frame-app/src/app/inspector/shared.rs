@@ -132,7 +132,7 @@ pub(in crate::app) fn settings_track_choice(
         title.clone(),
         selected,
         enabled,
-        ["Exclude", "Include"],
+        ["排除", "包含"],
         move |root, _, window, cx| on_change(root, window, cx),
         palette,
         window,

@@ -461,14 +461,14 @@ fn rendered_analysis_status_updates_without_applying_the_detected_draft() {
             cancelled
         });
         draw_auto_crop_window(cx);
-        assert_rendered_auto_crop_status(cx, "Analyzing video…");
+        assert_rendered_auto_crop_status(cx, "正在分析视频…");
         assert_eq!(auto_crop_toolbar_bounds(cx), idle_bounds);
         assert!(
-            (0..80).any(|_| tab_auto_crop_window(cx) == "Cancel analysis"),
+            (0..80).any(|_| tab_auto_crop_window(cx) == "取消分析"),
             "analysis cancellation must remain keyboard reachable at {scale:?}"
         );
-        assert_eq!(tab_auto_crop_window(cx), "Reset");
-        assert_eq!(tab_auto_crop_window(cx), "Apply");
+        assert_eq!(tab_auto_crop_window(cx), "重置");
+        assert_eq!(tab_auto_crop_window(cx), "应用");
 
         root.update(cx, |root, cx| {
             assert!(root.complete_auto_crop(&cancelled, Ok(detected_crop())));
@@ -477,7 +477,7 @@ fn rendered_analysis_status_updates_without_applying_the_detected_draft() {
             cx.notify();
         });
         draw_auto_crop_window(cx);
-        assert_rendered_auto_crop_status(cx, "Adjust the crop if needed, then Apply.");
+        assert_rendered_auto_crop_status(cx, "按需调整裁剪，然后点击“应用”。");
         assert_eq!(auto_crop_toolbar_bounds(cx), idle_bounds);
         root.update(cx, |root, cx| {
             let (_, cancelled) = root.begin_auto_crop().unwrap();
@@ -494,7 +494,7 @@ fn rendered_analysis_status_updates_without_applying_the_detected_draft() {
             cx.notify();
         });
         draw_auto_crop_window(cx);
-        assert_rendered_auto_crop_status(cx, "No black bars detected.");
+        assert_rendered_auto_crop_status(cx, "未检测到黑边。");
         assert_eq!(auto_crop_toolbar_bounds(cx), idle_bounds);
         let detected_draft = root.read_with(cx, |root, _| root.preview_ui.draft_crop);
         root.update(cx, |root, cx| {
@@ -508,7 +508,7 @@ fn rendered_analysis_status_updates_without_applying_the_detected_draft() {
         draw_auto_crop_window(cx);
         assert_rendered_auto_crop_status(
             cx,
-            "Could not detect a reliable crop. Adjust the frame manually.",
+            "无法检测到可靠的裁剪区域。请手动调整画面。",
         );
         assert_eq!(auto_crop_toolbar_bounds(cx), idle_bounds);
     }
@@ -540,8 +540,8 @@ fn assert_scrolling_auto_crop_toolbar(cx: &mut VisualTestContext, action: &str, 
     );
     for (label, id) in [
         (action, "preview-crop-auto"),
-        ("Reset", "preview-crop-action-reset"),
-        ("Apply", "preview-crop-action-apply"),
+        ("重置", "preview-crop-action-reset"),
+        ("应用", "preview-crop-action-apply"),
     ] {
         if label != action {
             assert_eq!(tab_auto_crop_window(cx), label);
@@ -588,7 +588,7 @@ fn custom_crop_feedback_keeps_toolbar_geometry_and_analysis_controls_reachable()
             assert!(!cancelled.load(Ordering::Relaxed));
         });
         assert_eq!(auto_crop_toolbar_bounds(cx), idle_bounds);
-        assert_scrolling_auto_crop_toolbar(cx, "Cancel analysis", "Analyzing video…");
+        assert_scrolling_auto_crop_toolbar(cx, "取消分析", "正在分析视频…");
         let focused_bounds = auto_crop_toolbar_bounds(cx);
 
         root.update(cx, |root, cx| {
@@ -602,8 +602,8 @@ fn custom_crop_feedback_keeps_toolbar_geometry_and_analysis_controls_reachable()
         assert_eq!(auto_crop_toolbar_bounds(cx), focused_bounds);
         assert_scrolling_auto_crop_toolbar(
             cx,
-            "Auto crop",
-            "Could not detect a reliable crop. Adjust the frame manually.",
+            "自动裁剪",
+            "无法检测到可靠的裁剪区域。请手动调整画面。",
         );
     }
 }

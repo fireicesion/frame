@@ -32,11 +32,11 @@ pub(in crate::app) fn app_settings_updates_section(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let busy = update_status.is_busy();
-    let mut section = settings_section("Updates", palette)
+    let mut section = settings_section("更新", palette)
         .child(frame_checkbox_row_with_focus(
             "app-settings-auto-update-check",
-            "Check automatically",
-            "Frame checks for signed releases in the background.",
+            "自动检查",
+            "Frame 在后台检查已签名的版本。",
             auto_update_check,
             false,
             focuses.auto_update,
@@ -118,9 +118,9 @@ pub(in crate::app) fn update_status_text(
     update_install_ready: bool,
 ) -> String {
     match status {
-        UpdateStatus::Idle => "No update check is running.".to_string(),
-        UpdateStatus::Checking => "Checking for updates...".to_string(),
-        UpdateStatus::UpToDate => "Frame is up to date.".to_string(),
+        UpdateStatus::Idle => "没有正在运行的更新检查。".to_string(),
+        UpdateStatus::Checking => "正在检查更新…".to_string(),
+        UpdateStatus::UpToDate => "Frame 已是最新版本。".to_string(),
         UpdateStatus::Available(info) => {
             format!("Frame {} is available.", info.version)
         }
@@ -138,7 +138,7 @@ pub(in crate::app) fn update_status_text(
         UpdateStatus::ReadyToInstall(package) => {
             format!("Frame {} is ready to install.", package.version)
         }
-        UpdateStatus::Installing => "Installing update and restarting...".to_string(),
+        UpdateStatus::Installing => "正在安装更新并重启…".to_string(),
         UpdateStatus::Disabled(explanation) => explanation.clone(),
         UpdateStatus::Error(error) => error.clone(),
     }
@@ -151,14 +151,14 @@ pub(in crate::app) fn update_progress_bar(
     let fraction = progress_percent.map_or(0.0, |percent| f32::from(percent) / 100.0);
     let numeric_percent = progress_percent.map_or(0.0, f64::from);
     let value_text = progress_percent.map_or_else(
-        || "Download progress unknown".to_string(),
+        || "下载进度未知".to_string(),
         |percent| format!("{percent}%"),
     );
 
     frame_progress_track(fraction, palette)
         .id("app-settings-update-progress")
         .role(gpui::Role::ProgressIndicator)
-        .aria_label("Update download progress")
+        .aria_label("更新下载进度")
         .aria_numeric_value(numeric_percent)
         .aria_min_numeric_value(0.0)
         .aria_max_numeric_value(100.0)
@@ -209,7 +209,7 @@ pub(in crate::app) fn update_action_row(
                 .child(
                     frame_text_button_with_focus(
                         "app-settings-update-download",
-                        "Download",
+                        "下载",
                         if palette.is_light() {
                             ButtonVariant::Accent
                         } else {
@@ -233,7 +233,7 @@ pub(in crate::app) fn update_action_row(
                 .child(
                     frame_text_button_with_focus(
                         "app-settings-update-skip",
-                        "Skip",
+                        "跳过",
                         if palette.is_light() {
                             ButtonVariant::Accent
                         } else {
@@ -260,7 +260,7 @@ pub(in crate::app) fn update_action_row(
             div().flex().items_center().gap_2().child(
                 frame_text_button_with_focus(
                     "app-settings-update-install",
-                    "Install and restart",
+                    "安装并重启",
                     if palette.is_light() {
                         ButtonVariant::Accent
                     } else {
@@ -299,7 +299,7 @@ pub(in crate::app) fn update_check_now_button(
 ) -> impl IntoElement {
     frame_text_button_with_focus(
         "app-settings-update-check-now",
-        "Check now",
+        "立即检查",
         if palette.is_light() {
             ButtonVariant::Accent
         } else {

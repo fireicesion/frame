@@ -47,7 +47,7 @@ fn fill(mut call: impl FnMut(&mut [u16]) -> u32) -> io::Result<Vec<u16>> {
         buffer.resize(
             count
                 .checked_add(1)
-                .ok_or_else(|| io::Error::other("Windows path is too long"))?,
+                .ok_or_else(|| io::Error::other("Windows 路径过长"))?,
             0,
         );
     }

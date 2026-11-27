@@ -60,7 +60,7 @@ pub fn open_qa_window(cx: &mut gpui::App, profile: &QaProfile) -> Result<(), Str
     let bounds = Bounds::centered(None, size(px(WINDOW_MIN_WIDTH), px(WINDOW_MIN_HEIGHT)), cx);
     let mut options = super::runtime::frame_window_options(bounds);
     if let Some(titlebar) = options.titlebar.as_mut() {
-        titlebar.title = Some("Frame — local QA".into());
+        titlebar.title = Some("Frame — 本地质量检测".into());
     }
     cx.open_window(options, |_, cx| {
         cx.new(|cx| {
@@ -155,7 +155,7 @@ mod tests {
         let result =
             crate::update_runtime::build_update_client(frame_updater::UpdateChannel::Stable);
         assert!(
-            matches!(result, Err(frame_updater::UpdateError::Disabled(ref message)) if message.contains("QA build")),
+            matches!(result, Err(frame_updater::UpdateError::Disabled(ref message)) if message.contains("QA 版本")),
             "QA builds must reject every updater entry point"
         );
     }

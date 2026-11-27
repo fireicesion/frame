@@ -228,7 +228,7 @@ pub(in crate::app) fn preview_timeline_track(
 
     apply_accessible_slider(
         track,
-        "Preview position",
+        "预览位置",
         enabled,
         current_time,
         0.0,
@@ -413,9 +413,9 @@ pub(in crate::app) fn preview_timeline_handle(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Stateful<gpui::Div> {
     let (handle_id, label) = match target {
-        TimelineDragTarget::Start => ("preview-timeline-start-handle", "Trim start"),
-        TimelineDragTarget::End => ("preview-timeline-end-handle", "Trim end"),
-        TimelineDragTarget::Scrub => ("preview-timeline-scrub-handle", "Preview position"),
+        TimelineDragTarget::Start => ("preview-timeline-start-handle", "裁剪起点"),
+        TimelineDragTarget::End => ("preview-timeline-end-handle", "裁剪终点"),
+        TimelineDragTarget::Scrub => ("preview-timeline-scrub-handle", "预览位置"),
     };
 
     // Mouse focus can rerender between press and the drag threshold. Retain the

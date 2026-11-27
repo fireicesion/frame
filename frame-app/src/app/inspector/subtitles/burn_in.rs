@@ -69,7 +69,7 @@ pub(super) fn settings_subtitle_clear_button(
     frame_icon_button(
         "settings-subtitle-clear-file",
         assets::ICON_TRASH,
-        "Clear subtitle file",
+        "清除字幕文件",
         FrameIconButtonVariant::DestructiveGhost,
         !disabled,
         FrameIconButtonSize {
@@ -147,7 +147,7 @@ pub(super) fn settings_subtitle_style_controls(
                 .gap_2()
                 .child(settings_subtitle_color_field(
                     SettingsSubtitleColorFieldSpec {
-                        label: "Text color",
+                        label: "文本颜色",
                         id: "settings-subtitle-font-color",
                         value: subtitle_color_value(
                             state.config.subtitle_font_color.as_ref(),
@@ -168,7 +168,7 @@ pub(super) fn settings_subtitle_style_controls(
                 ))
                 .child(settings_subtitle_color_field(
                     SettingsSubtitleColorFieldSpec {
-                        label: "Outline color",
+                        label: "描边颜色",
                         id: "settings-subtitle-outline-color",
                         value: subtitle_color_value(
                             state.config.subtitle_outline_color.as_ref(),
@@ -190,7 +190,7 @@ pub(super) fn settings_subtitle_style_controls(
         )
         .child(
             crate::app::components::frame_field()
-                .child(settings_field_label("Position", state.palette))
+                .child(settings_field_label("位置", state.palette))
                 .child(settings_subtitle_position_grid(
                     state.config,
                     state.disabled,
@@ -200,7 +200,7 @@ pub(super) fn settings_subtitle_style_controls(
                 )),
         )
         .child(settings_hint_text(
-            "Style applies to burned-in subtitles only.",
+            "样式仅适用于内嵌字幕。",
             state.palette,
         ))
 }
@@ -234,7 +234,7 @@ pub(super) fn settings_subtitle_position_grid(
     }
     frame_option_field(
         "subtitle-position-select",
-        "Position",
+        "位置",
         grid,
         palette,
         window,

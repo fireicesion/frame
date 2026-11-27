@@ -38,7 +38,7 @@ pub(in crate::app) fn settings_presets_tab(
             && option.is_compatible
             && state.applied_preset_id == Some(option.preset.id.as_str())
         {
-            option.status = Some("Modified");
+            option.status = Some("已修改");
         }
         list = list.child(settings_preset_row(
             option,
@@ -77,7 +77,7 @@ fn settings_presets_save_row(
             FrameTextInputSpec {
                 id: "settings-preset-name-field",
                 value: preset_name,
-                placeholder: "Preset label",
+                placeholder: "预设标签",
                 disabled: settings_disabled,
                 focus: preset_name_focus,
                 kind: FrameTextInputKind::PresetName,
@@ -102,7 +102,7 @@ fn settings_save_preset_button(
 ) -> gpui::Stateful<gpui::Div> {
     frame_text_button(
         "settings-save-preset",
-        "Save",
+        "保存",
         if palette.is_light() {
             ButtonVariant::Accent
         } else {
@@ -190,7 +190,7 @@ fn settings_preset_row(
                 this.child(settings_preset_icon_button(
                     format!("settings-preset-apply-all-{apply_all_id}"),
                     assets::ICON_LIST_CHECKS,
-                    "Apply preset to files…",
+                    "将预设应用到文件…",
                     FrameIconButtonVariant::Ghost,
                     !settings_disabled,
                     palette,
@@ -205,7 +205,7 @@ fn settings_preset_row(
                 this.child(settings_preset_icon_button(
                     format!("settings-preset-delete-{delete_id}"),
                     assets::ICON_TRASH,
-                    "Delete preset",
+                    "删除预设",
                     FrameIconButtonVariant::DestructiveGhost,
                     !settings_disabled,
                     palette,

@@ -744,7 +744,7 @@ fn assert_opus_controls(cx: &mut VisualTestContext, opus_vbr: bool, disabled: bo
             .nodes
             .iter()
             .find(|(_, node)| {
-                node.role() == gpui::Role::TextInput && node.label() == Some("Audio bitrate")
+                node.role() == gpui::Role::TextInput && node.label() == Some("音频比特率")
             })
             .expect("visible bitrate input");
         assert!(window.a11y_node_bounds(*id).is_some());
@@ -754,14 +754,14 @@ fn assert_opus_controls(cx: &mut VisualTestContext, opus_vbr: bool, disabled: bo
             !tree
                 .nodes
                 .iter()
-                .any(|(_, node)| node.label() == Some("Audio quality"))
+                .any(|(_, node)| node.label() == Some("音频质量"))
         );
         let group = tree
             .nodes
             .iter()
             .map(|(_, node)| node)
             .find(|node| {
-                node.role() == gpui::Role::TabList && node.label() == Some("Variable bitrate")
+                node.role() == gpui::Role::TabList && node.label() == Some("可变比特率")
             })
             .expect("Variable bitrate tab group");
         for (label, selected) in [("No", !opus_vbr), ("Yes", opus_vbr)] {
@@ -825,7 +825,7 @@ fn opus_bitrate_and_vbr_controls_support_keyboard_and_copy_in_both_themes_and_sc
                     .iter()
                     .find(|(_, node)| {
                         node.role() == gpui::Role::TextInput
-                            && node.label() == Some("Audio bitrate")
+                            && node.label() == Some("音频比特率")
                     })
                     .unwrap();
                 window.a11y_node_bounds(*id).unwrap()

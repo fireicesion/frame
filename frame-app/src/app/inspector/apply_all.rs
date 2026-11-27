@@ -18,12 +18,12 @@ use gpui::prelude::*;
 use gpui::{Context, PromptButton, PromptLevel, Window, div};
 use std::collections::HashSet;
 
-const DONOR_LOADING: &str = "Wait for this file to finish loading.";
-const DONOR_ERROR: &str = "Choose a file that loaded successfully.";
-const DONOR_LOCKED: &str = "Choose a pending file to copy settings from.";
-const TARGETS_LOADING: &str = "Wait for other files to finish loading.";
-const NO_TARGETS: &str = "No other pending files can use these settings.";
-const UPDATER: &str = "Installing update and restarting...";
+const DONOR_LOADING: &str = "等待此文件加载完成。";
+const DONOR_ERROR: &str = "选择已成功加载的文件。";
+const DONOR_LOCKED: &str = "选择一个待处理文件以复制设置。";
+const TARGETS_LOADING: &str = "等待其他文件加载完成。";
+const NO_TARGETS: &str = "没有其他待处理文件可使用这些设置。";
+const UPDATER: &str = "正在安装更新并重启…";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(in crate::app) enum ApplyAllAvailability {
@@ -251,7 +251,7 @@ impl FrameRoot {
             if !policy.may_apply(&target.config, metadata) {
                 return false;
             }
-            let preset = create_custom_preset(String::new(), "Output settings", &donor.config);
+            let preset = create_custom_preset(String::new(), "输出设置", &donor.config);
             candidate_for(&preset, &target.config, metadata).is_some()
         });
         if available {
@@ -263,7 +263,7 @@ impl FrameRoot {
 
     fn snapshot_apply_all(&self) -> Option<ApplyAllSnapshot> {
         let donor = self.apply_all_donor().ok()?;
-        let preset = create_custom_preset(String::new(), "Output settings", &donor.config);
+        let preset = create_custom_preset(String::new(), "输出设置", &donor.config);
         let snapshot = self.snapshot_batch(&preset, Some(donor));
         (!snapshot.targets.is_empty()).then_some(snapshot)
     }
@@ -448,7 +448,7 @@ impl FrameRoot {
             describe(&all),
         );
         let title = if all.donor.is_some() {
-            "Apply output settings?".to_string()
+            "应用输出设置？".to_string()
         } else {
             format!("Apply \"{}\"?", all.preset.name)
         };
@@ -464,7 +464,7 @@ impl FrameRoot {
             .iter()
             .map(|(label, _)| PromptButton::ok(label.clone()))
             .collect();
-        buttons.push(PromptButton::cancel("Cancel"));
+        buttons.push(PromptButton::cancel("取消"));
         let receiver = window.prompt(PromptLevel::Warning, &title, Some(&detail), &buttons, cx);
         cx.spawn(async move |this, cx| {
             let Ok(answer) = receiver.await else {
@@ -506,7 +506,7 @@ pub(super) fn apply_all_control(
         .child(
             frame_text_button(
                 "settings-apply-all",
-                "Apply to files…",
+                "应用到文件…",
                 if palette.is_light() {
                     ButtonVariant::Accent
                 } else {

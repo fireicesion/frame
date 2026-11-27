@@ -138,7 +138,7 @@ fn final_completion_should_accept_a_legal_zero_packet_wav() {
         Command::new(crate::runtime_binaries::ffprobe_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-show_packets",
                 "-show_streams",
                 "-of",

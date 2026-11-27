@@ -7,8 +7,8 @@ pub(super) const fn settings_subtitle_sv_label(
     target: SettingsSubtitleColorTarget,
 ) -> &'static str {
     match target {
-        SettingsSubtitleColorTarget::Font => "Subtitle font color saturation and brightness",
-        SettingsSubtitleColorTarget::Outline => "Subtitle outline color saturation and brightness",
+        SettingsSubtitleColorTarget::Font => "字幕字体饱和度与亮度",
+        SettingsSubtitleColorTarget::Outline => "字幕描边饱和度与亮度",
     }
 }
 
@@ -16,8 +16,8 @@ pub(super) const fn settings_subtitle_hue_label(
     target: SettingsSubtitleColorTarget,
 ) -> &'static str {
     match target {
-        SettingsSubtitleColorTarget::Font => "Subtitle font color hue",
-        SettingsSubtitleColorTarget::Outline => "Subtitle outline color hue",
+        SettingsSubtitleColorTarget::Font => "字幕字体色相",
+        SettingsSubtitleColorTarget::Outline => "字幕描边色相",
     }
 }
 

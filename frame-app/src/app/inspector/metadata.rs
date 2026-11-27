@@ -22,7 +22,7 @@ pub(in crate::app) fn settings_metadata_tab(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let mut content = crate::app::components::frame_field_group().child(
-        settings_field("Metadata mode", palette)
+        settings_field("元数据模式", palette)
             .child(settings_metadata_mode_grid(
                 config,
                 settings_disabled,
@@ -37,7 +37,7 @@ pub(in crate::app) fn settings_metadata_tab(
     );
 
     if config.metadata.mode != crate::settings::MetadataMode::Clean {
-        content = content.child(settings_field("Metadata fields", palette).child(
+        content = content.child(settings_field("元数据字段", palette).child(
             settings_metadata_fields(
                 config,
                 metadata,
@@ -82,7 +82,7 @@ fn settings_metadata_mode_grid(
     }
     frame_option_field(
         "metadata-mode-select",
-        "Metadata mode",
+        "元数据模式",
         grid,
         palette,
         window,

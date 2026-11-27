@@ -28,7 +28,7 @@ pub(super) fn crop_select(
             let options: Vec<_> = ASPECT_OPTIONS
                 .iter()
                 .map(|o| (o.id, o.display))
-                .chain(std::iter::once(("custom", "Custom")))
+                .chain(std::iter::once(("custom", "自定义")))
                 .collect();
             let selected = if props.custom {
                 "custom"
@@ -39,7 +39,7 @@ pub(super) fn crop_select(
                 "preview-crop-ratio",
                 "crop-options-panel",
                 "crop-ratio-options",
-                "Crop aspect ratio",
+                "裁剪宽高比",
                 112.0,
                 focuses.first,
                 props.option_focuses,
@@ -51,11 +51,11 @@ pub(super) fn crop_select(
             "crop-units",
             "crop-units-panel",
             "crop-unit-options",
-            "Crop units",
+            "裁剪单位",
             96.0,
             props.unit_focus,
             props.unit_option_focuses,
-            vec![("pixels", "Pixels"), ("ratio", "Ratio")],
+            vec![("pixels", "Pixels"), ("ratio", "比例")],
             if props.ratio { "ratio" } else { "pixels" },
         ),
     };

@@ -64,15 +64,15 @@ pub(in crate::settings) struct AudioChannelDefinition {
 pub(in crate::settings) const AUDIO_CHANNEL_DEFINITIONS: [AudioChannelDefinition; 3] = [
     AudioChannelDefinition {
         id: "original",
-        label: "Original",
+        label: "原始",
     },
     AudioChannelDefinition {
         id: "stereo",
-        label: "Stereo",
+        label: "立体声",
     },
     AudioChannelDefinition {
         id: "mono",
-        label: "Mono",
+        label: "单声道",
     },
 ];
 
@@ -126,7 +126,7 @@ pub(in crate::settings) const VIDEO_CODEC_DEFINITIONS: [VideoCodecDefinition; 12
     },
     VideoCodecDefinition {
         codec: "gif",
-        label: "GIF / Palette",
+        label: "GIF / 调色板",
         capability: None,
     },
     VideoCodecDefinition {
@@ -165,7 +165,7 @@ pub(in crate::settings) struct VideoPixelFormatDefinition {
 pub(in crate::settings) const VIDEO_PIXEL_FORMAT_DEFINITIONS: [VideoPixelFormatDefinition; 7] = [
     VideoPixelFormatDefinition {
         id: "auto",
-        label: "Auto",
+        label: "自动",
     },
     VideoPixelFormatDefinition {
         id: "yuv420p",

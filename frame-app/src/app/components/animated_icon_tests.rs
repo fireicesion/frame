@@ -102,7 +102,7 @@ impl gpui::Render for IconTestView {
                 }
                 Control::Disclosure => frame_collapsible(
                     "animated-disclosure",
-                    "Output",
+                    "输出",
                     state != 0,
                     None,
                     |_, _, _| {},

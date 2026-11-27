@@ -32,6 +32,6 @@ pub fn export(path: &Path) -> Result<PathBuf, String> {
         .map_err(|error| error.to_string())?
     {
         SourceFrameExportOutcome::Published { path } => Ok(path),
-        SourceFrameExportOutcome::Cancelled => Err("Source frame export cancelled".into()),
+        SourceFrameExportOutcome::Cancelled => Err("源画面帧导出已取消".into()),
     }
 }

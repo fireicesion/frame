@@ -673,7 +673,7 @@ fn temp_preview_video(label: &str) -> PathBuf {
         Command::new(crate::runtime_binaries::ffmpeg_executable()).args([
             "-hide_banner",
             "-loglevel",
-            "error",
+            "错误",
             "-y",
             "-f",
             "lavfi",
@@ -699,7 +699,7 @@ fn temp_preview_av_sync_video(label: &str) -> PathBuf {
         Command::new(crate::runtime_binaries::ffmpeg_executable()).args([
             "-hide_banner",
             "-loglevel",
-            "error",
+            "错误",
             "-y",
             "-f",
             "lavfi",

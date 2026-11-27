@@ -112,7 +112,7 @@ fn generate_alac(
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-f",
                 "s32le",
                 "-ar",
@@ -216,7 +216,7 @@ fn task(
 fn decoded(path: &Path, ordinal: u32) -> Vec<u8> {
     let result = crate::process_launch::output(
         Command::new(crate::runtime_binaries::ffmpeg_executable())
-            .args(["-v", "error", "-i"])
+            .args(["-v", "错误", "-i"])
             .arg(path)
             .args([
                 "-map",
@@ -242,7 +242,7 @@ fn packets(path: &Path, ordinal: u32) -> Vec<serde_json::Value> {
         Command::new(crate::runtime_binaries::ffprobe_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-select_streams",
                 &format!("a:{ordinal}"),
                 "-show_packets",

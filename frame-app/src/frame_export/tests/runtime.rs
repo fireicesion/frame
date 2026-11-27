@@ -5,7 +5,7 @@ use std::process::Command;
 fn ffmpeg(args: &[OsString]) {
     let result = crate::process_launch::output(
         Command::new(crate::runtime_binaries::ffmpeg_executable())
-            .args(["-hide_banner", "-nostdin", "-loglevel", "error", "-n"])
+            .args(["-hide_banner", "-nostdin", "-loglevel", "错误", "-n"])
             .args(args),
     )
     .unwrap();
@@ -21,7 +21,7 @@ fn probe(path: &Path) -> serde_json::Value {
         Command::new(crate::runtime_binaries::ffprobe_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-show_streams",
                 "-show_frames",
                 "-show_format",

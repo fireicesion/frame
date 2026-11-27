@@ -210,16 +210,16 @@ impl FrameRoot {
                 self.preview_ui.auto_crop.status = AutoCropStatus::Error(
                     match error {
                         AutoCropError::NoReliableCrop => {
-                            "Could not detect a reliable crop. Adjust the frame manually."
+                            "无法检测到可靠的裁剪区域。请手动调整画面。"
                         }
                         AutoCropError::TimedOut => {
-                            "Analysis took too long. Try again or adjust the frame manually."
+                            "分析耗时过长。请重试或手动调整画面。"
                         }
                         AutoCropError::Unavailable(_) => {
                             "Auto crop is unavailable. Check your FFmpeg installation."
                         }
                         _ => {
-                            "Could not analyze this video. Try again or adjust the frame manually."
+                            "无法分析此视频。请重试或手动调整画面。"
                         }
                     }
                     .to_string(),

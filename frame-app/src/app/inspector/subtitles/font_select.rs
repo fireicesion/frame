@@ -43,14 +43,14 @@ pub(super) fn settings_subtitle_font_select(
     let open = state.active_popover == Some(popover);
     let progress = subtitle_popover_progress(popover, open, window, cx);
     frame_field()
-        .child(frame_label("Font", state.palette))
+        .child(frame_label("字体", state.palette))
         .child(frame_select_control(
             FrameSelectProps {
                 id: "settings-subtitle-font-select",
                 panel_id: "settings-subtitle-font-options",
                 list_id: "settings-subtitle-font-options-list",
                 scrollbar_id: "settings-subtitle-font-options-scrollbar",
-                label: "Subtitle font",
+                label: "字幕字体",
                 display,
                 items,
                 enabled: !state.disabled,

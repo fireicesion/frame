@@ -136,9 +136,9 @@ fn stale_native_gestures_cannot_resume_after_a_reconfigured_frame() {
         assert_eq!(
             handle_label,
             if fixture == VisualFixture::PreviewAnamorphicCrop {
-                "Move crop selection"
+                "移动裁剪选区"
             } else {
-                "Move overlay image"
+                "移动叠加图像"
             }
         );
         let old_position = begin_drag(cx, selector);
@@ -217,9 +217,9 @@ fn stale_native_gestures_cannot_resume_after_a_reconfigured_frame() {
         assert_eq!(
             focused_visible_label(cx),
             if fixture == VisualFixture::PreviewAnamorphicCrop {
-                "Crop aspect ratio"
+                "裁剪宽高比"
             } else {
-                "Replace overlay image"
+                "替换叠加图像"
             }
         );
         // No pointer movement occurs while B is pending. Its session has no

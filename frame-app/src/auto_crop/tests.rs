@@ -268,7 +268,7 @@ fn generate_fixture(filter: &str, output: &Path) {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-nostdin",
                 "-f",
                 "lavfi",
@@ -376,7 +376,7 @@ fn real_ffmpeg_uses_display_orientation_and_the_selected_video_stream() {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-nostdin",
                 "-f",
                 "lavfi",
@@ -424,7 +424,7 @@ fn real_ffmpeg_uses_display_orientation_and_the_selected_video_stream() {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-nostdin",
                 "-display_rotation",
                 "90",

@@ -252,9 +252,9 @@ fn unavailable_selected_hardware_preserves_the_draft_and_distinguishes_inventory
     for (inventory, reason) in [
         (
             EncoderInventory::Unknown,
-            "Encoder availability not checked",
+            "尚未检查编码器可用性",
         ),
-        (EncoderInventory::Failed, "Encoder list could not be read"),
+        (EncoderInventory::Failed, "无法读取编码器列表"),
         (
             EncoderInventory::Complete,
             "Encoder is not included in this FFmpeg",

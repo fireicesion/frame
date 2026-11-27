@@ -40,16 +40,16 @@ fn removing_queue_rows_restores_visible_focus_including_the_last_row() {
     });
     cx.update(|window, _| window.set_a11y_forced(true));
     draw(cx);
-    tab_to_label(cx, "Remove file");
+    tab_to_label(cx, "移除文件");
     press(cx, "enter");
-    assert_eq!(focused_node(cx)["aria"]["label"], "File queue");
-    tab_to_label(cx, "Remove file");
+    assert_eq!(focused_node(cx)["aria"]["label"], "文件队列");
+    tab_to_label(cx, "移除文件");
     press(cx, "enter");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Open file");
+    assert_eq!(focused_node(cx)["aria"]["label"], "打开文件");
     press(cx, "shift-tab");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Settings");
+    assert_eq!(focused_node(cx)["aria"]["label"], "设置");
     press(cx, "tab");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Open file");
+    assert_eq!(focused_node(cx)["aria"]["label"], "打开文件");
 }
 
 #[test]
@@ -71,14 +71,14 @@ fn queue_action_focus_survives_conversion_status_changes() {
     });
     cx.update(|window, _| window.set_a11y_forced(true));
     draw(cx);
-    tab_to_label(cx, "Pause conversion");
+    tab_to_label(cx, "暂停转换");
     let primary = focus(cx);
     for (status, label) in [
-        (FileStatus::Paused, "Resume conversion"),
-        (FileStatus::Completed, "Convert again"),
-        (FileStatus::Idle, "Remove file"),
-        (FileStatus::Queued, "Cancel conversion"),
-        (FileStatus::Cancelling, "File queue"),
+        (FileStatus::Paused, "继续转换"),
+        (FileStatus::Completed, "再次转换"),
+        (FileStatus::Idle, "移除文件"),
+        (FileStatus::Queued, "取消转换"),
+        (FileStatus::Cancelling, "文件队列"),
     ] {
         root.update(cx, |root, cx| {
             root.file_queue.update_status(&id, status, 25);
@@ -223,16 +223,16 @@ fn every_view_has_named_visible_tab_stops_and_reversible_traversal() {
             );
             // Expected landmarks prevent an accidentally shortened cycle passing.
             let landmarks: &[&str] = match fixture {
-                VisualFixture::SettingsOutput => &["Re-encode", "Container", "Output name"],
-                VisualFixture::SettingsVideo => &["Custom", "Video CRF"],
-                VisualFixture::SettingsPresets => &["Preset name", "Discord"],
+                VisualFixture::SettingsOutput => &["重新编码", "容器", "输出名称"],
+                VisualFixture::SettingsVideo => &["自定义", "视频 CRF"],
+                VisualFixture::SettingsPresets => &["预设名称", "Discord"],
                 VisualFixture::PreviewCrop | VisualFixture::PreviewCropCustom => &[
-                    "Crop aspect ratio",
-                    "Move crop selection",
+                    "裁剪宽高比",
+                    "移动裁剪选区",
                     "Resize crop top left corner",
                 ],
-                VisualFixture::AppSettings => &["Close settings", "Theme", "Check now"],
-                VisualFixture::UpdateAvailable => &["Close update dialog", "Later", "Download"],
+                VisualFixture::AppSettings => &["关闭设置", "主题", "立即检查"],
+                VisualFixture::UpdateAvailable => &["关闭更新对话框", "稍后", "下载"],
                 _ => &[],
             };
             for name in landmarks {
@@ -244,7 +244,7 @@ fn every_view_has_named_visible_tab_stops_and_reversible_traversal() {
             // Playback controls appear while focus is inside Preview, then unmount
             // when focus leaves. Their reveal/traversal has a dedicated test; compare
             // the stable controls here, in both directions through that region.
-            let contextual = ["Play preview", "Pause preview", "Trim preview"];
+            let contextual = ["播放预览", "暂停预览", "裁剪预览"];
             for (expected, name) in seen.iter().zip(&names).rev() {
                 if contextual.contains(&name.as_str()) {
                     continue;
@@ -329,11 +329,11 @@ fn virtual_queue_keyboard_selection_reaches_offscreen_files_without_toggling_the
     draw(cx);
     for _ in 0..40 {
         press(cx, "tab");
-        if focused_node(cx)["aria"]["label"] == "File queue" {
+        if focused_node(cx)["aria"]["label"] == "文件队列" {
             break;
         }
     }
-    assert_eq!(focused_node(cx)["aria"]["label"], "File queue");
+    assert_eq!(focused_node(cx)["aria"]["label"], "文件队列");
     let selection_before = root.read_with(cx, |root, _| root.file_queue.batch_selection_state());
     let initial_runtime_key =
         root.read_with(cx, |root, _| root.preview_ui.pending_runtime_key.clone());
@@ -494,7 +494,7 @@ fn logs_reveal_distant_tabs_and_keep_the_output_focus_ring_inside_its_clip() {
     press(cx, "tab"); // Copy
     press(cx, "tab"); // Log output
     let node = focused_node(cx);
-    assert_eq!(node["aria"]["label"], "Conversion log output");
+    assert_eq!(node["aria"]["label"], "转换日志输出");
     let bounds = cx.debug_bounds("logs-output").expect("log output bounds");
     cx.update(|window, _| {
         let ring_bounds = bounds
@@ -542,7 +542,7 @@ fn update_release_notes_can_be_scrolled_and_left_in_both_directions() {
     cx.update(|window, _| window.set_a11y_forced(true));
     draw(cx);
     press(cx, "tab");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Release notes");
+    assert_eq!(focused_node(cx)["aria"]["label"], "版本说明");
     let notes = focus(cx);
     press(cx, "end");
     assert!(
@@ -566,7 +566,7 @@ fn update_release_notes_can_be_scrolled_and_left_in_both_directions() {
     press(cx, "shift-tab");
     assert_eq!(focus(cx), notes);
     press(cx, "shift-tab");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Close update dialog");
+    assert_eq!(focused_node(cx)["aria"]["label"], "关闭更新对话框");
     press(cx, "shift-tab");
-    assert_eq!(focused_node(cx)["aria"]["label"], "Download");
+    assert_eq!(focused_node(cx)["aria"]["label"], "下载");
 }

@@ -73,7 +73,7 @@ impl gpui::Render for IconTooltipView {
                 IconControl::Shared => frame_icon_button(
                     control.id(),
                     assets::ICON_REFRESH,
-                    "Reset filter",
+                    "重置滤镜",
                     FrameIconButtonVariant::Ghost,
                     enabled,
                     ICON_SIZE,
@@ -87,7 +87,7 @@ impl gpui::Render for IconTooltipView {
                     assets::ICON_CHECK,
                     active,
                     color(palette.success),
-                    if active { "Logs copied" } else { "Copy logs" },
+                    if active { "日志已复制" } else { "复制日志" },
                     FrameIconButtonVariant::Ghost,
                     enabled,
                     ICON_SIZE,
@@ -108,9 +108,9 @@ impl gpui::Render for IconTooltipView {
                         assets::ICON_PAUSE
                     },
                     if active {
-                        "Resume conversion"
+                        "继续转换"
                     } else {
-                        "Pause conversion"
+                        "暂停转换"
                     },
                     FrameIconButtonVariant::Ghost,
                     enabled,
@@ -271,14 +271,14 @@ fn copied_icon_updates_the_visible_tooltip_together_with_its_accessible_label() 
     let mut app = TestAppContext::single();
     let (view, cx) = control_window(&mut app, IconControl::Swap);
     press(cx, "tab");
-    assert_eq!(focused_label(cx), "Copy logs");
+    assert_eq!(focused_label(cx), "复制日志");
     let original = cx.debug_bounds("frame-tooltip-bubble").unwrap();
     view.update(cx, |view, cx| {
         view.active = true;
         cx.notify();
     });
     draw(cx);
-    assert_eq!(focused_label(cx), "Logs copied");
+    assert_eq!(focused_label(cx), "日志已复制");
     let copied = cx.debug_bounds("frame-tooltip-bubble").unwrap();
     assert!(
         copied.size.width > original.size.width,
@@ -293,7 +293,7 @@ fn queue_action_tooltip_uses_the_current_action_while_preserving_its_registered_
     press(cx, "tab");
     let expected_focus = view.read_with(cx, |view, _| view.action_focus.clone());
     assert!(cx.update(|window, _| expected_focus.is_focused(window)));
-    assert_eq!(focused_label(cx), "Pause conversion");
+    assert_eq!(focused_label(cx), "暂停转换");
     assert!(cx.debug_bounds("tooltip-tooltip-pause-action").is_some());
     view.update(cx, |view, cx| {
         view.active = true;
@@ -301,7 +301,7 @@ fn queue_action_tooltip_uses_the_current_action_while_preserving_its_registered_
     });
     draw(cx);
     assert!(cx.update(|window, _| expected_focus.is_focused(window)));
-    assert_eq!(focused_label(cx), "Resume conversion");
+    assert_eq!(focused_label(cx), "继续转换");
     assert!(cx.debug_bounds("tooltip-tooltip-pause-action").is_none());
     assert!(cx.debug_bounds("tooltip-tooltip-resume-action").is_some());
     press(cx, "enter");
@@ -450,7 +450,7 @@ fn assert_logs_copy_feedback(root: &Entity<FrameRoot>, cx: &mut VisualTestContex
                 .as_object()
                 .unwrap()
                 .values()
-                .any(|node| node["aria"]["label"] == "Logs copied")
+                .any(|node| node["aria"]["label"] == "日志已复制")
         );
     });
 }
@@ -491,15 +491,15 @@ fn keyboard_copy_keeps_the_updated_feedback_tooltip_and_escape_dismisses_it() {
         draw(cx);
         for _ in 0..40 {
             press(cx, "tab");
-            if focused_label(cx) == "Copy logs" {
+            if focused_label(cx) == "复制日志" {
                 break;
             }
         }
-        assert_eq!(focused_label(cx), "Copy logs");
+        assert_eq!(focused_label(cx), "复制日志");
         let before = cx.debug_bounds("frame-tooltip-bubble").unwrap();
         press(cx, key);
         assert_logs_copy_feedback(&root, cx);
-        assert_eq!(focused_label(cx), "Logs copied");
+        assert_eq!(focused_label(cx), "日志已复制");
         let after = cx.debug_bounds("frame-tooltip-bubble").unwrap();
         assert!(after.size.width > before.size.width);
         press(cx, "escape");

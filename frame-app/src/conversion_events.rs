@@ -490,7 +490,7 @@ mod tests {
             ("paused", FileStatus::Paused),
             ("cancelling", FileStatus::Cancelling),
             ("completed", FileStatus::Completed),
-            ("error", FileStatus::Error),
+            ("错误", FileStatus::Error),
         ] {
             let mut file = FileItem::from_path(id, "/tmp/source.mp4", 1);
             file.status = status;
@@ -514,7 +514,7 @@ mod tests {
                 "paused",
                 "cancelling",
                 "completed",
-                "error"
+                "错误"
             ]
         );
         for selected in [
@@ -540,7 +540,7 @@ mod tests {
                 "paused",
                 "cancelling",
                 "completed",
-                "error",
+                "错误",
                 "orphan",
                 "missing",
             ] {

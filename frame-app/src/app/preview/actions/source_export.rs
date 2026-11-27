@@ -45,7 +45,7 @@ impl SourceFrameExportUiState {
     ) -> Result<ConversionProcessController, ConversionError> {
         if self.job.is_some() {
             return Err(ConversionError::InvalidInput(
-                "A source frame export is already running.".into(),
+                "源画面帧导出已在运行。".into(),
             ));
         }
         let controller = ConversionProcessController::default();
@@ -129,39 +129,39 @@ fn source_frame_context(
     flatpak: bool,
 ) -> Result<SourceFrameContext<'_>, &'static str> {
     if root.preview_ui.source_export.job.is_some() {
-        return Err("Wait for the current source frame export to finish.");
+        return Err("等待当前源画面帧导出完成。");
     }
     if flatpak {
-        return Err("Source frame export is unavailable in Flatpak.");
+        return Err("Flatpak 中不提供源画面帧导出。");
     }
     if root.update_installation_in_progress() {
-        return Err("Wait for the update to finish.");
+        return Err("等待更新完成。");
     }
     let file = root
         .file_queue
         .selected_file()
-        .ok_or("Choose a video or image.")?;
+        .ok_or("选择视频或图像。")?;
     let metadata = root
         .source_metadata
         .ready_metadata_for(&file.id)
-        .ok_or("Wait for the source details to load.")?;
+        .ok_or("等待源详细信息加载。")?;
     let source_kind = metadata.source_kind();
     if !matches!(source_kind, SourceKind::Video | SourceKind::Image) {
-        return Err("Choose a video or image.");
+        return Err("选择视频或图像。");
     }
     let video_stream_index = metadata
         .video_stream_index
-        .ok_or("No video stream is available.")?;
+        .ok_or("没有可用的视频流。")?;
     let output_directory = root
         .default_output_directory
         .as_ref()
-        .ok_or("Choose an output folder.")?;
+        .ok_or("选择输出文件夹。")?;
     let preview = &root.preview_ui;
     if preview.crop_mode || preview.overlay.overlay_mode() {
-        return Err("Finish editing crop or overlay before exporting a source frame.");
+        return Err("导出源画面帧前请先完成裁剪或叠加编辑。");
     }
     if preview.pending_runtime_key.is_some() || root.preview_media_snapshot_sync_blocked() {
-        return Err("Wait for the preview to reach the selected position.");
+        return Err("等待预览到达所选位置。");
     }
     if preview.playback_file_id.as_deref() != Some(file.id.as_str())
         || preview
@@ -169,7 +169,7 @@ fn source_frame_context(
             .as_ref()
             .is_none_or(|key| (&key.file_id, &key.path) != (&file.id, &file.path))
     {
-        return Err("Wait for the selected source preview.");
+        return Err("等待所选源的预览。");
     }
     Ok(SourceFrameContext {
         file,
@@ -189,9 +189,9 @@ fn source_frame_intent(
     let seconds = if source.kind == SourceKind::Image {
         0.0
     } else if preview.playback.is_playing() {
-        let snapshot = snapshot.ok_or("Wait for the playback clock.")?;
+        let snapshot = snapshot.ok_or("等待播放时钟。")?;
         if snapshot.file_id != source.file.id || snapshot.status != PreviewSessionStatus::Ready {
-            return Err("Wait for the selected source preview.");
+            return Err("等待所选源的预览。");
         }
         snapshot.playback.position_seconds
     } else {
@@ -200,7 +200,7 @@ fn source_frame_intent(
     let position_microseconds = Duration::try_from_secs_f64(seconds)
         .ok()
         .and_then(|position| u64::try_from(position.as_micros()).ok())
-        .ok_or("The source position cannot be exported.")?;
+        .ok_or("无法导出源位置。")?;
     Ok(SourceFrameExportIntent {
         source_id: source.file.id.clone(),
         source_path: PathBuf::from(&source.file.path),
@@ -256,7 +256,7 @@ impl FrameRoot {
             running: self.source_frame_export_running(),
             result_name: self.preview_ui.source_export.result.as_ref().map(|result| {
                 result.path.file_name().map_or_else(
-                    || "Source frame".into(),
+                    || "源画面帧".into(),
                     |name| name.to_string_lossy().into_owned(),
                 )
             }),
@@ -386,21 +386,21 @@ impl FrameRoot {
                 return;
             }
             Ok(_) => (
-                "Source frame is not a file",
+                "源画面帧不是文件",
                 format!(
                     "The saved source frame path is no longer a file:\n{}\nExport the source frame again to create a new result.",
                     path.display()
                 ),
             ),
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => (
-                "Source frame not found",
+                "找不到源画面帧",
                 format!(
                     "The source frame may have been moved or deleted:\n{}\nExport the source frame again to create a new result.",
                     path.display()
                 ),
             ),
             Err(error) => (
-                "Unable to access source frame",
+                "无法访问源画面帧",
                 format!(
                     "Unable to access {}: {error}\nCheck that the drive is available and you have permission to open the file.",
                     path.display()
@@ -411,7 +411,7 @@ impl FrameRoot {
             gpui::PromptLevel::Warning,
             title,
             Some(&detail),
-            &[gpui::PromptButton::cancel("Cancel")],
+            &[gpui::PromptButton::cancel("取消")],
             cx,
         );
         cx.spawn(async move |_, _| {

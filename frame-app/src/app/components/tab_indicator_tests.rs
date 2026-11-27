@@ -49,7 +49,7 @@ impl gpui::Render for TabsTestView {
                 .collect();
             let tabs = frame_option_tabs(
                 "indicator-options",
-                "Metadata",
+                "元数据",
                 choices,
                 theme::palette(mode),
                 window,

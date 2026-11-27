@@ -18,7 +18,7 @@ pub(super) fn settings_subtitle_font_size_select(
         .subtitle_font_size
         .as_deref()
         .filter(|s| !s.is_empty())
-        .unwrap_or("Default");
+        .unwrap_or("默认");
     let options = subtitle_font_size_options(state.config, state.disabled);
     let count = options.len();
     let values: Vec<String> = options
@@ -46,14 +46,14 @@ pub(super) fn settings_subtitle_font_size_select(
     let open = state.active_popover == Some(popover);
     let progress = subtitle_popover_progress(popover, open, window, cx);
     frame_field()
-        .child(frame_label("Size", state.palette))
+        .child(frame_label("大小", state.palette))
         .child(frame_select_control(
             FrameSelectProps {
                 id: "settings-subtitle-font-size-select",
                 panel_id: "settings-subtitle-font-size-options",
                 list_id: "settings-subtitle-font-size-options-list",
                 scrollbar_id: "settings-subtitle-font-size-options-scrollbar",
-                label: "Subtitle font size",
+                label: "字幕字号",
                 display,
                 items,
                 enabled: !state.disabled,

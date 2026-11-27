@@ -115,7 +115,7 @@ fn split_pointer_entry_keeps_the_scrolled_row_until_click_in_both_directions_and
             pointer_down(cx, bounds.center());
             assert_eq!(
                 keyboard_tests::focused_node(cx)["aria"]["label"],
-                "File queue"
+                "文件队列"
             );
             assert_eq!(
                 selected(&root, cx),
@@ -188,7 +188,7 @@ fn child_controls_preserve_the_viewport_and_do_not_suppress_later_a11y_focus() {
                 assert!(
                     tree["gpui_focus"]
                         .as_str()
-                        .is_none_or(|id| { tree["nodes"][id]["aria"]["label"] != "File queue" })
+                        .is_none_or(|id| { tree["nodes"][id]["aria"]["label"] != "文件队列" })
                 );
             });
             if checkbox {
@@ -209,7 +209,7 @@ fn child_controls_preserve_the_viewport_and_do_not_suppress_later_a11y_focus() {
                 });
                 // Move the viewport away from the new selection before Focus.
                 wheel(cx, 1600.0 * scale.factor());
-                a11y_focus(cx, "File queue");
+                a11y_focus(cx, "文件队列");
                 let row = target_bounds(cx);
                 let viewport = cx.debug_bounds("file-list-body").unwrap();
                 assert_eq!(row.intersect(&viewport), row);
@@ -220,7 +220,7 @@ fn child_controls_preserve_the_viewport_and_do_not_suppress_later_a11y_focus() {
                     root.read_with(cx, |root, _| root.file_queue.files().len()),
                     500
                 );
-                a11y_focus(cx, "File queue");
+                a11y_focus(cx, "文件队列");
                 assert_first_row_visible(cx);
             }
         }
@@ -232,7 +232,7 @@ fn keyboard_programmatic_and_a11y_focus_after_wheel_still_reveal_selection() {
     for origin in ["tab", "programmatic", "a11y"] {
         let mut app = TestAppContext::single();
         let (root, cx) = queue_window(&mut app, ScalePreset::Percent100);
-        a11y_focus(cx, "File queue");
+        a11y_focus(cx, "文件队列");
         let list_focus = focus(cx);
         cx.update(gpui::Window::blur);
         draw(cx);
@@ -241,10 +241,10 @@ fn keyboard_programmatic_and_a11y_focus_after_wheel_still_reveal_selection() {
         let before = selected(&root, cx);
         match origin {
             "tab" => {
-                a11y_focus(cx, "Add source");
+                a11y_focus(cx, "添加源文件");
                 for _ in 0..40 {
                     press(cx, "tab");
-                    if keyboard_tests::focused_node(cx)["aria"]["label"] == "File queue" {
+                    if keyboard_tests::focused_node(cx)["aria"]["label"] == "文件队列" {
                         break;
                     }
                 }
@@ -253,11 +253,11 @@ fn keyboard_programmatic_and_a11y_focus_after_wheel_still_reveal_selection() {
                 cx.update(|window, cx| list_focus.focus(window, cx));
                 draw(cx);
             }
-            _ => a11y_focus(cx, "File queue"),
+            _ => a11y_focus(cx, "文件队列"),
         }
         assert_eq!(
             keyboard_tests::focused_node(cx)["aria"]["label"],
-            "File queue"
+            "文件队列"
         );
         assert_eq!(selected(&root, cx), before);
         assert_first_row_visible(cx);
@@ -268,7 +268,7 @@ fn keyboard_programmatic_and_a11y_focus_after_wheel_still_reveal_selection() {
 fn pointer_marker_is_consumed_even_when_focus_leaves_and_returns_between_frames() {
     let mut app = TestAppContext::single();
     let (_, cx) = queue_window(&mut app, ScalePreset::Percent100);
-    a11y_focus(cx, "File queue");
+    a11y_focus(cx, "文件队列");
     wheel(cx, -1600.0);
     let bounds = target_bounds(cx);
     // The previous render still records list focus: entered will be false.
@@ -278,7 +278,7 @@ fn pointer_marker_is_consumed_even_when_focus_leaves_and_returns_between_frames(
     pointer_up(cx, point(px(0.0), px(0.0)));
     cx.update(gpui::Window::blur);
     draw(cx);
-    a11y_focus(cx, "File queue");
+    a11y_focus(cx, "文件队列");
     assert_first_row_visible(cx);
 }
 

@@ -64,7 +64,7 @@ pub(in crate::app) fn update_release_notes_block(
     div()
         .id("update-dialog-release-notes")
         .role(gpui::Role::Pane)
-        .aria_label("Release notes")
+        .aria_label("版本说明")
         .focusable()
         .tab_stop(true)
         .map(|element| focus_ring_base(element, palette))
@@ -111,7 +111,7 @@ pub(in crate::app) fn normalized_release_note_lines(notes: &str) -> Vec<String> 
         lines.pop();
     }
     if lines.is_empty() {
-        vec!["No release notes were published for this version.".to_string()]
+        vec!["此版本未发布版本说明。".to_string()]
     } else {
         lines
     }

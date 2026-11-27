@@ -48,7 +48,7 @@ impl ConversionProcessController {
     pub fn update_max_concurrency(&self, value: usize) -> Result<(), ConversionError> {
         if value == 0 {
             return Err(ConversionError::InvalidInput(
-                "Max concurrency must be at least 1".to_string(),
+                "最大并发数至少为 1".to_string(),
             ));
         }
 
@@ -309,7 +309,7 @@ mod tests {
         .expect_err("mismatched process identity should fail");
 
         assert!(
-            error.to_string().contains("Task not found"),
+            error.to_string().contains("找不到任务"),
             "unexpected error: {error}"
         );
     }

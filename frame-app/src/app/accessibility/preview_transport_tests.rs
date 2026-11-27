@@ -555,21 +555,21 @@ fn preview_trim_and_position_remain_separate_keyboard_sliders() {
     cx.update(|window, _| window.set_a11y_forced(true));
     open_preview_trim(cx);
     let original_end = root.read_with(cx, |root, _| root.preview_ui.playback.end_value());
-    tab_to_label(cx, "Trim start");
+    tab_to_label(cx, "裁剪起点");
     press(cx, "right");
     let start = root.read_with(cx, |root, _| {
         assert!(root.preview_ui.playback.start_value() > 0.0);
         assert!((root.preview_ui.playback.end_value() - original_end).abs() < f64::EPSILON);
         root.preview_ui.playback.start_value()
     });
-    tab_to_label(cx, "Trim end");
+    tab_to_label(cx, "裁剪终点");
     press(cx, "left");
     let end = root.read_with(cx, |root, _| {
         assert!(root.preview_ui.playback.end_value() < original_end);
         assert!((root.preview_ui.playback.start_value() - start).abs() < f64::EPSILON);
         root.preview_ui.playback.end_value()
     });
-    tab_to_label(cx, "Preview position");
+    tab_to_label(cx, "预览位置");
     press(cx, "pageup");
     root.read_with(cx, |root, _| {
         let playback = &root.preview_ui.playback;
@@ -592,10 +592,10 @@ fn preview_transport_reveals_on_keyboard_focus_and_returns_focus_after_trim() {
             cx.update(|window, _| window.set_a11y_forced(true));
             draw(cx);
 
-            tab_to_label(cx, "Preview canvas");
+            tab_to_label(cx, "预览画布");
             assert!(cx.debug_bounds("preview-playback-toggle").is_some());
             assert!(cx.debug_bounds("preview-trim-trigger").is_some());
-            tab_to_label(cx, "Trim preview");
+            tab_to_label(cx, "裁剪预览");
             let trigger_focus = focus(cx);
             press(cx, "enter");
             assert!(cx.debug_bounds("preview-trim-panel").is_some());
@@ -610,13 +610,13 @@ fn preview_transport_reveals_on_keyboard_focus_and_returns_focus_after_trim() {
             assert_eq!(focus(cx), trigger_focus);
 
             press(cx, "enter");
-            tab_to_label(cx, "Preview start time");
-            tab_to_label(cx, "Preview end time");
-            tab_to_label(cx, "Preview position");
+            tab_to_label(cx, "预览开始时间");
+            tab_to_label(cx, "预览结束时间");
+            tab_to_label(cx, "预览位置");
             press(cx, "escape");
             assert!(cx.debug_bounds("preview-trim-panel").is_none());
             assert_eq!(focus(cx), trigger_focus);
-            tab_to_label(cx, "Source");
+            tab_to_label(cx, "源文件");
             assert!(cx.debug_bounds("preview-playback-toggle").is_none());
         }
     }
@@ -763,7 +763,7 @@ fn preview_trim_escape_cancels_draft_and_outside_click_commits_without_stealing_
     assert!(cx.debug_bounds("preview-trim-panel").is_some());
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Preview start time"
+        "预览开始时间"
     );
     root.read_with(cx, |root, _| {
         assert_eq!(
@@ -776,7 +776,7 @@ fn preview_trim_escape_cancels_draft_and_outside_click_commits_without_stealing_
     assert!(cx.debug_bounds("preview-trim-panel").is_none());
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Trim preview"
+        "裁剪预览"
     );
 
     press(cx, "enter");
@@ -797,7 +797,7 @@ fn preview_trim_escape_cancels_draft_and_outside_click_commits_without_stealing_
     });
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Preview canvas"
+        "预览画布"
     );
 
     open_preview_trim(cx);
@@ -809,7 +809,7 @@ fn preview_trim_escape_cancels_draft_and_outside_click_commits_without_stealing_
     assert!(cx.debug_bounds("preview-trim-panel").is_none());
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Close settings"
+        "关闭设置"
     );
     root.read_with(cx, |root, _| {
         assert!((root.preview_ui.playback.end_value() - 60.0).abs() < f64::EPSILON);
@@ -894,6 +894,6 @@ fn preview_trim_dismissal_ends_drag_and_media_selection_preserves_visible_focus(
     assert!(cx.debug_bounds("preview-playback-toggle").is_none());
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "File queue"
+        "文件队列"
     );
 }

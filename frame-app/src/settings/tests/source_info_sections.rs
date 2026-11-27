@@ -22,18 +22,18 @@ fn source_info_sections_for_images_use_file_information_only() {
     assert_eq!(
         sections,
         vec![SourceInfoSection::Rows {
-            title: "File information",
+            title: "文件信息",
             rows: vec![
                 SourceInfoRow {
-                    label: "Image codec",
+                    label: "图像编解码器",
                     value: "png".to_string(),
                 },
                 SourceInfoRow {
-                    label: "Dimensions",
+                    label: "尺寸",
                     value: "640×480".to_string(),
                 },
                 SourceInfoRow {
-                    label: "Pixel format",
+                    label: "像素格式",
                     value: "rgba".to_string(),
                 },
             ],
@@ -61,35 +61,35 @@ fn source_info_sections_for_video_include_file_and_video_rows() {
         sections,
         vec![
             SourceInfoSection::Rows {
-                title: "File information",
+                title: "文件信息",
                 rows: vec![
                     SourceInfoRow {
-                        label: "Duration",
+                        label: "时长",
                         value: "00:00:10".to_string(),
                     },
                     SourceInfoRow {
-                        label: "Container bitrate",
+                        label: "容器比特率",
                         value: "2.5 Mb/s".to_string(),
                     },
                 ],
             },
             SourceInfoSection::Rows {
-                title: "Video stream",
+                title: "视频流",
                 rows: vec![
                     SourceInfoRow {
-                        label: "Video codec",
+                        label: "视频编解码器",
                         value: "h264".to_string(),
                     },
                     SourceInfoRow {
-                        label: "Dimensions",
+                        label: "尺寸",
                         value: "1920×1080".to_string(),
                     },
                     SourceInfoRow {
-                        label: "Frame rate",
+                        label: "帧率",
                         value: "59.94 fps".to_string(),
                     },
                     SourceInfoRow {
-                        label: "Video bitrate",
+                        label: "视频比特率",
                         value: "2.2 Mb/s".to_string(),
                     },
                 ],
@@ -107,7 +107,7 @@ fn source_info_sections_show_transport_program_fields() {
             packet_size: Some(192),
             program_id: Some(7),
             service_name: Some("Camera".to_string()),
-            service_provider: Some("Frame".to_string()),
+            service_provider: Some("帧".to_string()),
         }),
         ..SourceMetadata::default()
     };
@@ -116,15 +116,15 @@ fn source_info_sections_show_transport_program_fields() {
     let rows = sections
         .iter()
         .find_map(|section| match section {
-            SourceInfoSection::Rows { title, rows } if *title == "Transport stream" => Some(rows),
+            SourceInfoSection::Rows { title, rows } if *title == "传输流" => Some(rows),
             _ => None,
         })
         .unwrap();
 
-    assert_eq!(row_value(rows, "Packet size"), Some("192 bytes"));
-    assert_eq!(row_value(rows, "Program ID"), Some("7"));
-    assert_eq!(row_value(rows, "Service name"), Some("Camera"));
-    assert_eq!(row_value(rows, "Service provider"), Some("Frame"));
+    assert_eq!(row_value(rows, "数据包大小"), Some("192 bytes"));
+    assert_eq!(row_value(rows, "节目 ID"), Some("7"));
+    assert_eq!(row_value(rows, "服务名称"), Some("Camera"));
+    assert_eq!(row_value(rows, "服务提供者"), Some("帧"));
 }
 
 #[test]
@@ -148,5 +148,5 @@ fn source_info_sections_for_audio_tracks_include_track_rows() {
         panic!("audio metadata should render audio tracks");
     };
 
-    assert_eq!(row_value(&tracks[0].rows, "Sample rate"), Some("48 kHz"));
+    assert_eq!(row_value(&tracks[0].rows, "采样率"), Some("48 kHz"));
 }

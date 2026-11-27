@@ -103,7 +103,7 @@ pub(in crate::app) fn file_list_header(
                     }
                 },
             )),
-            "Select all files for conversion",
+            "选择所有文件进行转换",
             selection_enabled,
             selection.is_checked,
             selection.is_indeterminate,
@@ -128,19 +128,19 @@ pub(in crate::app) fn file_list_header(
                         .child(header_checkbox),
                 )
                 .child(
-                    header_label("Name", 5, false)
+                    header_label("名称", 5, false)
                         .debug_selector(|| "file-list-header-col-name".to_string()),
                 )
                 .child(
-                    header_label("Size", 2, true)
+                    header_label("大小", 2, true)
                         .debug_selector(|| "file-list-header-col-size".to_string()),
                 )
                 .child(
-                    header_label("Target", 2, true)
+                    header_label("目标", 2, true)
                         .debug_selector(|| "file-list-header-col-target".to_string()),
                 )
                 .child(
-                    header_label("State", 2, true)
+                    header_label("状态", 2, true)
                         .debug_selector(|| "file-list-header-col-state".to_string()),
                 ),
         )
@@ -154,7 +154,7 @@ pub(in crate::app) fn file_list_header(
                 .font_weight(theme::TEXT_WEIGHT_MEDIUM)
                 .text_color(color(palette.text_muted))
                 .text_right()
-                .child(theme::ui_text("Actions")),
+                .child(theme::ui_text("操作")),
         )
         .child(panel_bottom_separator(palette))
 }
@@ -220,7 +220,7 @@ pub(in crate::app) fn file_list_body(
         .id("file-list-body")
         .debug_selector(|| "file-list-body".to_string())
         .role(gpui::Role::List)
-        .aria_label("File queue")
+        .aria_label("文件队列")
         .aria_description(
             "Use Up and Down to select a file; Space toggles its conversion selection.",
         )
@@ -278,7 +278,7 @@ pub(in crate::app) fn file_list_body(
         .overflow_hidden();
     if queue.files().is_empty() {
         return body.child(frame_empty(
-            theme::ui_text("Drop files or use Add Source"),
+            theme::ui_text("拖放文件或使用“添加源文件”"),
             palette,
         ));
     }
@@ -607,17 +607,17 @@ fn row_primary_action_button(
         RowPrimaryAction::Pause => (
             "file-row-action-pause",
             assets::ICON_PAUSE,
-            "Pause conversion",
+            "暂停转换",
         ),
         RowPrimaryAction::Resume => (
             "file-row-action-resume",
             assets::ICON_PLAY,
-            "Resume conversion",
+            "继续转换",
         ),
         RowPrimaryAction::Reconvert => (
             "file-row-action-reconvert",
             assets::ICON_REFRESH,
-            "Convert again",
+            "再次转换",
         ),
     };
     let id = file_id;
@@ -670,9 +670,9 @@ fn row_secondary_action_button(
         RowSecondaryAction::Cancel => (
             "file-row-action-cancel",
             assets::ICON_SQUARE,
-            "Cancel conversion",
+            "取消转换",
         ),
-        RowSecondaryAction::Delete => ("file-row-action-delete", assets::ICON_TRASH, "Remove file"),
+        RowSecondaryAction::Delete => ("file-row-action-delete", assets::ICON_TRASH, "移除文件"),
     };
     let id = file_id;
     Some(

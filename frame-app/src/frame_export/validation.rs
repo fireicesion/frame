@@ -12,7 +12,7 @@ pub(super) fn validate_png(bytes: &[u8], decoded_limit: u64) -> Result<(), Conve
     let mut reader = decoder.read_info().map_err(|error| invalid_png(&error))?;
     if reader.info().animation_control.is_some() {
         return Err(ConversionError::Worker(
-            "Source frame output must contain one still PNG".into(),
+            "源画面帧输出必须包含一张静态 PNG".into(),
         ));
     }
     let (color, depth) = reader.output_color_type();
@@ -32,11 +32,11 @@ pub(super) fn validate_png(bytes: &[u8], decoded_limit: u64) -> Result<(), Conve
             ))
         })?;
     let size = usize::try_from(pixel_bytes).map_err(|_| {
-        ConversionError::Worker("Source frame is too large for this platform".into())
+        ConversionError::Worker("源画面帧对此平台过大".into())
     })?;
     if reader.output_buffer_size() != Some(size) {
         return Err(ConversionError::Worker(
-            "Source frame has invalid PNG dimensions".into(),
+            "源画面帧的 PNG 尺寸无效".into(),
         ));
     }
     let mut pixels = Vec::new();
@@ -54,7 +54,7 @@ pub(super) fn validate_png(bytes: &[u8], decoded_limit: u64) -> Result<(), Conve
     drop(reader);
     if input.position() != u64::try_from(bytes.len()).unwrap_or(u64::MAX) {
         return Err(ConversionError::Worker(
-            "Source frame PNG has unexpected trailing data".into(),
+            "源画面帧 PNG 含有意外的尾部数据".into(),
         ));
     }
     Ok(())

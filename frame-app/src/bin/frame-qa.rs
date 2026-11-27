@@ -38,7 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .run(move |cx| {
             assets::load_frame_fonts(cx).expect("failed to load Frame fonts");
             open_qa_window(cx, &profile).expect("failed to open Frame QA window");
-            init_app(cx, "Frame QA");
+            init_app(cx, "Frame 质量检测");
         });
     Ok(())
 }

@@ -66,10 +66,10 @@ pub fn video_codec_options(
             let allowed = is_video_codec_allowed_for_container(&config.container, definition.codec);
             let hardware_reason = encoder.and_then(|encoder| match hardware.inventory {
                 crate::capabilities::EncoderInventory::Failed => {
-                    Some("Encoder list could not be read")
+                    Some("无法读取编码器列表")
                 }
                 crate::capabilities::EncoderInventory::Unknown => {
-                    Some("Encoder availability not checked")
+                    Some("尚未检查编码器可用性")
                 }
                 crate::capabilities::EncoderInventory::Complete
                     if !encoder.compiled(available_encoders) =>
@@ -89,7 +89,7 @@ pub fn video_codec_options(
                 disabled_reason: if allowed {
                     hardware_reason
                 } else {
-                    Some("Incompatible container")
+                    Some("不兼容的容器")
                 },
                 allow_software_fallback,
             });
@@ -114,11 +114,11 @@ pub fn video_pixel_format_options(config: &ConversionConfig) -> Vec<VideoPixelFo
                 is_selected: allowed && config.pixel_format.eq_ignore_ascii_case(definition.id),
                 is_disabled: !allowed,
                 caption: if definition.id == "auto" {
-                    "Encoder default"
+                    "编码器默认值"
                 } else if allowed {
                     definition.id
                 } else {
-                    "Incompatible codec"
+                    "不兼容的编解码器"
                 },
             }
         })
@@ -161,10 +161,10 @@ pub fn video_preset_options(config: &ConversionConfig, disabled: bool) -> Vec<Vi
                 preset,
                 label,
                 caption: match preset {
-                    "0" => "Slowest encode, highest compression",
-                    "5" => "Fastest encode, lowest compression",
+                    "0" => "最慢编码，最高压缩",
+                    "5" => "最快编码，压缩率最低",
                     "1" => "Default encoding speed",
-                    _ => "Lower numbers favor compression; higher numbers favor speed",
+                    _ => "数值越低压缩率越高，数值越高速度越快",
                 },
                 is_selected: selected == preset,
                 is_disabled: disabled,
@@ -179,10 +179,10 @@ pub fn video_preset_options(config: &ConversionConfig, disabled: bool) -> Vec<Vi
                 preset,
                 label,
                 caption: match preset {
-                    "0" => "Slowest encode, highest compression",
-                    "13" => "Fastest encode, lowest compression",
-                    "8" => "Balanced encoding speed",
-                    _ => "Lower numbers favor compression; higher numbers favor speed",
+                    "0" => "最慢编码，最高压缩",
+                    "13" => "最快编码，压缩率最低",
+                    "8" => "均衡编码速度",
+                    _ => "数值越低压缩率越高，数值越高速度越快",
                 },
                 is_selected: selected == preset,
                 is_disabled: disabled,
@@ -199,7 +199,7 @@ pub fn video_preset_options(config: &ConversionConfig, disabled: bool) -> Vec<Vi
                 caption: if allowed {
                     video_preset_caption(preset)
                 } else {
-                    "Incompatible preset"
+                    "不兼容的预设"
                 },
                 is_selected: allowed && config.preset == *preset,
                 is_disabled: disabled || !allowed,
@@ -323,27 +323,27 @@ pub fn video_preset_label(preset: &str) -> &'static str {
     match preset {
         "ultrafast" => "Ultrafast",
         "superfast" => "Superfast",
-        "veryfast" => "Very Fast",
-        "faster" => "Faster",
-        "fast" => "Fast",
-        "slow" => "Slow",
-        "slower" => "Slower",
-        "veryslow" => "Very Slow",
-        _ => "Medium",
+        "veryfast" => "非常快",
+        "faster" => "更快",
+        "fast" => "快速",
+        "slow" => "慢速",
+        "slower" => "更慢",
+        "veryslow" => "非常慢",
+        _ => "中",
     }
 }
 
 #[must_use]
 pub fn video_preset_caption(preset: &str) -> &'static str {
     match preset {
-        "ultrafast" => "Fastest encode, largest file",
-        "superfast" => "Very fast encode",
-        "veryfast" => "Fast encode",
-        "faster" => "Faster than default",
-        "fast" => "Fast with reasonable compression",
-        "slow" => "Smaller file, slower encode",
-        "slower" => "High compression",
-        "veryslow" => "Smallest file, slowest encode",
-        _ => "Balanced default",
+        "ultrafast" => "最快编码，文件最大",
+        "superfast" => "极速编码",
+        "veryfast" => "快速编码",
+        "faster" => "比默认更快",
+        "fast" => "快速且压缩合理",
+        "slow" => "文件更小，编码更慢",
+        "slower" => "高压缩",
+        "veryslow" => "文件最小，编码最慢",
+        _ => "均衡默认",
     }
 }

@@ -120,7 +120,7 @@ pub fn subtitle_burn_file_label(config: &ConversionConfig) -> String {
         .and_then(|path| path.rsplit(['/', '\\']).next())
         .filter(|name| !name.is_empty())
         .map_or_else(
-            || "Select .srt or .ass file".to_string(),
+            || "选择 .srt 或 .ass 文件".to_string(),
             ToString::to_string,
         )
 }

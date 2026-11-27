@@ -3,7 +3,7 @@ use super::*;
 fn tagged_metadata() -> SourceMetadata {
     SourceMetadata {
         tags: Some(SourceTags {
-            title: Some("Original Title".to_string()),
+            title: Some("原始标题".to_string()),
             artist: Some("Original Artist".to_string()),
             album: Some("Original Album".to_string()),
             genre: Some("Documentary".to_string()),
@@ -34,7 +34,7 @@ fn metadata_mode_options_mark_current_mode_selected() {
     let options = metadata_mode_options(&config, false);
 
     assert!(options[1].is_selected);
-    assert_eq!(options[1].label, "Clean");
+    assert_eq!(options[1].label, "清理");
 }
 
 #[test]
@@ -45,7 +45,7 @@ fn metadata_field_options_use_source_tags_as_preserve_placeholders() {
         false,
     );
 
-    assert_eq!(options[0].placeholder, "Original Title");
+    assert_eq!(options[0].placeholder, "原始标题");
     assert_eq!(options[1].placeholder, "Original Artist");
 }
 
@@ -190,8 +190,8 @@ fn apply_metadata_field_stores_text_value() {
 fn normalize_output_config_clears_image_only_hidden_metadata_fields() {
     let mut config = ConversionConfig {
         metadata: MetadataConfig {
-            album: Some("Album".to_string()),
-            genre: Some("Genre".to_string()),
+            album: Some("专辑".to_string()),
+            genre: Some("流派".to_string()),
             ..MetadataConfig::default()
         },
         ..ConversionConfig::default()

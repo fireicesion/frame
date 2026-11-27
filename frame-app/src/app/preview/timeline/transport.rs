@@ -227,7 +227,7 @@ fn trim_trigger(
     let time = time.split('.').next().unwrap_or(&time).to_string();
     let button = frame_button_base(
         "preview-trim-trigger",
-        "Trim preview",
+        "裁剪预览",
         ButtonVariant::Ghost,
         open,
         enabled,
@@ -295,7 +295,7 @@ fn trim_panel(
         .debug_selector(|| "preview-trim-panel".to_owned())
         .on_prepaint(move |info, _, _| bounds.set(info.bounds))
         .role(Role::Group)
-        .aria_label("Trim preview")
+        .aria_label("裁剪预览")
         .when(enabled, |panel| panel.track_focus(focus).tab_stop(false))
         .w_full()
         .max_w(theme::ui_rem(PREVIEW_TRIM_PANEL_WIDTH))
@@ -324,7 +324,7 @@ fn trim_panel(
                 .gap(theme::ui_rem(8.0))
                 .child(preview_timecode_field(
                     PreviewTimecodeFieldSpec {
-                        label: "Start",
+                        label: "开始",
                         value: inputs.start_value.to_string(),
                         enabled,
                         kind: Some(FrameTextInputKind::PreviewStartTime),

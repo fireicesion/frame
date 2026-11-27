@@ -68,7 +68,7 @@ pub(super) fn preview_audio_plan(
 ) -> Result<frame_core::preview::PreviewAudioFfmpegPlan, PreviewEngineError> {
     let selected_track = config.selected_audio_track.ok_or_else(|| {
         PreviewEngineError::InvalidInput(
-            "Audio preview requires an explicitly selected source track".to_string(),
+            "音频预览需要明确选择源轨道".to_string(),
         )
     })?;
     let end_seconds = parsed_time(config.conversion_config.end_time.as_deref())

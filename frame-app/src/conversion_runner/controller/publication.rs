@@ -31,7 +31,7 @@ impl ConversionProcessController {
             .any(|id| state.publications.get(id) == Some(&PublicationPhase::Committing))
         {
             return Err(ConversionError::Worker(
-                "Wait for this export to finish before starting it again.".into(),
+                "等待此导出完成后再重新开始。".into(),
             ));
         }
         for id in ids {
@@ -92,7 +92,7 @@ impl ConversionProcessController {
         let mut state = self.lock_state()?;
         if state.publications.get(id) != Some(&PublicationPhase::Committing) {
             return Err(ConversionError::Worker(
-                "Export publication ownership changed".into(),
+                "导出发布所有权已更改".into(),
             ));
         }
         state

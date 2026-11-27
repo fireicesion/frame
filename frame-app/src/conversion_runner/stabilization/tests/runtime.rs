@@ -66,7 +66,7 @@ fn stabilization_runtime_reduces_translation_jitter_with_production_preview_plan
         .unwrap();
     }
     let input = directory.join("shake.mkv");
-    run(["-v", "error", "-framerate", "25", "-i"]
+    run(["-v", "错误", "-framerate", "25", "-i"]
         .map(OsString::from)
         .into_iter()
         .chain([directory.join("%02d.png").into_os_string()])

@@ -112,7 +112,7 @@ impl gpui::Render for DialogProbe {
         .child(
             frame_dialog_close_button(
                 "mira-close",
-                "Close dialog",
+                "关闭对话框",
                 open,
                 &self.close_focus,
                 palette,

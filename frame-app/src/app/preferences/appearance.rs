@@ -32,7 +32,7 @@ pub(in crate::app) fn app_settings_appearance_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    let mut section = settings_section("Appearance", palette)
+    let mut section = settings_section("外观", palette)
         .child(
             div()
                 .grid()
@@ -62,7 +62,7 @@ pub(in crate::app) fn app_settings_appearance_section(
                 )),
         )
         .child(settings_hint_text(
-            "Changes the color theme and size of the complete interface.",
+            "更改整个界面的配色主题和大小。",
             palette,
         ));
 
@@ -96,7 +96,7 @@ pub(in crate::app) trait AppSettingsAppearanceValue: Copy + Eq + 'static {
 }
 
 impl AppSettingsAppearanceValue for ColorTheme {
-    const LABEL: &'static str = "Theme";
+    const LABEL: &'static str = "主题";
     const TRIGGER_ID: &'static str = "app-settings-theme";
     const LIST_ID: &'static str = "app-settings-theme-options-list";
     const PANEL_ID: &'static str = "app-settings-theme-options";
@@ -122,7 +122,7 @@ impl AppSettingsAppearanceValue for ColorTheme {
 }
 
 impl AppSettingsAppearanceValue for ScalePreset {
-    const LABEL: &'static str = "UI scale";
+    const LABEL: &'static str = "界面缩放";
     const TRIGGER_ID: &'static str = "app-settings-ui-scale";
     const LIST_ID: &'static str = "app-settings-ui-scale-options-list";
     const PANEL_ID: &'static str = "app-settings-ui-scale-options";

@@ -373,7 +373,7 @@ fn run_final_conversion_with_publication(
             stage.ensure_unwritten().map_err(ConversionError::Io)?;
             if args.last().map(String::as_str) != Some(output_path) {
                 return Err(ConversionError::Worker(
-                    "Export arguments do not identify the expected output file.".into(),
+                    "导出参数未标识预期的输出文件。".into(),
                 ));
             }
             final_command_to_path(executable, &args, completion.path(), stage.path())
@@ -716,7 +716,7 @@ fn prepare_gif_export(
         }
         super::gif::GifDecision::Empty => {
             return Err(ConversionError::InvalidInput(
-                "No video frames were found in the selected interval. Adjust the trim range."
+                "在所选区间内未找到视频帧。请调整裁剪范围。"
                     .into(),
             ));
         }

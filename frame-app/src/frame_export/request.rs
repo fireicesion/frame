@@ -45,19 +45,19 @@ impl SourceFrameExportRequest {
         super::check_environment(crate::runtime_environment::is_flatpak())?;
         if source_id.is_empty() || source_path.file_name().is_none() {
             return Err(ConversionError::InvalidInput(
-                "Choose a source before exporting a frame".into(),
+                "导出画面帧前请选择源文件".into(),
             ));
         }
         if position_microseconds > i64::MAX.unsigned_abs() {
             return Err(ConversionError::InvalidInput(
-                "Source frame position is too large".into(),
+                "源画面帧位置过大".into(),
             ));
         }
         let source_identity = super::source_identity::SourceIdentity::capture(&source_path)?;
         let output_directory = std::fs::canonicalize(output_directory)?;
         if !output_directory.is_dir() {
             return Err(ConversionError::InvalidInput(
-                "Choose an output folder before exporting a frame".into(),
+                "导出画面帧前请选择输出文件夹".into(),
             ));
         }
         let mut stem = source_path
@@ -93,7 +93,7 @@ impl SourceFrameExportRequest {
             });
         }
         Err(ConversionError::InvalidInput(
-            "Too many source frame exports have this name; choose another output folder".into(),
+            "同名源画面帧导出过多；请选择其他输出文件夹".into(),
         ))
     }
 
@@ -102,7 +102,7 @@ impl SourceFrameExportRequest {
             .as_ref()
             .ok_or_else(|| {
                 ConversionError::Worker(
-                    "Source frame request has no captured source identity".into(),
+                    "源画面帧请求未捕获源标识".into(),
                 )
             })?
             .ensure_unchanged()

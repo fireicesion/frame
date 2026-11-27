@@ -27,7 +27,7 @@ pub(super) fn settings_audio_filter_reset(
     frame_icon_button(
         format!("settings-audio-filter-{}-reset", audio_target_id(target)),
         assets::ICON_REFRESH,
-        "Reset filter",
+        "重置滤镜",
         FrameIconButtonVariant::Ghost,
         !disabled,
         FrameIconButtonSize {
@@ -59,7 +59,7 @@ pub(super) fn settings_audio_normalize_control(
 ) -> gpui::Stateful<gpui::Div> {
     frame_checkbox_row(
         "settings-audio-normalize-row",
-        "Normalize audio",
+        "音频标准化",
         "",
         checked,
         disabled,
@@ -88,7 +88,7 @@ pub(super) fn settings_audio_compressor_control(
     let mut grid = Vec::new();
     for (candidate, label) in [
         (FilterStrength::Low, "Gentle"),
-        (FilterStrength::Medium, "Balanced"),
+        (FilterStrength::Medium, "均衡"),
         (FilterStrength::High, "Strong"),
     ] {
         grid.push(FrameOption::new(
@@ -113,7 +113,7 @@ pub(super) fn settings_audio_compressor_control(
     }
     let grid = frame_option_field(
         "audio-compressor-control-select",
-        "Audio compressor control",
+        "音频压缩器控制",
         grid,
         palette,
         window,
@@ -126,7 +126,7 @@ pub(super) fn settings_audio_compressor_control(
         .gap_2()
         .child(frame_checkbox_row(
             "settings-audio-compressor-toggle",
-            "Compressor",
+            "压缩器",
             "",
             enabled,
             disabled,
@@ -155,7 +155,7 @@ pub(super) fn settings_audio_filters_reset_all(
 ) -> gpui::Stateful<gpui::Div> {
     frame_text_button(
         "settings-audio-filters-reset-all",
-        "Reset audio filters",
+        "重置音频滤镜",
         if palette.is_light() {
             ButtonVariant::Accent
         } else {

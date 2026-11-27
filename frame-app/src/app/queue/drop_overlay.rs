@@ -71,7 +71,7 @@ pub(in crate::app) fn drag_drop_overlay(
                         .line_height(gpui::relative(1.4))
                         .font_weight(theme::TEXT_WEIGHT_MEDIUM)
                         .text_color(color(palette.text_primary))
-                        .child(theme::ui_text("Drop to add files")),
+                        .child(theme::ui_text("拖放以添加文件")),
                 ),
         )
 }

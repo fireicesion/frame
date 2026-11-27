@@ -322,7 +322,7 @@ fn real_video_failure_preserves_frame_pauses_ordinary_commands_and_allows_explic
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-y",
                 "-f",
                 "lavfi",

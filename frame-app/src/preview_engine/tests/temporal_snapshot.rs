@@ -66,7 +66,7 @@ fn dynamic_source(directory: &Path, vfr: bool) -> PathBuf {
         .unwrap();
     }
     let input = directory.join("dynamic.mov");
-    let mut args: Vec<OsString> = ["-v", "error"].map(Into::into).to_vec();
+    let mut args: Vec<OsString> = ["-v", "错误"].map(Into::into).to_vec();
     if vfr {
         let list = directory.join("frames.ffconcat");
         std::fs::write(
@@ -94,7 +94,7 @@ fn dynamic_source(directory: &Path, vfr: bool) -> PathBuf {
         &crate::runtime_binaries::ffprobe_executable(),
         [
             "-v",
-            "error",
+            "错误",
             "-show_packets",
             "-show_entries",
             "packet=pts_time,pos,size",
@@ -140,7 +140,7 @@ fn oracle(png: &Path, deinterlace: bool) -> Vec<u8> {
 fn oracle_filter(png: &Path, filter: &str) -> Vec<u8> {
     run(
         &crate::runtime_binaries::ffmpeg_executable(),
-        ["-v", "error", "-loop", "1", "-framerate", "25", "-i"]
+        ["-v", "错误", "-loop", "1", "-framerate", "25", "-i"]
             .map(OsString::from)
             .into_iter()
             .chain([png.as_os_str().to_owned()])

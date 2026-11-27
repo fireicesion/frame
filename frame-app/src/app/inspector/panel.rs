@@ -56,7 +56,7 @@ pub(in crate::app) fn settings_panel(
         .id("settings-tab-list")
         .debug_selector(|| "settings-tab-list".to_owned())
         .role(gpui::Role::TabList)
-        .aria_label("Inspector")
+        .aria_label("检查器")
         .w_full()
         .flex()
         .items_center()

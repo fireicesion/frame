@@ -117,24 +117,24 @@ impl StartAvailability {
     #[must_use]
     pub const fn button_label(self) -> &'static str {
         match self {
-            Self::Ready => "Start",
-            Self::Processing => "Processing",
-            Self::NoFiles => "Add a source",
-            Self::NoSelectedFiles => "Select files",
-            Self::NoActionableFiles => "Nothing pending",
-            Self::MissingOutputDirectory => "Choose output",
+            Self::Ready => "开始",
+            Self::Processing => "处理中",
+            Self::NoFiles => "添加源文件",
+            Self::NoSelectedFiles => "选择文件",
+            Self::NoActionableFiles => "无待处理项",
+            Self::MissingOutputDirectory => "选择输出",
         }
     }
 
     #[must_use]
     pub const fn accessibility_label(self) -> &'static str {
         match self {
-            Self::Ready => "Start conversion",
-            Self::Processing => "Conversion in progress",
-            Self::NoFiles => "Add a source to start a conversion",
-            Self::NoSelectedFiles => "Select at least one file to start a conversion",
-            Self::NoActionableFiles => "No selected files are ready to convert",
-            Self::MissingOutputDirectory => "Choose an output folder before starting",
+            Self::Ready => "开始转换",
+            Self::Processing => "转换进行中",
+            Self::NoFiles => "添加源文件以开始转换",
+            Self::NoSelectedFiles => "请至少选择一个文件以开始转换",
+            Self::NoActionableFiles => "没有选中的文件可转换",
+            Self::MissingOutputDirectory => "开始前请选择输出文件夹",
         }
     }
 

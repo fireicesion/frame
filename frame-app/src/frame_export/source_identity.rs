@@ -25,18 +25,18 @@ impl SourceIdentity {
     pub(super) fn capture(path: &Path) -> Result<Self, ConversionError> {
         if !std::fs::metadata(path)?.is_file() {
             return Err(ConversionError::InvalidInput(
-                "Choose a source file before exporting a frame".into(),
+                "导出画面帧前请选择源文件".into(),
             ));
         }
         let path = path.to_owned();
         let file = File::open(&path)?;
         if !file.metadata()?.is_file() {
             return Err(ConversionError::InvalidInput(
-                "Choose a source file before exporting a frame".into(),
+                "导出画面帧前请选择源文件".into(),
             ));
         }
         let identity = RuntimeIdentity::capture_open_file(&path, &file).ok_or_else(|| {
-            ConversionError::Worker("Could not identify the source frame input".into())
+            ConversionError::Worker("无法识别源画面帧输入".into())
         })?;
         let captured = Self {
             path,
@@ -55,7 +55,7 @@ impl SourceIdentity {
             Ok(())
         } else {
             Err(ConversionError::Worker(
-                "The source changed after the frame export was requested; try again".into(),
+                "请求导出画面帧后源已更改；请重试".into(),
             ))
         }
     }

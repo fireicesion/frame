@@ -135,17 +135,17 @@ pub(super) fn output_container_disabled_reason(
     let source_kind = source_kind_for(metadata);
 
     if disabled {
-        return Some("Locked");
+        return Some("已锁定");
     }
     if source_kind == SourceKind::Audio && !is_audio_only_container(container) {
-        return Some("Video container unavailable for audio sources");
+        return Some("音频源不使用视频容器");
     }
     if source_kind == SourceKind::Image && is_audio_only_container(container) {
-        return Some("Audio container unavailable for image sources");
+        return Some("图像源不使用音频容器");
     }
     if !is_container_compatible_for_stream_copy(config, metadata, container) {
         if audio_track_count_error(container, config.selected_audio_tracks.len()).is_some() {
-            return Some("Select one audio track for this format");
+            return Some("为此格式选择一条音频轨道");
         }
         if metadata.is_some_and(|metadata| {
             selected_audio_tracks(config, metadata).iter().any(|track| {
@@ -156,7 +156,7 @@ pub(super) fn output_container_disabled_reason(
                 )
             })
         }) {
-            return Some("MP4 needs MP3 audio at 16 kHz or higher");
+            return Some("MP4 需要 16 kHz 或更高的 MP3 音频");
         }
         if let Some(reason) = metadata.and_then(|metadata| {
             selected_audio_tracks(config, metadata)
@@ -165,7 +165,7 @@ pub(super) fn output_container_disabled_reason(
         }) {
             return Some(reason);
         }
-        return Some("Incompatible container");
+        return Some("不兼容的容器");
     }
 
     None

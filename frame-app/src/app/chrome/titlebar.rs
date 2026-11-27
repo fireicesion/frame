@@ -311,7 +311,7 @@ pub(in crate::app) fn titlebar_settings_button(
         "titlebar-settings",
         assets::ICON_SETTINGS,
         None,
-        "Settings",
+        "设置",
         ButtonVariant::Accent,
         true,
         palette,
@@ -319,7 +319,7 @@ pub(in crate::app) fn titlebar_settings_button(
         cx,
     )
     .track_focus(&focus);
-    FrameTooltip::new("titlebar-settings", "Settings")
+    FrameTooltip::new("titlebar-settings", "设置")
         .for_control(button, Some(&focus), true, palette, window, cx)
         .on_click(cx.listener(|root, _: &ClickEvent, _window, cx| {
             if root.settings_ui.is_open {
@@ -339,8 +339,8 @@ pub(in crate::app) fn titlebar_add_source_button(
     action_button(
         "titlebar-add-source",
         assets::ICON_PLUS,
-        Some("Add source"),
-        "Add source",
+        Some("添加源文件"),
+        "添加源文件",
         ButtonVariant::Accent,
         true,
         palette,

@@ -2,7 +2,7 @@ use super::actions::source_export::SourceFrameExportRenderState;
 use gpui::FocusHandle;
 
 pub(in crate::app) const SOURCE_FRAME_DESCRIPTION: &str =
-    "Save a full-resolution PNG from the source, without conversion settings.";
+    "从源保存全分辨率 PNG，不使用转换设置。";
 
 #[derive(Clone, Copy)]
 pub(in crate::app) struct SourceFrameExportFocuses<'a> {

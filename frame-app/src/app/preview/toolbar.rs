@@ -93,7 +93,7 @@ pub(in crate::app) fn preview_toolbar(
             preview_tool_button(
                 "preview-tool-rotate",
                 assets::ICON_ROTATE_CW,
-                "Rotate preview",
+                "旋转预览",
                 None,
                 transform_enabled,
                 TooltipPlacement::Right,
@@ -111,7 +111,7 @@ pub(in crate::app) fn preview_toolbar(
             preview_tool_button(
                 "preview-tool-flip-horizontal",
                 assets::ICON_FLIP_HORIZONTAL,
-                "Flip horizontally",
+                "水平翻转",
                 Some(state.crop.flip_horizontal),
                 transform_enabled,
                 TooltipPlacement::Right,
@@ -129,7 +129,7 @@ pub(in crate::app) fn preview_toolbar(
             preview_tool_button(
                 "preview-tool-flip-vertical",
                 assets::ICON_FLIP_VERTICAL,
-                "Flip vertically",
+                "垂直翻转",
                 Some(state.crop.flip_vertical),
                 transform_enabled,
                 TooltipPlacement::Right,
@@ -147,7 +147,7 @@ pub(in crate::app) fn preview_toolbar(
             preview_tool_button_with_focus(
                 "preview-tool-crop",
                 assets::ICON_CROP,
-                "Crop",
+                "裁剪",
                 Some(state.crop.crop_mode || state.crop.applied_crop.is_some()),
                 crop_enabled,
                 focuses.crop,
@@ -167,7 +167,7 @@ pub(in crate::app) fn preview_toolbar(
                 preview_tool_button_with_focus(
                     "preview-tool-overlay",
                     assets::ICON_FILE_IMAGE,
-                    "Overlay image",
+                    "叠加图像",
                     Some(state.overlay.overlay_mode || state.overlay.has_overlay),
                     overlay_enabled,
                     focuses.overlay,
@@ -211,17 +211,17 @@ fn source_frame_export_button(
     let (icon, label, description) = match action {
         SourceFrameToolbarAction::Export => (
             assets::ICON_CAMERA_FRAME,
-            "Export source frame",
+            "导出源画面帧",
             super::source_export_toolbar::SOURCE_FRAME_DESCRIPTION,
         ),
         SourceFrameToolbarAction::Cancel => (
             assets::ICON_CLOSE,
             if control.enabled {
-                "Cancel export"
+                "取消导出"
             } else {
-                "Cancelling export…"
+                "正在取消导出…"
             },
-            "Cancel the current source frame export.",
+            "取消当前源画面帧导出。",
         ),
     };
     preview_tool_button_with_focus(
@@ -285,7 +285,7 @@ pub(in crate::app) fn preview_zoom_toolbar(
             preview_tool_button(
                 "preview-zoom-out",
                 assets::ICON_MINUS,
-                "Zoom out",
+                "缩小",
                 None,
                 enabled,
                 TooltipPlacement::Above,
@@ -303,7 +303,7 @@ pub(in crate::app) fn preview_zoom_toolbar(
             preview_tool_button(
                 "preview-zoom-in",
                 assets::ICON_PLUS,
-                "Zoom in",
+                "放大",
                 None,
                 enabled,
                 TooltipPlacement::Above,

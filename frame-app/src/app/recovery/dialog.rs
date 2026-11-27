@@ -33,11 +33,11 @@ impl RecoveryAction {
     }
     const fn label(self) -> &'static str {
         match self {
-            Self::Cancel => "Cancel",
-            Self::Restore => "Restore queue",
-            Self::Discard => "Discard queue",
-            Self::Later => "Later",
-            Self::Continue => "Continue",
+            Self::Cancel => "取消",
+            Self::Restore => "恢复队列",
+            Self::Discard => "清空队列",
+            Self::Later => "稍后",
+            Self::Continue => "继续",
         }
     }
     fn apply(self, root: &mut FrameRoot, cx: &mut Context<FrameRoot>) {
@@ -73,20 +73,20 @@ impl FrameRoot {
     fn recovery_dialog_view(&self) -> Option<RecoveryView> {
         if self.recovery_loading() {
             Some(RecoveryView {
-                title: "Loading saved queue…",
-                description: "Checking the previous workspace.".into(),
+                title: "正在加载已保存的队列…",
+                description: "正在检查上一个工作区。".into(),
                 actions: &[RecoveryAction::Cancel],
                 close_action: None,
                 escape_action: None,
             })
         } else if let Some(count) = self.recovery_prompt_count().filter(|count| *count > 0) {
             let files = if count == 1 {
-                "1 prepared file".into()
+                "1 个已准备文件".into()
             } else {
                 format!("{count} prepared files")
             };
             Some(RecoveryView {
-                title: "Restore prepared queue?",
+                title: "恢复已准备的队列？",
                 description: format!(
                     "{files} can be restored. Conversions will not start automatically. Later keeps this queue for the next start; new changes will not be saved for recovery."
                 ),
@@ -100,7 +100,7 @@ impl FrameRoot {
             })
         } else {
             self.recovery_notice().map(|notice| RecoveryView {
-                title: "Queue recovery unavailable",
+                title: "队列恢复不可用",
                 description: notice.into(),
                 actions: &[RecoveryAction::Cancel, RecoveryAction::Continue],
                 close_action: Some(RecoveryAction::Continue),
@@ -209,9 +209,9 @@ impl FrameRoot {
                 frame_dialog_close_button(
                     "recovery-close",
                     if matches!(action, RecoveryAction::Discard) {
-                        "Discard queue"
+                        "清空队列"
                     } else {
-                        "Close recovery dialog"
+                        "关闭恢复对话框"
                     },
                     open,
                     &close,

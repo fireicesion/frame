@@ -96,13 +96,13 @@ pub fn metadata_field_placeholder(
         return metadata
             .and_then(|value| value.transport_stream.as_ref())
             .and_then(|value| value.service_name.clone())
-            .unwrap_or_else(|| "Leave empty to keep source service name".to_string());
+            .unwrap_or_else(|| "留空以保留源服务名称".to_string());
     }
     if field == MetadataField::ServiceProvider {
         return metadata
             .and_then(|value| value.transport_stream.as_ref())
             .and_then(|value| value.service_provider.clone())
-            .unwrap_or_else(|| "Leave empty to keep source service provider".to_string());
+            .unwrap_or_else(|| "留空以保留源服务提供者".to_string());
     }
 
     metadata
@@ -110,7 +110,7 @@ pub fn metadata_field_placeholder(
         .and_then(|tags| tags.value(field))
         .filter(|value| !value.trim().is_empty())
         .map_or_else(
-            || "Leave empty to keep original".to_string(),
+            || "留空以保留原始值".to_string(),
             ToString::to_string,
         )
 }

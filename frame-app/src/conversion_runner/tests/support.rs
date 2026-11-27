@@ -47,7 +47,7 @@ pub(super) fn generate_runner_source(output: &Path) {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-f",
                 "lavfi",
                 "-i",
@@ -87,7 +87,7 @@ pub(super) fn generate_runner_image_source(output: &Path) {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-f",
                 "lavfi",
                 "-i",

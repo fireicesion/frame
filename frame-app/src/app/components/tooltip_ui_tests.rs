@@ -36,30 +36,30 @@ impl gpui::Render for TooltipTestView {
             for (id, label, placement) in [
                 (
                     "preview-tool-rotate",
-                    "Rotate preview",
+                    "旋转预览",
                     TooltipPlacement::Right,
                 ),
                 (
                     "preview-tool-flip-horizontal",
-                    "Flip horizontally",
+                    "水平翻转",
                     TooltipPlacement::Right,
                 ),
                 (
                     "preview-tool-flip-vertical",
-                    "Flip vertically",
+                    "垂直翻转",
                     TooltipPlacement::Right,
                 ),
-                ("preview-tool-crop", "Crop", TooltipPlacement::Right),
+                ("preview-tool-crop", "裁剪", TooltipPlacement::Right),
                 (
                     "preview-tool-overlay",
-                    "Overlay image",
+                    "叠加图像",
                     TooltipPlacement::Right,
                 ),
-                ("preview-zoom-out", "Zoom out", TooltipPlacement::Above),
-                ("preview-zoom-in", "Zoom in", TooltipPlacement::Above),
+                ("preview-zoom-out", "缩小", TooltipPlacement::Above),
+                ("preview-zoom-in", "放大", TooltipPlacement::Above),
                 (
                     "preview-playback-toggle",
-                    "Play preview",
+                    "播放预览",
                     TooltipPlacement::Above,
                 ),
             ] {

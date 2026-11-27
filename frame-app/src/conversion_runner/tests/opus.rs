@@ -80,7 +80,7 @@ fn generate_opus_source(output: &Path, format: &str, origin: &str) {
         Command::new(crate::runtime_binaries::ffmpeg_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-f",
                 "lavfi",
                 "-i",
@@ -175,7 +175,7 @@ fn opus_preflight_preserves_existing_video_remuxes() {
         Command::new(crate::runtime_binaries::ffmpeg_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-f",
                 "lavfi",
                 "-i",
@@ -271,7 +271,7 @@ fn a_small_opus_trim_near_the_end_of_a_long_source_fits_the_scan_budget() {
         Command::new(crate::runtime_binaries::ffmpeg_executable())
             .args([
                 "-v",
-                "error",
+                "错误",
                 "-f",
                 "lavfi",
                 "-i",

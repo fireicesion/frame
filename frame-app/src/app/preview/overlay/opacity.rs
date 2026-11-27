@@ -102,7 +102,7 @@ pub(super) fn preview_overlay_opacity_slider(
 
     frame_slider(
         "preview-overlay-opacity-slider",
-        "Overlay opacity",
+        "叠加不透明度",
         value,
         !enabled,
         palette,

@@ -61,7 +61,7 @@ pub fn default_presets() -> Vec<PresetDefinition> {
         ),
         PresetDefinition::built_in(
             "web-share",
-            "Web Share",
+            "网页分享",
             ConversionConfig {
                 container: "webm".to_string(),
                 video_codec: "vp9".to_string(),
@@ -107,7 +107,7 @@ pub fn default_presets() -> Vec<PresetDefinition> {
         ),
         PresetDefinition::built_in(
             "social-tiktok",
-            "Social (TikTok/Reels)",
+            "社交平台（TikTok/Reels）",
             social_preset_config("6000", "custom", Some("1080"), Some("1920"), "30", "slow"),
         ),
         PresetDefinition::built_in(
@@ -122,12 +122,12 @@ pub fn default_presets() -> Vec<PresetDefinition> {
         ),
         PresetDefinition::built_in(
             "x-landscape",
-            "X (Landscape)",
+            "X（横向）",
             social_preset_config("2500", "720p", None, None, "30", "medium"),
         ),
         PresetDefinition::built_in(
             "x-portrait",
-            "X (Mobile/Portrait)",
+            "X（移动/竖向）",
             social_preset_config("2000", "custom", Some("720"), Some("1280"), "30", "medium"),
         ),
         PresetDefinition::built_in(
@@ -171,9 +171,9 @@ pub fn preset_options(
                 is_selected,
                 is_compatible,
                 status: if !is_compatible {
-                    Some("Incompatible container")
+                    Some("不兼容的容器")
                 } else if is_selected {
-                    Some("Applied")
+                    Some("已应用")
                 } else {
                     None
                 },
@@ -214,7 +214,7 @@ pub fn create_custom_preset(id: String, name: &str, config: &ConversionConfig) -
     PresetDefinition::custom(
         id,
         if name.trim().is_empty() {
-            "Untitled Preset".to_string()
+            "未命名预设".to_string()
         } else {
             name.trim().to_string()
         },

@@ -108,7 +108,7 @@ impl ListingKind {
         match self {
             Self::Encoders => "Encoders:",
             Self::Filters => "Filters:",
-            Self::BitstreamFilters => "Bitstream filters:",
+            Self::BitstreamFilters => "码流滤镜：",
         }
     }
 }
@@ -125,7 +125,7 @@ pub fn detect_available_bitstream_filters_with_executable(
 ) -> Result<Vec<String>, CapabilityDetectionError> {
     let (stdout, _) = bounded_listing(
         executable,
-        &["-nostdin", "-hide_banner", "-loglevel", "error", "-bsfs"],
+        &["-nostdin", "-hide_banner", "-loglevel", "错误", "-bsfs"],
         ListingKind::BitstreamFilters,
         cancelled,
     )?;

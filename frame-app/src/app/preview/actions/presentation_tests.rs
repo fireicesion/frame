@@ -369,7 +369,7 @@ fn runtime_sync_assigns_the_generation_to_the_decoder_and_accepted_frame() {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-y",
                 "-f",
                 "lavfi",
@@ -557,7 +557,7 @@ fn burn_clock_media_fixture() -> (
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-y",
                 "-f",
                 "lavfi",

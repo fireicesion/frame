@@ -322,7 +322,7 @@ mod tests {
 
     #[test]
     fn ui_text_preserves_case_unless_explicitly_uppercase() {
-        assert_eq!(ui_text("Add source"), "Add source");
-        assert_eq!(format_ui_text("Add source", true), "ADD SOURCE");
+        assert_eq!(ui_text("添加源文件"), "添加源文件");
+        assert_eq!(format_ui_text("添加源文件", true), "ADD SOURCE");
     }
 }

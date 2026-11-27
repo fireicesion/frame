@@ -26,20 +26,20 @@ pub(super) fn audio_filter_spec(
     let available = audio_filter_available(target, available_filters);
     match target {
         AudioFilterRangeTarget::Volume => {
-            audio_spec(target, "Volume", true, available, value, 100, 0, 200, "%")
+            audio_spec(target, "音量", true, available, value, 100, 0, 200, "%")
         }
         AudioFilterRangeTarget::Limiter => audio_spec(
-            target, "Limiter", enabled, available, value, -1, -12, 0, " dB",
+            target, "限制器", enabled, available, value, -1, -12, 0, " dB",
         ),
         AudioFilterRangeTarget::Bass => {
-            audio_spec(target, "Bass", enabled, available, value, 0, -20, 20, " dB")
+            audio_spec(target, "低音", enabled, available, value, 0, -20, 20, " dB")
         }
         AudioFilterRangeTarget::Treble => audio_spec(
-            target, "Treble", enabled, available, value, 0, -20, 20, " dB",
+            target, "高音", enabled, available, value, 0, -20, 20, " dB",
         ),
         AudioFilterRangeTarget::HighPass => audio_spec(
             target,
-            "High-pass",
+            "高通",
             enabled,
             available,
             value,
@@ -49,11 +49,11 @@ pub(super) fn audio_filter_spec(
             " Hz",
         ),
         AudioFilterRangeTarget::LowPass => audio_spec(
-            target, "Low-pass", enabled, available, value, 16_000, 1000, 20_000, " Hz",
+            target, "低通", enabled, available, value, 16_000, 1000, 20_000, " Hz",
         ),
         AudioFilterRangeTarget::NoiseReduction => audio_spec(
             target,
-            "Noise Reduction",
+            "降噪",
             enabled,
             available,
             value,
@@ -63,11 +63,11 @@ pub(super) fn audio_filter_spec(
             " dB",
         ),
         AudioFilterRangeTarget::DeEsser => audio_spec(
-            target, "De-esser", enabled, available, value, 35, 0, 100, "%",
+            target, "去齿音", enabled, available, value, 35, 0, 100, "%",
         ),
         AudioFilterRangeTarget::StereoWidth => audio_spec(
             target,
-            "Stereo Width",
+            "立体声声宽",
             enabled,
             available,
             value,
@@ -208,15 +208,15 @@ pub(super) const fn audio_handle_id(target: AudioFilterRangeTarget) -> &'static 
 
 pub(super) const fn audio_slider_label(target: AudioFilterRangeTarget) -> &'static str {
     match target {
-        AudioFilterRangeTarget::Volume => "Volume",
-        AudioFilterRangeTarget::Limiter => "Limiter",
-        AudioFilterRangeTarget::Bass => "Bass",
-        AudioFilterRangeTarget::Treble => "Treble",
-        AudioFilterRangeTarget::HighPass => "High-pass",
-        AudioFilterRangeTarget::LowPass => "Low-pass",
-        AudioFilterRangeTarget::NoiseReduction => "Noise reduction",
-        AudioFilterRangeTarget::DeEsser => "De-esser",
-        AudioFilterRangeTarget::StereoWidth => "Stereo width",
+        AudioFilterRangeTarget::Volume => "音量",
+        AudioFilterRangeTarget::Limiter => "限制器",
+        AudioFilterRangeTarget::Bass => "低音",
+        AudioFilterRangeTarget::Treble => "高音",
+        AudioFilterRangeTarget::HighPass => "高通",
+        AudioFilterRangeTarget::LowPass => "低通",
+        AudioFilterRangeTarget::NoiseReduction => "降噪",
+        AudioFilterRangeTarget::DeEsser => "去齿音",
+        AudioFilterRangeTarget::StereoWidth => "立体声声宽",
     }
 }
 

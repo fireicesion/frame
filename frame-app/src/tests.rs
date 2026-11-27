@@ -95,10 +95,10 @@ mod frame_app_state {
         let availability = StartAvailability::MissingOutputDirectory;
 
         assert!(availability.button_enabled());
-        assert_eq!(availability.button_label(), "Choose output");
+        assert_eq!(availability.button_label(), "选择输出");
         assert_eq!(
             availability.accessibility_label(),
-            "Choose an output folder before starting"
+            "开始前请选择输出文件夹"
         );
     }
 

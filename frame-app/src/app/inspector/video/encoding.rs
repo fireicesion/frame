@@ -47,7 +47,7 @@ pub(super) fn settings_video_encoder_section(
             HardwareEncoder::from_name(codec).is_some_and(HardwareEncoder::videotoolbox);
         let enabled = !option.is_disabled;
         let reason = if capabilities_loading && HardwareEncoder::from_name(codec).is_some() {
-            Some("Checking…")
+            Some("正在检查…")
         } else {
             option.disabled_reason.map(compact_encoder_reason)
         };
@@ -86,7 +86,7 @@ pub(super) fn settings_video_encoder_section(
     }
     let list = frame_select_field(
         "video-encoder-select",
-        "Video encoder",
+        "视频编码器",
         list,
         palette,
         window,
@@ -97,9 +97,9 @@ pub(super) fn settings_video_encoder_section(
     let rescan = frame_text_button(
         "video-encoder-rescan",
         if capabilities_loading {
-            "Checking…"
+            "正在检查…"
         } else {
-            "Check again"
+            "重新检查"
         },
         ButtonVariant::Ghost,
         false,
@@ -123,7 +123,7 @@ pub(super) fn settings_video_encoder_section(
                 .items_center()
                 .justify_between()
                 .gap_2()
-                .child(settings_field_label("Video encoder", palette))
+                .child(settings_field_label("视频编码器", palette))
                 .child(rescan),
         )
         .child(list)
@@ -131,14 +131,14 @@ pub(super) fn settings_video_encoder_section(
 
 fn compact_encoder_reason(reason: &'static str) -> &'static str {
     match reason {
-        "Encoder availability not checked" => "Not checked",
-        "Encoder could not start" => "Could not start",
-        "Encoder check timed out" => "Check timed out",
-        "Encoder check cancelled" => "Check cancelled",
-        "Encoder check could not start" => "Check could not start",
-        "Encoder check did not finish" => "Check incomplete",
-        "Previous encoder check is still stopping" => "Previous check stopping",
-        "Encoder list could not be read" => "Encoder list unavailable",
+        "尚未检查编码器可用性" => "未检查",
+        "编码器无法启动" => "无法启动",
+        "编码器检查超时" => "检查超时",
+        "编码器检查已取消" => "检查已取消",
+        "编码器检查无法启动" => "检查无法启动",
+        "编码器检查未完成" => "检查未完成",
+        "Previous encoder check is still stopping" => "上一个检查正在停止",
+        "无法读取编码器列表" => "编码器列表不可用",
         "Encoder is not included in this FFmpeg" => "Not included in FFmpeg",
         _ => reason,
     }
@@ -174,14 +174,14 @@ pub(super) fn settings_video_pixel_format_section(
     }
     let list = frame_option_field(
         "video-pixel-format-select",
-        "Pixel format",
+        "像素格式",
         list,
         palette,
         window,
         cx,
     );
 
-    settings_field("Pixel format", palette).child(list)
+    settings_field("像素格式", palette).child(list)
 }
 
 pub(super) fn settings_video_preset_section(
@@ -214,7 +214,7 @@ pub(super) fn settings_video_preset_section(
     }
     let list = frame_option_field(
         "video-preset-select",
-        "Encoding speed",
+        "编码速度",
         list,
         palette,
         window,
@@ -223,9 +223,9 @@ pub(super) fn settings_video_preset_section(
 
     settings_field(
         if config.video_codec == "libsvtav1" {
-            "AV1 preset"
+            "AV1 预设"
         } else {
-            "Encoding speed"
+            "编码速度"
         },
         palette,
     )
@@ -240,7 +240,7 @@ pub(super) fn settings_video_quality_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    let mut section = settings_field("Quality control", palette);
+    let mut section = settings_field("质量控制", palette);
     if config.video_codec != "mpeg2video" {
         section = section.child(settings_video_bitrate_mode_grid(
             config,
@@ -255,9 +255,9 @@ pub(super) fn settings_video_quality_section(
         let is_hardware = is_hardware_video_codec(&config.video_codec);
         section = section.child(settings_video_range_field(
             if is_hardware {
-                "Encoding quality"
+                "编码质量"
             } else {
-                "Quality factor"
+                "质量因子"
             },
             if is_hardware {
                 format!("Q {}", config.quality)
@@ -272,14 +272,14 @@ pub(super) fn settings_video_quality_section(
             u32::from(is_hardware),
             if is_hardware { 100 } else { 51 },
             if is_hardware {
-                "Low quality"
+                "低质量"
             } else {
-                "Best quality"
+                "最佳质量"
             },
             if is_hardware {
-                "Best quality"
+                "最佳质量"
             } else {
-                "Smallest"
+                "最小"
             },
             if is_hardware {
                 SettingsVideoRangeTarget::Quality
@@ -298,7 +298,7 @@ pub(super) fn settings_video_quality_section(
                 .flex_col()
                 .gap_2()
                 .pt(theme::ui_rem(4.0))
-                .child(settings_field_label("Target bitrate (kbps)", palette))
+                .child(settings_field_label("目标比特率 (kbps)", palette))
                 .child(frame_text_input(
                     FrameTextInputSpec {
                         id: "settings-video-bitrate-field",
@@ -326,7 +326,7 @@ pub(super) fn settings_video_bitrate_mode_grid(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let mut grid = Vec::new();
-    for (mode, label) in [("crf", "Constant Quality"), ("bitrate", "Target Bitrate")] {
+    for (mode, label) in [("crf", "恒定质量"), ("bitrate", "目标比特率")] {
         grid.push(FrameOption::new(
             format!("video-bitrate-mode-{mode}"),
             label,
@@ -345,7 +345,7 @@ pub(super) fn settings_video_bitrate_mode_grid(
     }
     frame_option_field(
         "video-bitrate-mode-select",
-        "Quality control",
+        "质量控制",
         grid,
         palette,
         window,
@@ -360,11 +360,11 @@ pub(super) fn settings_video_nvenc_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("NVENC options", palette)
+    settings_field("NVENC 选项", palette)
         .child(settings_video_checkbox_row(
             "video-nvenc-spatial-aq",
-            "Spatial AQ",
-            "Improves detail in scenes with high complexity",
+            "空间 AQ",
+            "提升复杂场景的细节",
             config.nvenc_spatial_aq,
             disabled,
             palette,
@@ -383,8 +383,8 @@ pub(super) fn settings_video_nvenc_section(
         ))
         .child(settings_video_checkbox_row(
             "video-nvenc-temporal-aq",
-            "Temporal AQ",
-            "Stabilizes quality between frames",
+            "时间 AQ",
+            "稳定帧间质量",
             config.nvenc_temporal_aq,
             disabled,
             palette,
@@ -410,10 +410,10 @@ pub(super) fn settings_video_videotoolbox_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("VideoToolbox options", palette).child(settings_video_checkbox_row(
+    settings_field("VideoToolbox 选项", palette).child(settings_video_checkbox_row(
         "video-videotoolbox-allow-sw",
-        "Allow software fallback",
-        "Drop back to CPU encoding if hardware fails",
+        "允许软件回退",
+        "硬件失败时回退到 CPU 编码",
         config.videotoolbox_allow_sw,
         disabled,
         palette,
@@ -439,10 +439,10 @@ pub(super) fn settings_video_hw_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("Hardware acceleration", palette).child(settings_video_checkbox_row(
+    settings_field("硬件加速", palette).child(settings_video_checkbox_row(
         "video-hw-decode",
-        "Hardware decoding",
-        "Use GPU for decoding input video (faster)",
+        "硬件解码",
+        "使用 GPU 解码输入视频（更快）",
         config.hw_decode,
         disabled,
         palette,
@@ -481,11 +481,11 @@ pub(super) fn settings_video_checkbox_row(
 
 pub(super) fn resolution_label(resolution: &str) -> &'static str {
     match resolution {
-        "custom" => "Custom",
+        "custom" => "自定义",
         "1080p" => "1080p",
         "720p" => "720p",
         "480p" => "480p",
-        _ => "Original",
+        _ => "原始",
     }
 }
 
@@ -500,7 +500,7 @@ pub(super) fn scaling_algorithm_label(algorithm: &str) -> &'static str {
 
 pub(super) fn fps_label(fps: &str) -> String {
     if fps == "original" {
-        "Same as source".to_string()
+        "与源相同".to_string()
     } else {
         format!("{fps} fps")
     }
@@ -510,7 +510,7 @@ pub(super) fn gif_dither_label(dither: &str) -> &'static str {
     match dither {
         "floyd_steinberg" => "Floyd-Steinberg",
         "bayer" => "Bayer",
-        "none" => "None",
+        "none" => "无",
         _ => "Sierra2_4a",
     }
 }

@@ -14,7 +14,7 @@ fn focus_stabilization_with_tab(cx: &mut VisualTestContext) {
                 serde_json::from_str(&window.debug_a11y_tree_json().unwrap()).unwrap();
             tree["gpui_focus"]
                 .as_str()
-                .is_some_and(|id| tree["nodes"][id]["aria"]["label"] == "Stabilize video")
+                .is_some_and(|id| tree["nodes"][id]["aria"]["label"] == "视频防抖")
         });
         if reached {
             return;
@@ -54,7 +54,7 @@ fn stabilization_control_requires_runtime_filter_and_can_clear_saved_setting() {
             let (_, checkbox) = tree
                 .nodes
                 .iter()
-                .find(|(_, node)| node.label() == Some("Stabilize video"))
+                .find(|(_, node)| node.label() == Some("视频防抖"))
                 .expect("stabilization checkbox");
             assert_eq!(checkbox.role(), gpui::Role::CheckBox);
             assert_eq!(checkbox.is_disabled(), !available && !checked);
@@ -110,7 +110,7 @@ fn stabilization_control_is_hidden_for_still_images() {
                 .unwrap()
                 .nodes
                 .iter()
-                .any(|(_, node)| node.label() == Some("Stabilize video"))
+                .any(|(_, node)| node.label() == Some("视频防抖"))
         );
     });
 }

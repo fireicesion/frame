@@ -96,7 +96,7 @@ pub(in crate::app) fn logs_tab_strip(
         .id("logs-tab-list")
         .debug_selector(|| "logs-tab-list".to_string())
         .role(gpui::Role::TabList)
-        .aria_label("Log files")
+        .aria_label("日志文件")
         .flex_initial()
         .min_w_0()
         .flex()
@@ -125,7 +125,7 @@ pub(in crate::app) fn logs_tab_strip(
             div()
                 .text_size(theme::ui_rem(theme::TEXT_UI_BASE_SIZE))
                 .text_color(color(palette.text_muted))
-                .child(theme::ui_text("No active processes")),
+                .child(theme::ui_text("无活动进程")),
         );
     }
 
@@ -269,14 +269,14 @@ pub(in crate::app) fn logs_body(
 
     if !has_active_files {
         return body.child(logs_empty_state(
-            "Select a task to view console output",
+            "选择任务以查看控制台输出",
             palette,
         ));
     }
 
     let Some(selected_id) = selected_id else {
         return body.child(logs_empty_state(
-            "Select a task to view console output",
+            "选择任务以查看控制台输出",
             palette,
         ));
     };
@@ -284,7 +284,7 @@ pub(in crate::app) fn logs_body(
     let line_count = conversion_events.logs_for(selected_id).len();
     if line_count == 0 {
         return body.child(logs_empty_state(
-            "Process started, waiting for output...",
+            "进程已启动，等待输出…",
             palette,
         ));
     }
@@ -346,7 +346,7 @@ pub(in crate::app) fn log_lines_list(
         .id(element_id("logs-scroll-area", &selected_id))
         .debug_selector(|| "logs-output".to_string())
         .role(gpui::Role::Log)
-        .aria_label("Conversion log output")
+        .aria_label("转换日志输出")
         .focusable()
         .tab_stop(true)
         .map(|element| focus_ring_base(element, palette))
@@ -520,7 +520,7 @@ pub(in crate::app) fn log_scroll_to_bottom_button(
             frame_icon_button(
                 "logs-scroll-to-bottom",
                 assets::ICON_ARROW_DOWN,
-                "Scroll logs to bottom",
+                "滚动日志到底部",
                 FrameIconButtonVariant::Ghost,
                 true,
                 FrameIconButtonSize {
@@ -555,7 +555,7 @@ pub(in crate::app) fn logs_copy_button(
         assets::ICON_CHECK,
         copied,
         color(palette.success),
-        if copied { "Logs copied" } else { "Copy logs" },
+        if copied { "日志已复制" } else { "复制日志" },
         FrameIconButtonVariant::Ghost,
         enabled,
         FrameIconButtonSize {
@@ -588,7 +588,7 @@ pub(in crate::app) fn log_line_tone(text: &str) -> LogLineTone {
 
     if lower.contains("[error]")
         || lower.contains(" error")
-        || lower.starts_with("error")
+        || lower.starts_with("错误")
         || lower.contains("failed")
         || lower.contains("invalid")
         || lower.contains("panic")
@@ -598,7 +598,7 @@ pub(in crate::app) fn log_line_tone(text: &str) -> LogLineTone {
 
     if lower.contains("[warning]")
         || lower.contains(" warning")
-        || lower.starts_with("warning")
+        || lower.starts_with("警告")
         || lower.contains("deprecated")
     {
         return LogLineTone::Warning;

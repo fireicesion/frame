@@ -31,7 +31,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
     let filters = config.audio_filters;
     let controls_disabled = settings_disabled || config.processing_mode == ProcessingMode::Copy;
     let width_available = stereo_width_available(config, metadata);
-    let mut stereo = settings_field("Stereo", palette).child(settings_audio_filter_range_field(
+    let mut stereo = settings_field("立体声", palette).child(settings_audio_filter_range_field(
         audio_filter_spec(
             AudioFilterRangeTarget::StereoWidth,
             filters.stereo_width.enabled,
@@ -45,7 +45,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
     ));
     if !width_available {
         stereo = stereo.child(settings_hint_text(
-            "Stereo width needs stereo audio. Select stereo tracks or choose Stereo in Channels.",
+            "立体声声宽需要立体声音频。请选择立体声轨道或在声道中选择立体声。",
             palette,
         ));
     }
@@ -61,7 +61,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
             cx,
         ))
         .child(
-            settings_field("Level", palette)
+            settings_field("级别", palette)
                 .child(settings_audio_filter_range_field(
                     audio_filter_spec(
                         AudioFilterRangeTarget::Volume,
@@ -95,7 +95,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
                 )),
         )
         .child(
-            settings_field("Dynamics", palette).child(settings_audio_compressor_control(
+            settings_field("动态", palette).child(settings_audio_compressor_control(
                 filters.compressor_enabled,
                 filters.compressor_strength,
                 controls_disabled || !available_filters.acompressor,
@@ -105,7 +105,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
             )),
         )
         .child(
-            settings_field("Tone", palette)
+            settings_field("色调", palette)
                 .child(settings_audio_filter_range_field(
                     audio_filter_spec(
                         AudioFilterRangeTarget::Bass,
@@ -156,7 +156,7 @@ pub(in crate::app) fn settings_audio_filters_tab(
                 )),
         )
         .child(
-            settings_field("Cleanup", palette)
+            settings_field("清理中", palette)
                 .child(settings_audio_filter_range_field(
                     audio_filter_spec(
                         AudioFilterRangeTarget::NoiseReduction,

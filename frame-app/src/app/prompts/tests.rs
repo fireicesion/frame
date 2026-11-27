@@ -99,12 +99,12 @@ fn show(cx: &mut VisualTestContext) -> impl FnMut() -> Option<usize> + use<> {
     let mut receiver = cx.update(|window, cx| {
         window.prompt(
             PromptLevel::Warning,
-            "Apply output settings?",
+            "应用输出设置？",
             Some("The prepared source is unchanged."),
             &[
                 PromptButton::ok("Apply to selected (1)"),
                 PromptButton::ok("Apply to all (2)"),
-                PromptButton::cancel("Cancel"),
+                PromptButton::cancel("取消"),
             ],
             cx,
         )
@@ -303,7 +303,7 @@ fn update_downloading_content_precedes_its_footer() {
         assert!(
             tree.nodes
                 .iter()
-                .any(|(_, node)| node.label() == Some("Cancel") && node.is_disabled())
+                .any(|(_, node)| node.label() == Some("取消") && node.is_disabled())
         );
     });
     cx.simulate_click(cancel.center(), Modifiers::default());
@@ -338,7 +338,7 @@ fn prompt_without_cancel_requires_an_explicit_action() {
             PromptLevel::Info,
             "Notice",
             Some("Acknowledgement required"),
-            &[PromptButton::ok("Continue")],
+            &[PromptButton::ok("继续")],
             cx,
         )
     });

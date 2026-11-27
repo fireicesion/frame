@@ -207,7 +207,7 @@ impl TemporarySnapshot {
         }
         Err(io::Error::new(
             io::ErrorKind::AlreadyExists,
-            "Could not reserve a recovery staging file.",
+            "无法预留恢复暂存文件。",
         ))
     }
 }

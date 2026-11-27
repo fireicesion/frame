@@ -78,7 +78,7 @@ fn auto_crop_is_visible_and_keyboard_reachable_only_for_video() {
             let mut reached_auto_crop = false;
             for _ in 0..80 {
                 press_crop_key(cx, "tab");
-                if focused_crop_label(cx) == "Auto crop" {
+                if focused_crop_label(cx) == "自动裁剪" {
                     reached_auto_crop = true;
                     break;
                 }
@@ -86,15 +86,15 @@ fn auto_crop_is_visible_and_keyboard_reachable_only_for_video() {
             assert!(reached_auto_crop, "Auto crop must be a named tab stop");
             assert_crop_control_visible(cx, "preview-crop-auto");
             press_crop_key(cx, "tab");
-            assert_eq!(focused_crop_label(cx), "Reset");
+            assert_eq!(focused_crop_label(cx), "重置");
             assert_crop_control_visible(cx, "preview-crop-action-reset");
             press_crop_key(cx, "tab");
-            assert_eq!(focused_crop_label(cx), "Apply");
+            assert_eq!(focused_crop_label(cx), "应用");
             assert_crop_control_visible(cx, "preview-crop-action-apply");
             let mut reached_ratio = false;
             for _ in 0..8 {
                 press_crop_key(cx, "shift-tab");
-                if focused_crop_label(cx) == "Crop aspect ratio" {
+                if focused_crop_label(cx) == "裁剪宽高比" {
                     reached_ratio = true;
                     break;
                 }

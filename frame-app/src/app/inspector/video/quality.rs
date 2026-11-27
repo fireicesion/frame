@@ -104,8 +104,8 @@ pub(super) fn settings_video_range_slider(
             SettingsVideoRangeTarget::Quality => "settings-video-quality-slider",
         },
         match target {
-            SettingsVideoRangeTarget::Crf => "Video CRF",
-            SettingsVideoRangeTarget::Quality => "Video quality",
+            SettingsVideoRangeTarget::Crf => "视频 CRF",
+            SettingsVideoRangeTarget::Quality => "视频质量",
         },
         fraction,
         disabled,

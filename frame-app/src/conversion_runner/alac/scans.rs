@@ -17,7 +17,7 @@ pub(super) enum Scan {
 
 impl Scan {
     pub fn args(&self, path: &Path) -> Vec<OsString> {
-        let mut args: Vec<OsString> = ["-v", "error"].map(Into::into).into();
+        let mut args: Vec<OsString> = ["-v", "错误"].map(Into::into).into();
         match self {
             Self::Source(_) => args.extend(["-flags2", "+skip_manual"].map(Into::into)),
             Self::Physical => args.extend(["-ignore_editlist", "1"].map(Into::into)),

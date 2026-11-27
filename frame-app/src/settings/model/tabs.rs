@@ -8,9 +8,9 @@ impl SettingsTab {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Metadata => "Source",
-            Self::Output => "Output",
-            Self::Presets => "Presets",
+            Self::Metadata => "源文件",
+            Self::Output => "输出",
+            Self::Presets => "预设",
         }
     }
     #[must_use]
@@ -43,14 +43,14 @@ impl OutputSection {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::General => "General",
-            Self::Video => "Video",
-            Self::VideoFilters => "Video filters",
-            Self::Images => "Images",
-            Self::Audio => "Audio",
-            Self::AudioFilters => "Audio filters",
-            Self::Subtitles => "Subtitles",
-            Self::Metadata => "Metadata",
+            Self::General => "常规",
+            Self::Video => "视频",
+            Self::VideoFilters => "视频滤镜",
+            Self::Images => "图像",
+            Self::Audio => "音频",
+            Self::AudioFilters => "音频滤镜",
+            Self::Subtitles => "字幕",
+            Self::Metadata => "元数据",
         }
     }
     #[must_use]

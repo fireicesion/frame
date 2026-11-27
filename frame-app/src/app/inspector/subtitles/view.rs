@@ -112,7 +112,7 @@ pub(in crate::app) fn settings_subtitles_tab(
 ) -> gpui::Div {
     let palette = state.palette;
     let content = crate::app::components::frame_field_group().child(
-        settings_field("Subtitle type", palette)
+        settings_field("字幕类型", palette)
             .child(settings_subtitle_mode_grid(state.mode, palette, window, cx)),
     );
 
@@ -135,12 +135,12 @@ pub(super) fn settings_subtitle_mode_grid(
     let choices = [
         (
             SettingsSubtitleMode::Selectable,
-            "Selectable",
+            "可选",
             "settings-subtitle-mode-selectable",
         ),
         (
             SettingsSubtitleMode::BurnIn,
-            "Burn-in",
+            "内嵌",
             "settings-subtitle-mode-burn-in",
         ),
     ]
@@ -155,7 +155,7 @@ pub(super) fn settings_subtitle_mode_grid(
     .collect();
     frame_option_field(
         "subtitle-type",
-        "Subtitle type",
+        "字幕类型",
         choices,
         palette,
         window,
@@ -180,8 +180,8 @@ pub(super) fn settings_selectable_subtitles_content(
     );
     if track_options.is_empty() {
         return content.child(
-            settings_field("Source tracks", palette)
-                .child(settings_hint_text("No subtitles", palette)),
+            settings_field("源轨道", palette)
+                .child(settings_hint_text("无字幕", palette)),
         );
     }
 
@@ -190,7 +190,7 @@ pub(super) fn settings_selectable_subtitles_content(
         list = list.child(settings_subtitle_track_button(option, palette, window, cx));
     }
 
-    content.child(settings_field("Source tracks", palette).child(list))
+    content.child(settings_field("源轨道", palette).child(list))
 }
 
 pub(super) fn settings_burn_in_subtitles_content(
@@ -202,7 +202,7 @@ pub(super) fn settings_burn_in_subtitles_content(
     let palette = state.palette;
     let copy_mode = config.processing_mode == ProcessingMode::Copy;
     let burn_in_disabled = state.settings_disabled || copy_mode;
-    let mut burn_in_section = settings_field("Burn-in file", palette)
+    let mut burn_in_section = settings_field("内嵌字幕文件", palette)
         .child(settings_subtitle_file_button(
             SettingsSubtitleMode::BurnIn,
             !burn_in_disabled,
@@ -213,9 +213,9 @@ pub(super) fn settings_burn_in_subtitles_content(
         ))
         .child(settings_hint_text(
             if copy_mode {
-                "Burn-in subtitles are disabled in stream copy mode."
+                "流复制模式下禁用内嵌字幕。"
             } else {
-                "Burning in subtitles will force video re-encoding."
+                "内嵌字幕将强制重新编码视频。"
             },
             palette,
         ));
@@ -237,7 +237,7 @@ pub(super) fn settings_burn_in_subtitles_content(
     }
 
     content.child(
-        settings_field("Style", palette).child(settings_subtitle_style_controls(
+        settings_field("风格", palette).child(settings_subtitle_style_controls(
             SettingsSubtitleStyleState {
                 config,
                 disabled: burn_in_disabled,

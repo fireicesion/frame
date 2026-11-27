@@ -353,7 +353,7 @@ pub(in crate::app) const fn crop_handle_id(handle: DragHandle) -> &'static str {
 
 pub(in crate::app) const fn crop_handle_label(handle: DragHandle) -> &'static str {
     match handle {
-        DragHandle::Move => "Move crop selection",
+        DragHandle::Move => "移动裁剪选区",
         DragHandle::North => "Resize crop top edge",
         DragHandle::South => "Resize crop bottom edge",
         DragHandle::East => "Resize crop right edge",
@@ -429,7 +429,7 @@ pub(in crate::app) fn preview_crop_aspect_bar(
             preview_tool_button(
                 "preview-crop-action-reset",
                 assets::ICON_REFRESH,
-                "Reset",
+                "重置",
                 None,
                 true,
                 TooltipPlacement::Above,
@@ -445,7 +445,7 @@ pub(in crate::app) fn preview_crop_aspect_bar(
         )
         .child(
             compact_text_button_variant_inner(
-                "Apply",
+                "应用",
                 ButtonVariant::Primary,
                 false,
                 state.crop.has_crop_dimensions
@@ -515,9 +515,9 @@ fn auto_crop_button(
 ) -> gpui::Stateful<gpui::Div> {
     let analyzing = state.status == AutoCropStatus::Analyzing;
     let label = if analyzing {
-        "Cancel analysis"
+        "取消分析"
     } else {
-        "Auto crop"
+        "自动裁剪"
     };
     let message = auto_crop_status_text(&state.status);
     let icon = match state.status {
@@ -574,9 +574,9 @@ fn auto_crop_button(
 const fn auto_crop_status_text(status: &AutoCropStatus) -> &str {
     match status {
         AutoCropStatus::Idle => "",
-        AutoCropStatus::Analyzing => "Analyzing video…",
-        AutoCropStatus::Ready => "Adjust the crop if needed, then Apply.",
-        AutoCropStatus::NoBars => "No black bars detected.",
+        AutoCropStatus::Analyzing => "正在分析视频…",
+        AutoCropStatus::Ready => "按需调整裁剪，然后点击“应用”。",
+        AutoCropStatus::NoBars => "未检测到黑边。",
         AutoCropStatus::Error(message) => message.as_str(),
     }
 }

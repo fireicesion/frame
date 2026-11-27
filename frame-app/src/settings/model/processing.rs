@@ -20,8 +20,8 @@ impl ProcessingMode {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Reencode => "Re-encode",
-            Self::Copy => "Cut / Stream Copy",
+            Self::Reencode => "重新编码",
+            Self::Copy => "剪切 / 流复制",
         }
     }
 
@@ -29,10 +29,10 @@ impl ProcessingMode {
     pub const fn hint(self) -> &'static str {
         match self {
             Self::Reencode => {
-                "Decodes and encodes media so all filters and codec settings are available."
+                "解码并编码媒体，以便使用全部滤镜和编解码器设置。"
             }
             Self::Copy => {
-                "Fast trim/remux without re-encoding. Cut precision depends on keyframes."
+                "快速剪切/封装，无需重新编码。剪切精度取决于关键帧。"
             }
         }
     }

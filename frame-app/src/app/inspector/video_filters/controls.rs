@@ -35,7 +35,7 @@ pub(super) fn settings_video_stabilization_control(
         .tab_stop(!disabled);
     crate::app::components::frame_checkbox_row_with_focus(
         "settings-video-stabilization-toggle",
-        "Stabilize video",
+        "视频防抖",
         "",
         checked,
         disabled,
@@ -81,7 +81,7 @@ pub(super) fn settings_video_filter_reset(
     frame_icon_button(
         format!("settings-video-filter-{}-reset", video_target_id(target)),
         assets::ICON_REFRESH,
-        "Reset filter",
+        "重置滤镜",
         FrameIconButtonVariant::Ghost,
         !disabled,
         FrameIconButtonSize {
@@ -115,8 +115,8 @@ pub(super) fn settings_video_denoise_control(
     let mut grid = Vec::new();
     for (candidate, label) in [
         (FilterStrength::Low, "Low"),
-        (FilterStrength::Medium, "Medium"),
-        (FilterStrength::High, "High"),
+        (FilterStrength::Medium, "中"),
+        (FilterStrength::High, "高"),
     ] {
         grid.push(FrameOption::new(
             format!("settings-video-denoise-{}", filter_strength_id(candidate)),
@@ -137,7 +137,7 @@ pub(super) fn settings_video_denoise_control(
     }
     let grid = frame_option_field(
         "video-denoise-control-select",
-        "Video denoise control",
+        "视频降噪控制",
         grid,
         palette,
         window,
@@ -150,7 +150,7 @@ pub(super) fn settings_video_denoise_control(
         .gap_2()
         .child(frame_checkbox_row(
             "settings-video-denoise-toggle",
-            "Denoise",
+            "降噪",
             "",
             enabled,
             disabled,
@@ -180,7 +180,7 @@ pub(super) fn settings_video_grayscale_control(
 ) -> gpui::Stateful<gpui::Div> {
     frame_checkbox_row(
         "settings-video-grayscale-toggle",
-        "Grayscale",
+        "灰度",
         "",
         checked,
         disabled,
@@ -208,7 +208,7 @@ pub(super) fn settings_video_deinterlace_control(
     let mut grid = Vec::new();
     for (candidate, label) in [
         (DeinterlaceMode::Off, "Off"),
-        (DeinterlaceMode::Auto, "Auto"),
+        (DeinterlaceMode::Auto, "自动"),
         (DeinterlaceMode::On, "On"),
     ] {
         grid.push(FrameOption::new(
@@ -229,7 +229,7 @@ pub(super) fn settings_video_deinterlace_control(
     }
     frame_option_field(
         "video-deinterlace-control-select",
-        "Video deinterlace control",
+        "视频去隔行控制",
         grid,
         palette,
         window,
@@ -245,7 +245,7 @@ pub(super) fn settings_video_filters_reset_all(
 ) -> gpui::Stateful<gpui::Div> {
     frame_text_button(
         "settings-video-filters-reset-all",
-        "Reset video filters",
+        "重置视频滤镜",
         if palette.is_light() {
             ButtonVariant::Accent
         } else {

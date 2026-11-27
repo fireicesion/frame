@@ -324,12 +324,12 @@ fn inspector_source_tab_is_named_for_its_content_and_keeps_output_metadata() {
                 assert!(
                     tree.nodes
                         .iter()
-                        .any(|(_, node)| { node.role() == role && node.label() == Some("Source") }),
+                        .any(|(_, node)| { node.role() == role && node.label() == Some("源文件") }),
                     "the inspector source tab and its panel must be named Source"
                 );
             }
             assert!(!tree.nodes.iter().any(|(_, node)| {
-                node.role() == gpui::Role::Tab && node.label() == Some("Metadata")
+                node.role() == gpui::Role::Tab && node.label() == Some("元数据")
             }));
         });
         press(cx, "right");
@@ -337,7 +337,7 @@ fn inspector_source_tab_is_named_for_its_content_and_keeps_output_metadata() {
             root.read_with(cx, |root, _| root.settings_ui.active_tab),
             SettingsTab::Output
         );
-        assert_eq!(crate::settings::OutputSection::Metadata.label(), "Metadata");
+        assert_eq!(crate::settings::OutputSection::Metadata.label(), "元数据");
     }
 }
 
@@ -406,8 +406,8 @@ fn inspector_tab_enters_controls_directly_and_shift_tab_returns_to_the_selected_
         draw(cx);
         for (id, expected) in [
             ("settings-tab-metadata", None),
-            ("settings-tab-output", Some("General")),
-            ("settings-tab-presets", Some("Preset name")),
+            ("settings-tab-output", Some("常规")),
+            ("settings-tab-presets", Some("预设名称")),
         ] {
             click(cx, id);
             let selected_tab = focus(cx);
@@ -956,7 +956,7 @@ fn resolution_tabs_preserve_value_and_focus_when_reopened_after_section_collapse
     press(cx, "tab");
     assert_ne!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Video width"
+        "视频宽度"
     );
     click(cx, "output-section-video-trigger");
     assert!(cx.debug_bounds("resolution-tabs").is_none());
@@ -980,6 +980,6 @@ fn resolution_tabs_preserve_value_and_focus_when_reopened_after_section_collapse
     press(cx, "tab");
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Video width"
+        "视频宽度"
     );
 }

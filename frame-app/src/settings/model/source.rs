@@ -35,8 +35,8 @@ impl SourceKind {
     #[must_use]
     pub const fn label(self) -> &'static str {
         match self {
-            Self::Video => "Video",
-            Self::Audio => "Audio",
+            Self::Video => "视频",
+            Self::Audio => "音频",
             Self::Image => "Image",
         }
     }

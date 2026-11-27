@@ -55,7 +55,7 @@ fn assert_overlay_tool_visibility(case: &str, visible: bool) {
             let overlay = tree
                 .nodes
                 .iter()
-                .find(|(_, node)| node.label() == Some("Overlay image"));
+                .find(|(_, node)| node.label() == Some("叠加图像"));
             assert_eq!(
                 overlay.is_some(),
                 visible,
@@ -191,7 +191,7 @@ fn assert_done_committed(
     });
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Overlay image"
+        "叠加图像"
     );
 }
 
@@ -244,8 +244,8 @@ fn assert_focused_label(cx: &mut VisualTestContext, label: &str) {
 fn tab_to_replace(cx: &mut VisualTestContext) {
     for _ in 0..80 {
         press(cx, "tab");
-        if keyboard_tests::focused_node(cx)["aria"]["label"] == "Replace overlay image" {
-            assert_focused_label(cx, "Replace overlay image");
+        if keyboard_tests::focused_node(cx)["aria"]["label"] == "替换叠加图像" {
+            assert_focused_label(cx, "替换叠加图像");
             return;
         }
     }
@@ -270,16 +270,16 @@ fn wrapped_overlay_toolbar_preserves_keyboard_order_and_activation() {
         settle(cx);
         let zoom = root.read_with(cx, |root, _| root.preview_ui.canvas.target_zoom);
         tab_to_replace(cx);
-        for label in ["Overlay opacity", "Remove overlay", "Done editing overlay"] {
+        for label in ["叠加不透明度", "移除叠加", "完成叠加编辑"] {
             press(cx, "tab");
             assert_focused_label(cx, label);
         }
         // Editing is non-modal: Tab leaves the bar, and Shift-Tab returns.
         press(cx, "tab");
-        assert_focused_label(cx, "Rotate preview");
+        assert_focused_label(cx, "旋转预览");
         press(cx, "shift-tab");
-        assert_focused_label(cx, "Done editing overlay");
-        for label in ["Remove overlay", "Overlay opacity", "Replace overlay image"] {
+        assert_focused_label(cx, "完成叠加编辑");
+        for label in ["移除叠加", "叠加不透明度", "替换叠加图像"] {
             press(cx, "shift-tab");
             assert_focused_label(cx, label);
         }
@@ -372,6 +372,6 @@ fn wrapped_overlay_opacity_pointer_and_remove_controls_keep_their_actions() {
     });
     assert_eq!(
         keyboard_tests::focused_node(cx)["aria"]["label"],
-        "Overlay image"
+        "叠加图像"
     );
 }

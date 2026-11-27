@@ -41,7 +41,7 @@ pub fn audio_codec_options(
                 label: definition.1,
                 is_selected: config.audio_codec.eq_ignore_ascii_case(definition.0),
                 is_disabled: encode_controls_disabled || !is_compatible,
-                disabled_reason: (!is_compatible).then_some("Incompatible container"),
+                disabled_reason: (!is_compatible).then_some("不兼容的容器"),
             }
         })
         .collect()

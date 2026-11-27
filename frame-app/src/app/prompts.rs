@@ -170,7 +170,7 @@ impl Render for FramePrompt {
             panel = panel.child(
                 frame_dialog_close_button(
                     "frame-prompt-close",
-                    "Close dialog",
+                    "关闭对话框",
                     open,
                     &self.close_focus,
                     palette,

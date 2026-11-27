@@ -11,8 +11,8 @@ pub(super) enum ResultAction {
 impl ResultAction {
     pub(super) const fn label(self) -> &'static str {
         match self {
-            Self::Open => "Open result",
-            Self::Reveal => "Show result in folder",
+            Self::Open => "打开结果",
+            Self::Reveal => "在文件夹中显示结果",
         }
     }
 
@@ -65,21 +65,21 @@ impl FrameRoot {
                 return;
             }
             Ok(_) => (
-                "Result is not a file",
+                "结果不是文件",
                 format!(
                     "The saved result path is no longer a file:\n{}\nChoose Convert again to create a new result.",
                     path.display()
                 ),
             ),
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => (
-                "Result file not found",
+                "找不到结果文件",
                 format!(
                     "The result may have been moved or deleted:\n{}\nChoose Convert again to create a new result.",
                     path.display()
                 ),
             ),
             Err(error) => (
-                "Unable to access result",
+                "无法访问结果",
                 format!(
                     "Unable to access {}: {error}\nCheck that the drive is available and you have permission to open the file.",
                     path.display()
@@ -90,7 +90,7 @@ impl FrameRoot {
             PromptLevel::Warning,
             title,
             Some(&detail),
-            &[PromptButton::cancel("Cancel")],
+            &[PromptButton::cancel("取消")],
             cx,
         );
         cx.spawn(async move |_, _| {

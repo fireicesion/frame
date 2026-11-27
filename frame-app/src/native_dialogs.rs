@@ -24,7 +24,7 @@ pub struct NativeDialogSpec {
 
 pub const SOURCE_FILE_DIALOG_FILTERS: [NativeDialogFilterSpec; 4] = [
     NativeDialogFilterSpec {
-        label: "Media Files",
+        label: "媒体文件",
         extensions: SOURCE_FILE_EXTENSIONS,
     },
     NativeDialogFilterSpec {
@@ -32,63 +32,63 @@ pub const SOURCE_FILE_DIALOG_FILTERS: [NativeDialogFilterSpec; 4] = [
         extensions: VIDEO_FILE_EXTENSIONS,
     },
     NativeDialogFilterSpec {
-        label: "Audio",
+        label: "音频",
         extensions: AUDIO_FILE_EXTENSIONS,
     },
     NativeDialogFilterSpec {
-        label: "Images",
+        label: "图像",
         extensions: IMAGE_FILE_EXTENSIONS,
     },
 ];
 
 pub const SUBTITLE_FILE_DIALOG_FILTERS: [NativeDialogFilterSpec; 1] = [NativeDialogFilterSpec {
-    label: "Subtitles",
+    label: "字幕",
     extensions: BURN_SUBTITLE_FILE_EXTENSIONS,
 }];
 
 pub const SELECTABLE_SUBTITLE_FILE_DIALOG_FILTERS: [NativeDialogFilterSpec; 1] =
     [NativeDialogFilterSpec {
-        label: "Subtitles",
+        label: "字幕",
         extensions: SELECTABLE_SUBTITLE_FILE_EXTENSIONS,
     }];
 
 pub const OVERLAY_IMAGE_DIALOG_FILTERS: [NativeDialogFilterSpec; 1] = [NativeDialogFilterSpec {
-    label: "Images",
+    label: "图像",
     extensions: IMAGE_FILE_EXTENSIONS,
 }];
 
 pub const SOURCE_FILE_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Add Source",
+    title: "添加源文件",
     filters: &SOURCE_FILE_DIALOG_FILTERS,
     allows_multiple: true,
 };
 
 pub const SOURCE_FOLDER_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Open Folder",
+    title: "打开文件夹",
     filters: &[],
     allows_multiple: false,
 };
 
 pub const OUTPUT_FOLDER_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Choose Default Output Folder",
+    title: "选择默认输出文件夹",
     filters: &[],
     allows_multiple: false,
 };
 
 pub const SUBTITLE_FILE_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Select subtitle file",
+    title: "选择字幕文件",
     filters: &SUBTITLE_FILE_DIALOG_FILTERS,
     allows_multiple: false,
 };
 
 pub const EXTERNAL_SUBTITLE_FILE_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Add selectable subtitles",
+    title: "添加可选字幕",
     filters: &SELECTABLE_SUBTITLE_FILE_DIALOG_FILTERS,
     allows_multiple: true,
 };
 
 pub const OVERLAY_IMAGE_DIALOG_SPEC: NativeDialogSpec = NativeDialogSpec {
-    title: "Select overlay image",
+    title: "选择叠加图像",
     filters: &OVERLAY_IMAGE_DIALOG_FILTERS,
     allows_multiple: false,
 };
@@ -150,7 +150,7 @@ pub fn external_subtitle_file_dialog(parent: &Window, container: &str) -> AsyncF
     AsyncFileDialog::new()
         .set_title(EXTERNAL_SUBTITLE_FILE_DIALOG_SPEC.title)
         .add_filter(
-            "Subtitles",
+            "字幕",
             selectable_subtitle_extensions_for_container(container),
         )
         .set_parent(parent)
@@ -187,7 +187,7 @@ mod tests {
             SOURCE_FILE_DIALOG_SPEC.filters,
             [
                 NativeDialogFilterSpec {
-                    label: "Media Files",
+                    label: "媒体文件",
                     extensions: SOURCE_FILE_EXTENSIONS,
                 },
                 NativeDialogFilterSpec {
@@ -195,11 +195,11 @@ mod tests {
                     extensions: VIDEO_FILE_EXTENSIONS,
                 },
                 NativeDialogFilterSpec {
-                    label: "Audio",
+                    label: "音频",
                     extensions: AUDIO_FILE_EXTENSIONS,
                 },
                 NativeDialogFilterSpec {
-                    label: "Images",
+                    label: "图像",
                     extensions: IMAGE_FILE_EXTENSIONS,
                 },
             ]
@@ -207,13 +207,13 @@ mod tests {
         for filter in SOURCE_FILE_DIALOG_SPEC.filters {
             assert_eq!(
                 filter.extensions.contains(&"ts"),
-                matches!(filter.label, "Media Files" | "Videos"),
+                matches!(filter.label, "媒体文件" | "Videos"),
                 "{}",
                 filter.label
             );
             assert_eq!(
                 filter.extensions.contains(&"opus"),
-                matches!(filter.label, "Media Files" | "Audio"),
+                matches!(filter.label, "媒体文件" | "音频"),
                 "{}",
                 filter.label
             );
@@ -225,7 +225,7 @@ mod tests {
         assert_eq!(
             SUBTITLE_FILE_DIALOG_SPEC.filters,
             [NativeDialogFilterSpec {
-                label: "Subtitles",
+                label: "字幕",
                 extensions: BURN_SUBTITLE_FILE_EXTENSIONS,
             }]
         );
@@ -253,7 +253,7 @@ mod tests {
         assert_eq!(
             OVERLAY_IMAGE_DIALOG_SPEC.filters,
             [NativeDialogFilterSpec {
-                label: "Images",
+                label: "图像",
                 extensions: IMAGE_FILE_EXTENSIONS,
             }]
         );
@@ -275,7 +275,7 @@ mod tests {
         assert_eq!(
             SOURCE_FOLDER_DIALOG_SPEC,
             NativeDialogSpec {
-                title: "Open Folder",
+                title: "打开文件夹",
                 filters: &[],
                 allows_multiple: false,
             }

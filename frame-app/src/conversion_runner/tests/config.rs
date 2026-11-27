@@ -114,7 +114,7 @@ fn core_config_from_gpui_preserves_active_conversion_fields() {
         metadata: MetadataConfig {
             mode: MetadataMode::Replace,
             title: Some("Render Title".to_string()),
-            artist: Some("Frame".to_string()),
+            artist: Some("帧".to_string()),
             service_name: Some("Frame Service".to_string()),
             service_provider: Some("Frame Provider".to_string()),
             ..MetadataConfig::default()
@@ -235,7 +235,7 @@ fn core_config_from_gpui_preserves_active_conversion_fields() {
     assert_eq!(core.crop.as_ref().map(|crop| crop.width), Some(300.0));
     assert_eq!(core.metadata.mode, frame_core::types::MetadataMode::Replace);
     assert_eq!(core.metadata.title.as_deref(), Some("Render Title"));
-    assert_eq!(core.metadata.artist.as_deref(), Some("Frame"));
+    assert_eq!(core.metadata.artist.as_deref(), Some("帧"));
 }
 
 #[test]

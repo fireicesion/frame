@@ -126,7 +126,7 @@ fn recovery_prompt_has_safe_focus_trap_and_escape_defers_without_starting() {
         let mut app = TestAppContext::single();
         let (root, cx) = window(&mut app, scale);
         assert!(cx.debug_bounds("recovery-dialog").is_some());
-        assert_eq!(focus_label(cx), "Restore queue");
+        assert_eq!(focus_label(cx), "恢复队列");
         let bounds = ["recovery-cancel", "recovery-later", "recovery-restore"]
             .map(|id| cx.debug_bounds(id).unwrap());
         for bounds in bounds {
@@ -137,18 +137,18 @@ fn recovery_prompt_has_safe_focus_trap_and_escape_defers_without_starting() {
         for pair in bounds.windows(2) {
             assert!(pair[0].right() <= pair[1].left() || pair[0].bottom() <= pair[1].top());
         }
-        for expected in ["Discard queue", "Cancel", "Later", "Restore queue"] {
+        for expected in ["清空队列", "取消", "稍后", "恢复队列"] {
             press(cx, "tab");
             assert_eq!(focus_label(cx), expected);
         }
         press(cx, "shift-tab");
-        assert_eq!(focus_label(cx), "Later");
+        assert_eq!(focus_label(cx), "稍后");
         cx.update(|window, _| {
             let tree = window.a11y_tree().unwrap();
             let (_, dialog) = tree
                 .nodes
                 .iter()
-                .find(|(_, node)| node.label() == Some("Restore prepared queue?"))
+                .find(|(_, node)| node.label() == Some("恢复已准备的队列？"))
                 .unwrap();
             assert_eq!(dialog.role(), gpui::Role::Dialog);
             assert!(
@@ -186,7 +186,7 @@ fn invalid_recovery_notice_offers_cancel_and_continue_and_keeps_writer_disabled(
     crate::app::prompts::tests::assert_ghost_action(cx, "recovery-cancel");
     assert!(cx.debug_bounds("recovery-discard").is_none());
     assert!(cx.debug_bounds("recovery-restore").is_none());
-    assert_eq!(focus_label(cx), "Continue");
+    assert_eq!(focus_label(cx), "继续");
     press(cx, "space");
     assert!(cx.debug_bounds("recovery-dialog").is_none());
     root.read_with(cx, |root, _| assert!(!root.workspace_recovery.ready));
@@ -205,8 +205,8 @@ fn assert_recovery_keeps_focus_over_pending_modal(update: bool) {
         cx.notify();
     });
     draw(cx);
-    assert_eq!(focus_label(cx), "Restore queue");
-    for expected in ["Discard queue", "Cancel", "Later"] {
+    assert_eq!(focus_label(cx), "恢复队列");
+    for expected in ["清空队列", "取消", "稍后"] {
         press(cx, "tab");
         assert_eq!(focus_label(cx), expected);
         root.update(cx, |_, cx| cx.notify());
@@ -221,7 +221,7 @@ fn assert_recovery_keeps_focus_over_pending_modal(update: bool) {
             .filter(|(_, node)| matches!(node.role(), gpui::Role::Dialog | gpui::Role::AlertDialog))
             .collect::<Vec<_>>();
         assert_eq!(dialogs.len(), 1);
-        assert_eq!(dialogs[0].1.label(), Some("Restore prepared queue?"));
+        assert_eq!(dialogs[0].1.label(), Some("恢复已准备的队列？"));
     });
     root.read_with(cx, |root, _| {
         if update {
@@ -239,9 +239,9 @@ fn assert_recovery_keeps_focus_over_pending_modal(update: bool) {
     assert_eq!(
         focus_label(cx),
         if update {
-            "Close update dialog"
+            "关闭更新对话框"
         } else {
-            "Close settings"
+            "关闭设置"
         }
     );
 }
@@ -293,14 +293,14 @@ fn recovery_loading_focus_moves_to_restore_when_the_saved_queue_is_ready() {
         cx.notify();
     });
     draw(cx);
-    assert_eq!(focus_label(cx), "Loading saved queue…");
+    assert_eq!(focus_label(cx), "正在加载已保存的队列…");
     root.update(cx, |root, cx| {
         root.workspace_recovery.loading = false;
         root.workspace_recovery.pending = Some(prepared_snapshot());
         cx.notify();
     });
     draw(cx);
-    assert_eq!(focus_label(cx), "Restore queue");
+    assert_eq!(focus_label(cx), "恢复队列");
 }
 
 #[test]
@@ -345,7 +345,7 @@ fn recovery_restore_close_and_later_resolve_or_preserve_the_real_store() {
                 "restore" => press(cx, "enter"),
                 "close-keyboard" => {
                     press(cx, "tab");
-                    assert_eq!(focus_label(cx), "Discard queue");
+                    assert_eq!(focus_label(cx), "清空队列");
                     press(cx, "enter");
                 }
                 "close-pointer" | "later" | "cancel" => {

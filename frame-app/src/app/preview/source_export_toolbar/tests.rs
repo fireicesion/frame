@@ -282,14 +282,14 @@ fn source_frame_toolbar_cancel_stays_in_place_and_only_terminal_errors_open_a_di
         let mut app = TestAppContext::single();
         let (root, cx) = window(&mut app, ColorTheme::Dark, ScalePreset::Percent100);
         let before = cx.debug_bounds("source-frame-export").unwrap();
-        tab_to(cx, "Export source frame");
+        tab_to(cx, "导出源画面帧");
         press(cx, "enter");
         let id = cx.update(|_, cx| {
             cx.global::<SourceFrameRequests>().exports.borrow()[0]
                 .id
                 .clone()
         });
-        assert_eq!(focused_label(cx).as_deref(), Some("Cancel export"));
+        assert_eq!(focused_label(cx).as_deref(), Some("取消导出"));
         assert_eq!(cx.debug_bounds("source-frame-export"), Some(before));
         assert!(cx.debug_bounds("source-frame-dialog").is_none());
         press(cx, "enter");
@@ -312,16 +312,16 @@ fn source_frame_toolbar_cancel_stays_in_place_and_only_terminal_errors_open_a_di
         draw(cx);
         assert!(cx.debug_bounds("source-frame-open").is_none());
         if error {
-            assert_eq!(focused_label(cx).as_deref(), Some("Cancel"));
+            assert_eq!(focused_label(cx).as_deref(), Some("取消"));
             press(cx, "tab");
             assert_eq!(
                 focused_label(cx).as_deref(),
-                Some("Close source frame dialog")
+                Some("关闭源画面帧对话框")
             );
             press(cx, "tab");
-            assert_eq!(focused_label(cx).as_deref(), Some("Cancel"));
+            assert_eq!(focused_label(cx).as_deref(), Some("取消"));
             press(cx, "escape");
-            assert_eq!(focused_label(cx).as_deref(), Some("Export source frame"));
+            assert_eq!(focused_label(cx).as_deref(), Some("导出源画面帧"));
         }
         assert!(cx.debug_bounds("source-frame-dialog").is_none());
         assert_eq!(cx.debug_bounds("source-frame-export"), Some(before));
@@ -360,9 +360,9 @@ fn source_frame_result_reveal_and_open_survive_source_removal_and_dialog_dismiss
     });
     draw(cx);
     assert!(cx.debug_bounds("preview-panel").is_none());
-    tab_to(cx, "Show in folder");
+    tab_to(cx, "在文件夹中显示");
     press(cx, "enter");
-    tab_to(cx, "Open image");
+    tab_to(cx, "打开图像");
     press(cx, "enter");
     cx.update(|_, cx| {
         assert_eq!(
@@ -428,13 +428,13 @@ fn source_frame_result_dialog_keeps_its_content_during_animated_exit() {
             .iter()
             .find(|(_, node)| node.role() == gpui::Role::Dialog)
             .unwrap();
-        assert_eq!(dialog.label(), Some("Source frame saved"));
+        assert_eq!(dialog.label(), Some("源画面帧已保存"));
         assert_eq!(dialog.description(), Some("frame.png"));
         assert!(
             !tree
                 .nodes
                 .iter()
-                .any(|(_, node)| node.label() == Some("Exporting source frame…"))
+                .any(|(_, node)| node.label() == Some("正在导出源画面帧…"))
         );
     });
     let final_bounds = cx.debug_bounds("source-frame-dialog").unwrap();
@@ -456,7 +456,7 @@ fn source_frame_result_dialog_keeps_its_content_during_animated_exit() {
     cx.set_transition_time(now + Duration::from_millis(200));
     draw(cx);
     assert!(cx.debug_bounds("source-frame-dialog").is_none());
-    assert_eq!(focused_label(cx).as_deref(), Some("Export source frame"));
+    assert_eq!(focused_label(cx).as_deref(), Some("导出源画面帧"));
     root.read_with(cx, |root, _| {
         assert!(root.preview_ui.source_export.result.is_some());
     });
@@ -475,7 +475,7 @@ fn source_frame_ui_keyboard_starts_a_frozen_source_request() {
                 paused: true,
             });
     });
-    tab_to(cx, "Export source frame");
+    tab_to(cx, "导出源画面帧");
     cx.executor()
         .advance_clock(std::time::Duration::from_millis(700));
     draw(cx);
@@ -495,7 +495,7 @@ fn source_frame_ui_keyboard_starts_a_frozen_source_request() {
             &root.file_queue.selected_file().unwrap().path
         ))
     );
-    assert_eq!(focused_label(cx).as_deref(), Some("Cancel export"));
+    assert_eq!(focused_label(cx).as_deref(), Some("取消导出"));
 }
 
 #[test]
@@ -512,7 +512,7 @@ fn source_frame_ui_cancel_uses_the_dedicated_attempt() {
     );
     let controller = root.update(cx, |root, _| test_support::begin(root, request));
     draw(cx);
-    tab_to(cx, "Cancel export");
+    tab_to(cx, "取消导出");
     press(cx, "enter");
     assert!(
         controller.is_cancelled("ui-export"),
@@ -547,7 +547,7 @@ fn source_frame_ui_open_uses_the_actual_result_after_output_settings_change() {
         ));
     });
     draw(cx);
-    tab_to(cx, "Open image");
+    tab_to(cx, "打开图像");
     press(cx, "enter");
     let opened = cx.update(|_, cx| cx.global::<SourceFrameRequests>().opened.borrow().clone());
     std::fs::remove_file(&path).unwrap();
@@ -589,14 +589,14 @@ fn source_frame_ui_open_reports_a_missing_result_without_changing_the_queue() {
     });
     let before = root.read_with(cx, |root, _| root.file_queue.files().to_vec());
     draw(cx);
-    tab_to(cx, "Open image");
+    tab_to(cx, "打开图像");
     press(cx, "enter");
     cx.update(|window, _| {
         let tree = window.a11y_tree().unwrap();
         let (_, prompt) = tree
             .nodes
             .iter()
-            .find(|(_, node)| node.label() == Some("Source frame not found"))
+            .find(|(_, node)| node.label() == Some("找不到源画面帧"))
             .expect("missing result dialog");
         assert!(
             prompt
@@ -610,7 +610,7 @@ fn source_frame_ui_open_reports_a_missing_result_without_changing_the_queue() {
         .expect("custom prompt Close action");
     cx.simulate_click(close.center(), gpui::Modifiers::default());
     draw(cx);
-    assert_eq!(focused_label(cx).as_deref(), Some("Open image"));
+    assert_eq!(focused_label(cx).as_deref(), Some("打开图像"));
     assert_eq!(
         root.read_with(cx, |root, _| root.file_queue.files().to_vec()),
         before
@@ -644,7 +644,7 @@ fn source_frame_ui_keeps_actions_when_the_preview_disappears() {
             cx.debug_bounds("source-frame-export").is_some(),
             "Cancel must remain reachable outside the preview"
         );
-        tab_to(cx, "Cancel export");
+        tab_to(cx, "取消导出");
         press(cx, "enter");
         assert!(controller.is_cancelled("detached-export"));
         cx.update(|window, _| {
@@ -700,7 +700,7 @@ fn source_frame_export_control_is_a_named_icon_inside_the_viewport_toolbar() {
                 serde_json::from_str(&window.debug_a11y_tree_json().unwrap()).unwrap()
             });
             assert!(tree["nodes"].as_object().unwrap().values().any(|node| {
-                node["aria"]["label"] == "Export source frame"
+                node["aria"]["label"] == "导出源画面帧"
                     && node["aria"]["description"]
                         .as_str()
                         .is_some_and(|description| {
@@ -742,7 +742,7 @@ fn source_frame_export_icon_is_hidden_when_the_source_cannot_export() {
                     .unwrap()
                     .nodes
                     .iter()
-                    .any(|(_, node)| node.label() == Some("Export source frame"))
+                    .any(|(_, node)| node.label() == Some("导出源画面帧"))
             );
         });
     }
@@ -780,7 +780,7 @@ fn source_frame_export_icon_remains_available_when_transform_tools_are_hidden() 
         assert!(button.left() >= viewport.left() && button.top() >= viewport.top());
         assert!(button.right() <= viewport.right() && button.bottom() <= viewport.bottom());
         assert!(cx.debug_bounds("preview-tool-rotate").is_none());
-        tab_to(cx, "Export source frame");
+        tab_to(cx, "导出源画面帧");
         press(cx, "enter");
         cx.update(|_, cx| assert_eq!(cx.global::<SourceFrameRequests>().exports.borrow().len(), 1));
     }

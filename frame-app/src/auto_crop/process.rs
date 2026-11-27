@@ -49,7 +49,7 @@ pub(super) fn analyze_window(
         .0
         .stderr
         .take()
-        .ok_or_else(|| AutoCropError::Failed("No analysis output.".into()))?;
+        .ok_or_else(|| AutoCropError::Failed("无分析输出。".into()))?;
     let (width, height) = (request.width, request.height);
     let reader = std::thread::spawn(move || capture(stderr, width, height));
     let status = loop {
@@ -69,7 +69,7 @@ pub(super) fn analyze_window(
     drop(child);
     let captured = reader
         .join()
-        .map_err(|_| AutoCropError::Failed("Could not read analysis output.".into()))?;
+        .map_err(|_| AutoCropError::Failed("无法读取分析输出。".into()))?;
     let status = status?;
     if !status.success() {
         return Err(AutoCropError::Failed(if captured.diagnostic.is_empty() {

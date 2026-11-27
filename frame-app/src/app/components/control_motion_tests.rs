@@ -67,7 +67,7 @@ impl gpui::Render for MotionView {
                     FrameTextInputSpec {
                         id: "motion-control",
                         value: "",
-                        placeholder: "Preset label",
+                        placeholder: "预设标签",
                         disabled: false,
                         focus: None,
                         kind: FrameTextInputKind::PresetName,
@@ -78,14 +78,14 @@ impl gpui::Render for MotionView {
                 ),
                 Control::Item => frame_list_item(
                     "motion-control",
-                    "Preset",
+                    "预设",
                     selected,
                     true,
                     palette,
                     window,
                     cx,
                 )
-                .child("Preset"),
+                .child("预设"),
             }
             .debug_selector(|| "motion-control".to_owned());
             div()

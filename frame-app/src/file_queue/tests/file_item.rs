@@ -110,7 +110,7 @@ fn error_row_state_uses_red_tone() {
     let mut file = FileItem::from_path("1", "/tmp/video.mp4", 10);
     file.status = FileStatus::Error;
 
-    assert_eq!(file.row_state_label(), "error");
+    assert_eq!(file.row_state_label(), "错误");
     assert_eq!(file.row_state_tone(), FileStateTone::Red);
 }
 

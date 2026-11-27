@@ -146,7 +146,7 @@ pub(in crate::app) fn app_settings_drawer(
                 .debug_selector(|| "app-settings-panel".to_owned())
                 .role(gpui::Role::Dialog)
                 .aria_modal(true)
-                .aria_label("Settings")
+                .aria_label("设置")
                 .track_focus(props.panel_focus)
                 .tab_stop(false)
                 .absolute()
@@ -186,11 +186,11 @@ pub(in crate::app) fn app_settings_drawer(
                         .text_size(theme::ui_rem(theme::TEXT_UI_BASE_SIZE))
                         .font_weight(theme::TEXT_WEIGHT_MEDIUM)
                         .text_color(color(palette.text_primary))
-                        .child(theme::ui_text("Settings"))
+                        .child(theme::ui_text("设置"))
                         .child(
                             app_settings_close_button(
                                 "app-settings-close",
-                                "Close settings",
+                                "关闭设置",
                                 true,
                                 props.close_focus,
                                 palette,
@@ -247,7 +247,7 @@ pub(in crate::app) fn app_settings_drawer(
                                     cx,
                                 ))
                                 .child(
-                                    settings_section("Max concurrency", palette)
+                                    settings_section("最大并发数", palette)
                                         .child(app_settings_concurrency_control(
                                             props.draft_max_concurrency,
                                             draft_is_dirty,
@@ -258,7 +258,7 @@ pub(in crate::app) fn app_settings_drawer(
                                             cx,
                                         ))
                                         .child(settings_hint_text(
-                                            "Controls how many queued conversions can run at the same time.",
+                                            "控制可同时运行的排队转换数量。",
                                             palette,
                                         )),
                                 )
@@ -315,15 +315,15 @@ pub(in crate::app) fn app_settings_output_directory_section(
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
     let selected_path = default_output_directory
-        .unwrap_or("No folder selected")
+        .unwrap_or("未选择文件夹")
         .to_string();
     let button_label = if default_output_directory.is_some() {
-        "Change default output folder"
+        "更改默认输出文件夹"
     } else {
-        "Choose default output folder"
+        "选择默认输出文件夹"
     };
 
-    let mut section = settings_section("Output folder", palette)
+    let mut section = settings_section("输出文件夹", palette)
         .child(
             frame_text_button_with_focus(
                 "app-settings-output-directory",
@@ -451,7 +451,7 @@ pub(in crate::app) fn app_settings_apply_button(
 ) -> gpui::Stateful<gpui::Div> {
     frame_text_button(
         "app-settings-max-concurrency-apply",
-        "Apply",
+        "应用",
         if palette.is_light() {
             ButtonVariant::Accent
         } else {

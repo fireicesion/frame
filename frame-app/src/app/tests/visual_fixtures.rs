@@ -223,7 +223,7 @@ fn settings_source_fixture_opens_source_tab_with_ready_metadata() {
                     *title,
             })
             .collect::<Vec<_>>(),
-        ["File information", "Video stream"]
+        ["文件信息", "视频流"]
     );
 }
 

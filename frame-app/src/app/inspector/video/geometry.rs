@@ -24,7 +24,7 @@ pub(in crate::app) fn settings_video_resolution_section(
     window: &mut Window,
     cx: &mut Context<FrameRoot>,
 ) -> gpui::Div {
-    let mut section = settings_field("Resolution", palette).child(settings_resolution_grid(
+    let mut section = settings_field("分辨率", palette).child(settings_resolution_grid(
         config,
         settings_disabled,
         palette,
@@ -74,7 +74,7 @@ pub(in crate::app) fn settings_resolution_grid(
             },
         ));
     }
-    frame_option_tabs("resolution-tabs", "Resolution", grid, palette, window, cx)
+    frame_option_tabs("resolution-tabs", "分辨率", grid, palette, window, cx)
 }
 
 pub(super) fn settings_custom_dimensions_grid(
@@ -96,7 +96,7 @@ pub(super) fn settings_custom_dimensions_grid(
                 .flex()
                 .flex_col()
                 .gap_1()
-                .child(settings_field_label("Width", palette))
+                .child(settings_field_label("宽度", palette))
                 .child(frame_text_input(
                     FrameTextInputSpec {
                         id: "settings-video-width-field",
@@ -116,7 +116,7 @@ pub(super) fn settings_custom_dimensions_grid(
                 .flex()
                 .flex_col()
                 .gap_1()
-                .child(settings_field_label("Height", palette))
+                .child(settings_field_label("高度", palette))
                 .child(frame_text_input(
                     FrameTextInputSpec {
                         id: "settings-video-height-field",
@@ -162,14 +162,14 @@ pub(in crate::app) fn settings_video_scaling_section(
     }
     let grid = frame_option_field(
         "video-scaling-select",
-        "Scaling algorithm",
+        "缩放算法",
         grid,
         palette,
         window,
         cx,
     );
 
-    settings_field("Scaling algorithm", palette).child(grid)
+    settings_field("缩放算法", palette).child(grid)
 }
 
 pub(in crate::app) fn settings_video_fps_section(
@@ -198,9 +198,9 @@ pub(in crate::app) fn settings_video_fps_section(
             },
         ));
     }
-    let grid = frame_option_field("video-fps-select", "Framerate", grid, palette, window, cx);
+    let grid = frame_option_field("video-fps-select", "帧率", grid, palette, window, cx);
 
-    settings_field("Framerate", palette).child(grid)
+    settings_field("帧率", palette).child(grid)
 }
 
 pub(in crate::app) fn settings_video_gif_colors_section(
@@ -230,14 +230,14 @@ pub(in crate::app) fn settings_video_gif_colors_section(
     }
     let grid = frame_option_field(
         "video-gif-colors-select",
-        "Palette colors",
+        "调色板颜色",
         grid,
         palette,
         window,
         cx,
     );
 
-    settings_field("Palette colors", palette).child(grid)
+    settings_field("调色板颜色", palette).child(grid)
 }
 
 pub(in crate::app) fn settings_video_gif_dither_section(
@@ -269,14 +269,14 @@ pub(in crate::app) fn settings_video_gif_dither_section(
     }
     let list = frame_option_field(
         "video-gif-dither-select",
-        "Dithering",
+        "抖动",
         list,
         palette,
         window,
         cx,
     );
 
-    settings_field("Dithering", palette).child(list)
+    settings_field("抖动", palette).child(list)
 }
 
 pub(super) fn settings_video_gif_loop_section(
@@ -287,7 +287,7 @@ pub(super) fn settings_video_gif_loop_section(
     window: &Window,
     cx: &Context<FrameRoot>,
 ) -> gpui::Div {
-    settings_field("Loop count", palette)
+    settings_field("循环次数", palette)
         .child(frame_text_input(
             FrameTextInputSpec {
                 id: "settings-gif-loop-field",
@@ -301,5 +301,5 @@ pub(super) fn settings_video_gif_loop_section(
             window,
             cx,
         ))
-        .child(settings_hint_text("Use 0 for infinite looping.", palette))
+        .child(settings_hint_text("使用 0 表示无限循环。", palette))
 }

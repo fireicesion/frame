@@ -17,9 +17,9 @@ pub(super) fn settings_subtitle_file_button(
 ) -> gpui::Stateful<gpui::Div> {
     let (id, label) = match mode {
         SettingsSubtitleMode::Selectable => {
-            ("settings-subtitle-add-external", "Add subtitle files")
+            ("settings-subtitle-add-external", "添加字幕文件")
         }
-        SettingsSubtitleMode::BurnIn => ("settings-subtitle-burn-file", "Add subtitle file"),
+        SettingsSubtitleMode::BurnIn => ("settings-subtitle-burn-file", "添加字幕文件"),
     };
     frame_text_button_inner(
         id,

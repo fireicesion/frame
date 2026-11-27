@@ -38,7 +38,7 @@ fn subtitle_font_keyboard_selection_skips_disabled_options() {
             is_disabled: true,
         },
         SubtitleFontOption {
-            name: "Gamma".to_string(),
+            name: "伽马".to_string(),
             is_selected: false,
             is_disabled: false,
         },
@@ -53,7 +53,7 @@ fn subtitle_font_keyboard_selection_skips_disabled_options() {
 
     assert_eq!(
         down_index.map(|index| options[index].name.as_str()),
-        Some("Gamma")
+        Some("伽马")
     );
     assert_eq!(up_index.map(|index| options[index].name.as_str()), None);
 }

@@ -98,13 +98,13 @@ pub(super) fn welcome_view(
                                 .line_height(gpui::relative(1.4))
                                 .font_weight(theme::TEXT_WEIGHT_MEDIUM)
                                 .text_color(color(palette.text_primary))
-                                .child(theme::ui_text("Open media to start")),
+                                .child(theme::ui_text("打开媒体以开始")),
                         )
                         .child(
                             div()
                                 .text_size(theme::ui_rem(theme::TEXT_UI_BASE_SIZE))
                                 .text_color(color(palette.text_muted))
-                                .child(theme::ui_text("Convert video, audio, and images.")),
+                                .child(theme::ui_text("转换视频、音频和图像。")),
                         ),
                 )
                 .child(
@@ -116,8 +116,8 @@ pub(super) fn welcome_view(
                             action_button(
                                 "welcome-open-file",
                                 assets::ICON_FILE_IMPORT,
-                                Some("Open file"),
-                                "Open file",
+                                Some("打开文件"),
+                                "打开文件",
                                 ButtonVariant::Primary,
                                 true,
                                 palette,
@@ -138,8 +138,8 @@ pub(super) fn welcome_view(
                             action_button(
                                 "welcome-open-folder",
                                 assets::ICON_FOLDER_IMPORT,
-                                Some("Open folder"),
-                                "Open folder",
+                                Some("打开文件夹"),
+                                "打开文件夹",
                                 ButtonVariant::Secondary,
                                 true,
                                 palette,
@@ -160,7 +160,7 @@ pub(super) fn welcome_view(
                     div()
                         .text_size(theme::ui_rem(theme::TEXT_UI_BASE_SIZE))
                         .text_color(color(palette.text_muted))
-                        .child(theme::ui_text("Or drop files here")),
+                        .child(theme::ui_text("或将文件拖放到此处")),
                 ),
         )
 }
@@ -196,7 +196,7 @@ fn empty_settings_panel(palette: &'static theme::ThemePalette) -> gpui::Div {
                 .text_size(theme::ui_rem(theme::TEXT_UI_BASE_SIZE))
                 .text_color(color(palette.text_muted))
                 .child(theme::ui_text(
-                    "Select an item from the queue to access configuration",
+                    "从队列中选择一项以访问配置",
                 )),
         )
 }

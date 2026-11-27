@@ -101,7 +101,7 @@ pub(in crate::app) fn preview_overlay_layer(
 
     if state.overlay.overlay_mode {
         let media = state.media;
-        layer = apply_accessible_button(layer, "Move overlay image", true, palette)
+        layer = apply_accessible_button(layer, "移动叠加图像", true, palette)
             .aria_description(overlay_keyboard_description())
             .on_key_down(
                 cx.listener(move |root, event: &gpui::KeyDownEvent, window, cx| {
@@ -327,7 +327,7 @@ pub(super) const fn overlay_handle_id(handle: OverlayDragHandle) -> &'static str
 
 pub(super) const fn overlay_handle_label(handle: OverlayDragHandle) -> &'static str {
     match handle {
-        OverlayDragHandle::Move => "Move overlay image",
+        OverlayDragHandle::Move => "移动叠加图像",
         OverlayDragHandle::NorthWest => "Resize overlay top left corner",
         OverlayDragHandle::NorthEast => "Resize overlay top right corner",
         OverlayDragHandle::SouthEast => "Resize overlay bottom right corner",

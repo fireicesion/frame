@@ -23,7 +23,7 @@ const UPDATE_PUBLIC_KEY_ENV: &str = "FRAME_UPDATE_PUBLIC_KEY";
 pub fn build_update_client(channel: UpdateChannel) -> Result<UpdateClient, UpdateError> {
     if cfg!(feature = "qa-harness") {
         return Err(UpdateError::Disabled(
-            "Updates are disabled in this QA build.".to_string(),
+            "此 QA 版本中已禁用更新。".to_string(),
         ));
     }
     let public_keys = configured_public_keys();
@@ -47,7 +47,7 @@ pub fn build_update_client(channel: UpdateChannel) -> Result<UpdateClient, Updat
 #[must_use]
 pub fn updates_disabled_explanation() -> Option<String> {
     if cfg!(feature = "qa-harness") {
-        return Some("Updates are disabled in this QA build.".to_string());
+        return Some("此 QA 版本中已禁用更新。".to_string());
     }
     if let Some(explanation) = std::env::var(UPDATE_EXPLANATION_ENV)
         .ok()
@@ -109,7 +109,7 @@ fn package_manager_update_explanation(
 ) -> Option<String> {
     if flatpak_runtime {
         Some(
-            "This Flatpak build is managed by Flatpak. Install updates through Flatpak or Flathub."
+            "此 Flatpak 版本由 Flatpak 管理。请通过 Flatpak 或 Flathub 安装更新。"
                 .to_string(),
         )
     } else if appimage_runtime {
@@ -171,7 +171,7 @@ mod tests {
         assert_eq!(
             package_manager_update_explanation(false, true),
             Some(
-                "This Flatpak build is managed by Flatpak. Install updates through Flatpak or Flathub."
+                "此 Flatpak 版本由 Flatpak 管理。请通过 Flatpak 或 Flathub 安装更新。"
                     .to_string()
             )
         );
@@ -182,7 +182,7 @@ mod tests {
         assert_eq!(
             package_manager_update_explanation(true, true),
             Some(
-                "This Flatpak build is managed by Flatpak. Install updates through Flatpak or Flathub."
+                "此 Flatpak 版本由 Flatpak 管理。请通过 Flatpak 或 Flathub 安装更新。"
                     .to_string()
             )
         );

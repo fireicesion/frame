@@ -52,9 +52,9 @@ pub(in crate::app) fn preview_play_button(
         "preview-playback-toggle",
         icon,
         if state.playback.is_playing() {
-            "Pause preview"
+            "暂停预览"
         } else {
-            "Play preview"
+            "播放预览"
         },
         None,
         enabled,

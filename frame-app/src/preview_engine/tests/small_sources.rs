@@ -95,7 +95,7 @@ fn tiny_video(path: &std::path::Path, png: &std::path::Path) {
     let status = crate::process_launch::status(
         Command::new(crate::runtime_binaries::ffmpeg_executable()).args([
             "-v",
-            "error",
+            "错误",
             "-y",
             "-loop",
             "1",

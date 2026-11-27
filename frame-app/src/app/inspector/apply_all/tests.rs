@@ -81,7 +81,7 @@ fn batch_preserves_source_bound_state_and_all_non_config_fields_without_persiste
         ("cancelling", FileStatus::Cancelling, SourceKind::Video),
         ("completed", FileStatus::Completed, SourceKind::Video),
         ("loading", FileStatus::Idle, SourceKind::Video),
-        ("error", FileStatus::Idle, SourceKind::Video),
+        ("错误", FileStatus::Idle, SourceKind::Video),
     ] {
         add_target(&mut root, id, status, kind);
     }
@@ -96,7 +96,7 @@ fn batch_preserves_source_bound_state_and_all_non_config_fields_without_persiste
         .selected_audio_tracks
         .clear();
     root.source_metadata.mark_loading("loading");
-    root.source_metadata.mark_error("error", "unavailable");
+    root.source_metadata.mark_error("错误", "unavailable");
     let donor = &mut root.file_queue.file_by_id_mut("donor").unwrap().config;
     donor.crop = Some(crate::settings::CropSettings {
         enabled: true,
@@ -236,7 +236,7 @@ fn snapshot_freezes_donor_settings_and_targets_but_rechecks_current_source_state
 #[test]
 fn removed_replaced_loading_locked_donor_or_updater_cancels_whole_snapshot() {
     for scenario in [
-        "removed", "replaced", "loading", "error", "queued", "updater",
+        "removed", "replaced", "loading", "错误", "queued", "updater",
     ] {
         let mut root = batch_root();
         add_target(&mut root, "target", FileStatus::Idle, SourceKind::Video);
@@ -249,7 +249,7 @@ fn removed_replaced_loading_locked_donor_or_updater_cancels_whole_snapshot() {
                 root.file_queue.file_by_id_mut("donor").unwrap().path = "/tmp/reimport.mov".into();
             }
             "loading" => root.source_metadata.mark_loading("donor"),
-            "error" => root.source_metadata.mark_error("donor", "unavailable"),
+            "错误" => root.source_metadata.mark_error("donor", "unavailable"),
             "queued" => {
                 root.file_queue.file_by_id_mut("donor").unwrap().status = FileStatus::Queued;
             }

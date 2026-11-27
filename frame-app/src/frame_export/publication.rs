@@ -62,7 +62,7 @@ fn write_stage(
     let written = (|| {
         for chunk in bytes.chunks(64 * 1024) {
             if controller.is_cancelled(&request.id) {
-                return Err(std::io::Error::other("Source frame export cancelled"));
+                return Err(std::io::Error::other("源画面帧导出已取消"));
             }
             file.write_all(chunk)?;
         }

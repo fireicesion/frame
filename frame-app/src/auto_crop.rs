@@ -26,17 +26,17 @@ pub struct DetectedCrop {
 
 #[derive(Clone, Debug, Eq, PartialEq, thiserror::Error)]
 pub enum AutoCropError {
-    #[error("The video dimensions or duration are unavailable.")]
+    #[error("视频尺寸或时长不可用。")]
     InvalidInput,
-    #[error("Auto crop was cancelled.")]
+    #[error("自动裁剪已取消。")]
     Cancelled,
-    #[error("Auto crop took too long. Try a shorter selection or crop manually.")]
+    #[error("自动裁剪耗时过长。请缩短选区或手动裁剪。")]
     TimedOut,
     #[error("FFmpeg could not be started: {0}")]
     Unavailable(String),
     #[error("FFmpeg could not analyze this video: {0}")]
     Failed(String),
-    #[error("No reliable crop was found. Adjust the crop manually.")]
+    #[error("未找到可靠的裁剪区域。请手动调整裁剪。")]
     NoReliableCrop,
 }
 

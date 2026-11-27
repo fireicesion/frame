@@ -18,7 +18,7 @@ fn mp4_copy_option_explains_the_mp3_sample_rate_requirement() {
     assert!(mp4.is_disabled);
     assert_eq!(
         mp4.disabled_reason,
-        Some("MP4 needs MP3 audio at 16 kHz or higher")
+        Some("MP4 需要 16 kHz 或更高的 MP3 音频")
     );
     metadata.audio_tracks[0].sample_rate = Some("16000".to_string());
     assert!(is_container_compatible_for_stream_copy(
@@ -198,7 +198,7 @@ fn output_container_options_disable_video_targets_for_audio_sources() {
 
     assert_eq!(
         mp4.disabled_reason,
-        Some("Video container unavailable for audio sources")
+        Some("音频源不使用视频容器")
     );
 }
 
@@ -210,7 +210,7 @@ fn output_container_options_disable_all_when_settings_are_locked() {
     assert!(
         options
             .iter()
-            .all(|option| option.disabled_reason == Some("Locked"))
+            .all(|option| option.disabled_reason == Some("已锁定"))
     );
 }
 

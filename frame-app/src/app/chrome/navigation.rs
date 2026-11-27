@@ -28,11 +28,11 @@ pub(in crate::app) fn titlebar_navigation(
         .id("titlebar-main-view-tabs")
         .debug_selector(|| "titlebar-main-view-tabs".to_owned())
         .role(gpui::Role::TabList)
-        .aria_label("Main view")
+        .aria_label("主视图")
         .child(indicator.background(palette))
         .child(titlebar_segment(
             assets::ICON_LAYOUT_LIST,
-            "Workspace",
+            "工作区",
             ActiveView::Workspace,
             &focuses,
             palette,
@@ -41,7 +41,7 @@ pub(in crate::app) fn titlebar_navigation(
         ))
         .child(titlebar_segment(
             assets::ICON_TERMINAL,
-            "Logs",
+            "日志",
             ActiveView::Logs,
             &focuses,
             palette,

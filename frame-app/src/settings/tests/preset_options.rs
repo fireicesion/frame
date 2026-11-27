@@ -151,7 +151,7 @@ fn preset_options_mark_balanced_mp4_applied_by_default() {
     let options = preset_options(&ConversionConfig::default(), &presets, None);
 
     assert!(options[0].is_selected);
-    assert_eq!(options[0].status, Some("Applied"));
+    assert_eq!(options[0].status, Some("已应用"));
 }
 
 #[test]
@@ -299,7 +299,7 @@ fn create_custom_preset_omits_source_specific_track_state() {
         ..ConversionConfig::default()
     };
 
-    let preset = create_custom_preset("custom-1".to_string(), "Custom", &config);
+    let preset = create_custom_preset("custom-1".to_string(), "自定义", &config);
 
     assert!(preset.config.selected_audio_tracks.is_empty());
     assert!(preset.config.selected_subtitle_tracks.is_empty());

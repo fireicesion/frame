@@ -19,7 +19,7 @@ fn audio_fixture(milliseconds: u32) -> PathBuf {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-y",
                 "-f",
                 "lavfi",
@@ -151,7 +151,7 @@ fn ffmpeg_audio_drain_does_not_end_a_longer_video() {
             .args([
                 "-hide_banner",
                 "-loglevel",
-                "error",
+                "错误",
                 "-y",
                 "-f",
                 "lavfi",

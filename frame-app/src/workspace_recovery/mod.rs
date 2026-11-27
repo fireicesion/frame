@@ -9,9 +9,9 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum RecoveryError {
-    #[error("Workspace recovery is unavailable in this environment.")]
+    #[error("此环境不提供工作区恢复。")]
     Unavailable,
-    #[error("Another Frame window owns workspace recovery for this profile.")]
+    #[error("另一个 Frame 窗口拥有此配置文件的工作区恢复。")]
     ProfileInUse,
     #[error("Could not read or save workspace recovery: {0}")]
     Io(#[from] io::Error),
@@ -19,13 +19,13 @@ pub enum RecoveryError {
     Json(#[from] serde_json::Error),
     #[error("Unsupported workspace recovery version {0}.")]
     UnsupportedVersion(u32),
-    #[error("Workspace recovery exceeds its size limit.")]
+    #[error("工作区恢复超出大小限制。")]
     TooLarge,
     #[error("Invalid workspace recovery: {0}")]
     Invalid(&'static str),
-    #[error("The recovery snapshot has not been resolved yet.")]
+    #[error("恢复快照尚未解析。")]
     Unresolved,
-    #[error("A newer recovery snapshot has already been saved.")]
+    #[error("已保存较新的恢复快照。")]
     StaleRevision,
 }
 

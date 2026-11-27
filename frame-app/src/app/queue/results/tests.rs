@@ -165,7 +165,7 @@ fn completed_actions_open_the_published_path_and_preserve_existing_controls() {
                 assert_eq!(control.intersect(&row), control);
             }
             let before = root.read_with(cx, |root, _| root.file_queue.files().to_vec());
-            tab_to(cx, "Open result");
+            tab_to(cx, "打开结果");
             press(cx, "enter");
             let reveal = cx
                 .debug_bounds("file-row-action-reveal-result-source")
@@ -206,15 +206,15 @@ fn missing_result_reports_its_path_without_changing_completion_or_losing_focus()
     );
     std::fs::remove_file(&output).unwrap();
     let before = root.read_with(cx, |root, _| root.file_queue.files().to_vec());
-    tab_to(cx, "Open result");
+    tab_to(cx, "打开结果");
     press(cx, "enter");
     let (title, detail) = pending_prompt(cx).expect("visible missing-result error");
-    assert_eq!(title, "Result file not found");
+    assert_eq!(title, "找不到结果文件");
     assert!(detail.contains(output.to_str().unwrap()));
-    assert!(detail.contains("Convert again"));
-    answer_prompt(cx, "Cancel");
+    assert!(detail.contains("再次转换"));
+    answer_prompt(cx, "取消");
     draw(cx);
-    assert_eq!(focused_label(cx).as_deref(), Some("Open result"));
+    assert_eq!(focused_label(cx).as_deref(), Some("打开结果"));
     assert!(cx.update(|_, cx| cx.global::<ResultRequests>().0.borrow().is_empty()));
     assert_eq!(
         root.read_with(cx, |root, _| root.file_queue.files().to_vec()),
@@ -233,7 +233,7 @@ fn retry_hides_result_controls_and_returns_focus_to_available_row_action() {
         cx.debug_bounds("file-row-action-open-result-source")
             .is_some()
     );
-    tab_to(cx, "Show result in folder");
+    tab_to(cx, "在文件夹中显示结果");
     root.update(cx, |root, cx| {
         assert!(root.prepare_file_for_reconversion("source"));
         cx.notify();
@@ -247,6 +247,6 @@ fn retry_hides_result_controls_and_returns_focus_to_available_row_action() {
         cx.debug_bounds("file-row-action-reveal-result-source")
             .is_none()
     );
-    assert_eq!(focused_label(cx).as_deref(), Some("Remove file"));
+    assert_eq!(focused_label(cx).as_deref(), Some("移除文件"));
     assert!(cx.update(|_, cx| cx.global::<ResultRequests>().0.borrow().is_empty()));
 }

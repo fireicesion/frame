@@ -122,7 +122,7 @@ impl FrameRoot {
         }
         let Some(value) = self.parsed_max_concurrency_draft() else {
             self.settings_ui.max_concurrency_error =
-                Some("Enter a whole number greater than zero.".to_string());
+                Some("请输入大于零的整数。".to_string());
             return false;
         };
 

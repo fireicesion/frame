@@ -38,15 +38,15 @@ impl Failure {
     pub fn user_error(&self) -> ConversionError {
         let message = match self {
             Self::Limit(_) => {
-                "Audio verification reached its limit. Try a shorter segment or choose Re-encode."
+                "音频校验已达上限。请缩短片段或选择重新编码。"
             }
             Self::Pending(_) => {
-                "Audio verification is still stopping. Wait a moment and try again."
+                "音频校验仍在停止。请稍候重试。"
             }
             Self::Invalid(_) => {
-                "Could not verify the copied ALAC audio. Try again or choose Re-encode."
+                "无法校验复制的 ALAC 音频。请重试或选择重新编码。"
             }
-            Self::Cancelled => "Audio verification was cancelled.",
+            Self::Cancelled => "音频校验已取消。",
         };
         ConversionError::Worker(message.into())
     }

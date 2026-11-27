@@ -264,7 +264,7 @@ mod tests {
             self.root.update(cx, |_, cx| {
                 let slider = frame_slider(
                     "probe",
-                    "Quality",
+                    "质量",
                     0.5,
                     self.disabled,
                     theme::palette(crate::appearance::ColorTheme::Dark),

@@ -255,8 +255,8 @@ mod tests {
             let transport = frame_core::types::TransportStreamMetadata {
                 packet_size: Some(188),
                 program_id: Some(1),
-                service_name: Some("Service".to_string()),
-                service_provider: Some("Provider".to_string()),
+                service_name: Some("服务".to_string()),
+                service_provider: Some("提供者".to_string()),
             };
             let metadata = source_metadata_from_probe(ProbeMetadata {
                 transport_stream: Some(transport.clone()),
@@ -278,8 +278,8 @@ mod tests {
                     channels: "2".to_string(),
                     channel_layout: Some("stereo".to_string()),
                     language: Some("eng".to_string()),
-                    label: Some("Main".to_string()),
-                    metadata_title: Some("Genuine source title".to_string()),
+                    label: Some("主".to_string()),
+                    metadata_title: Some("真实源标题".to_string()),
                     bitrate_kbps: Some(192.0),
                     sample_rate: Some("48000".to_string()),
                 }],
@@ -291,7 +291,7 @@ mod tests {
                 Some("mov,mp4,m4a,3gp,3g2,mj2")
             );
             assert_eq!(metadata.audio_tracks[0].codec_tag, Some(0x6134_706d));
-            assert_eq!(metadata.audio_tracks[0].label.as_deref(), Some("Main"));
+            assert_eq!(metadata.audio_tracks[0].label.as_deref(), Some("主"));
             assert_eq!(metadata.audio_tracks[0].channels.as_deref(), Some("2"));
             assert_eq!(
                 metadata.audio_tracks[0].channel_layout.as_deref(),
@@ -306,7 +306,7 @@ mod tests {
                     index: 2,
                     codec: "subrip".to_string(),
                     language: Some("eng".to_string()),
-                    label: Some("Captions".to_string()),
+                    label: Some("字幕".to_string()),
                 }],
                 ..ProbeMetadata::default()
             });
@@ -314,20 +314,20 @@ mod tests {
             assert_eq!(metadata.subtitle_tracks[0].codec, "subrip");
             assert_eq!(
                 metadata.subtitle_tracks[0].label.as_deref(),
-                Some("Captions")
+                Some("字幕")
             );
         }
 
         #[test]
         fn track_names_do_not_alias_global_title_or_leak_to_unnamed_streams() {
             for global in [
-                serde_json::json!({"name":"Global name"}),
-                serde_json::json!({"title":"Global title","name":"Global name"}),
-                serde_json::json!({"title":"","name":"Global name"}),
+                serde_json::json!({"name":"全局名称"}),
+                serde_json::json!({"title":"全局标题","name":"全局名称"}),
+                serde_json::json!({"title":"","name":"全局名称"}),
             ] {
                 let value = serde_json::json!({"format":{"tags":global},"streams":[
-                    {"index":1,"codec_type":"audio","codec_name":"aac","tags":{"name":"Main audio","language":"pol"}},
-                    {"index":2,"codec_type":"subtitle","codec_name":"mov_text","tags":{"name":"Captions","language":"eng"}},
+                    {"index":1,"codec_type":"audio","codec_name":"aac","tags":{"name":"主音频","language":"pol"}},
+                    {"index":2,"codec_type":"subtitle","codec_name":"mov_text","tags":{"name":"字幕","language":"eng"}},
                     {"index":3,"codec_type":"subtitle","codec_name":"mov_text"}
                 ]});
                 let probe =
@@ -340,12 +340,12 @@ mod tests {
                 );
                 assert_eq!(
                     metadata.audio_tracks[0].label.as_deref(),
-                    Some("Main audio")
+                    Some("主音频")
                 );
                 assert_eq!(metadata.audio_tracks[0].language.as_deref(), Some("pol"));
                 assert_eq!(
                     metadata.subtitle_tracks[0].label.as_deref(),
-                    Some("Captions")
+                    Some("字幕")
                 );
                 assert_eq!(metadata.subtitle_tracks[0].language.as_deref(), Some("eng"));
                 assert!(metadata.subtitle_tracks[1].label.is_none());
@@ -356,18 +356,18 @@ mod tests {
         fn maps_format_tags_for_metadata_placeholders() {
             let metadata = source_metadata_from_probe(ProbeMetadata {
                 tags: Some(FfprobeTags {
-                    title: Some("Original Title".to_string()),
-                    artist: Some("Frame".to_string()),
-                    comment: Some("Original Comment".to_string()),
+                    title: Some("原始标题".to_string()),
+                    artist: Some("帧".to_string()),
+                    comment: Some("原始评论".to_string()),
                     ..FfprobeTags::default()
                 }),
                 ..ProbeMetadata::default()
             });
 
             let tags = metadata.tags.as_ref().expect("tags should be mapped");
-            assert_eq!(tags.title.as_deref(), Some("Original Title"));
-            assert_eq!(tags.artist.as_deref(), Some("Frame"));
-            assert_eq!(tags.comment.as_deref(), Some("Original Comment"));
+            assert_eq!(tags.title.as_deref(), Some("原始标题"));
+            assert_eq!(tags.artist.as_deref(), Some("帧"));
+            assert_eq!(tags.comment.as_deref(), Some("原始评论"));
         }
     }
 

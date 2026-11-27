@@ -101,7 +101,7 @@ pub(in crate::app) fn frame_select_field(
     let display = choices
         .iter()
         .find(|choice| choice.item.selected)
-        .map_or_else(|| "Select…".to_owned(), |choice| choice.display.clone());
+        .map_or_else(|| "选择…".to_owned(), |choice| choice.display.clone());
     let items = choices.iter().map(|choice| choice.item.clone()).collect();
     frame_select_control(
         FrameSelectProps {

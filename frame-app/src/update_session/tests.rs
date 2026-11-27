@@ -139,7 +139,7 @@ fn stable_statuses_restore_with_normalized_progress_and_errors() {
     let mut completed = FileItem::from_os_path("completed", &completed_path);
     completed.status = FileStatus::Completed;
     completed.progress_percent = 12;
-    let mut error = FileItem::from_os_path("error", &error_path);
+    let mut error = FileItem::from_os_path("错误", &error_path);
     error.status = FileStatus::Error;
     error.progress_percent = 91;
     error.conversion_error = Some("encoder failed".to_string());

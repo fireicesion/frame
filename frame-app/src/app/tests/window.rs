@@ -70,5 +70,5 @@ fn sets_the_native_window_title() {
         .as_ref()
         .expect("Frame should configure native titlebar metadata");
 
-    assert_eq!(titlebar.title.as_deref(), Some("Frame"));
+    assert_eq!(titlebar.title.as_deref(), Some("帧"));
 }

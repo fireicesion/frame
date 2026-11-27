@@ -24,7 +24,7 @@ pub enum SourceFrameExportOutcome {
 fn check_environment(flatpak: bool) -> Result<(), ConversionError> {
     if flatpak {
         return Err(ConversionError::InvalidInput(
-            "Source frame export is unavailable in this installation".into(),
+            "此安装中不提供源画面帧导出".into(),
         ));
     }
     Ok(())
@@ -102,10 +102,10 @@ fn run_export(
         })
         .map_err(|error| {
             let reason = match error.reason {
-                StopReason::TimedOut => "Source frame export timed out".to_owned(),
-                StopReason::Cancelled => "Source frame export cancelled".to_owned(),
+                StopReason::TimedOut => "源画面帧导出超时".to_owned(),
+                StopReason::Cancelled => "源画面帧导出已取消".to_owned(),
                 StopReason::CleanupInProgress => {
-                    "Source frame cleanup is still in progress; retry shortly".to_owned()
+                    "源画面帧清理仍在进行中；请稍后重试".to_owned()
                 }
                 StopReason::Io(message) => format!("Could not run source frame export: {message}"),
             };
@@ -129,7 +129,7 @@ fn run_export(
     }
     if output.stdout.bytes.is_empty() {
         return Err(ConversionError::Worker(
-            "No source frame exists at or after this position".into(),
+            "此位置或之后不存在源画面帧".into(),
         ));
     }
     validation::validate_png(&output.stdout.bytes, DECODED_LIMIT)?;

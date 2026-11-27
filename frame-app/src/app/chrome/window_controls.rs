@@ -41,7 +41,7 @@ pub(in crate::app) fn windows_window_controls(
             titlebar_window_button(
                 "titlebar-windows-minimize",
                 assets::ICON_MINUS,
-                "Minimize window",
+                "最小化窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_WINDOWS_WINDOW_ICON_SIZE,
                     width: TITLEBAR_WINDOWS_WINDOW_BUTTON_WIDTH,
@@ -63,7 +63,7 @@ pub(in crate::app) fn windows_window_controls(
             titlebar_window_button(
                 "titlebar-windows-maximize",
                 assets::ICON_SQUARE,
-                "Maximize window",
+                "最大化窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_WINDOWS_WINDOW_MAX_ICON_SIZE,
                     width: TITLEBAR_WINDOWS_WINDOW_BUTTON_WIDTH,
@@ -85,7 +85,7 @@ pub(in crate::app) fn windows_window_controls(
             titlebar_window_button(
                 "titlebar-windows-close",
                 assets::ICON_CLOSE,
-                "Close window",
+                "关闭窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_WINDOWS_WINDOW_ICON_SIZE,
                     width: TITLEBAR_WINDOWS_WINDOW_BUTTON_WIDTH,
@@ -124,7 +124,7 @@ pub(in crate::app) fn linux_window_controls(
             titlebar_window_button(
                 "titlebar-linux-minimize",
                 assets::ICON_MINUS,
-                "Minimize window",
+                "最小化窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_ACTION_ICON_SIZE,
                     width: TITLEBAR_LINUX_WINDOW_BUTTON_SIZE,
@@ -146,7 +146,7 @@ pub(in crate::app) fn linux_window_controls(
             titlebar_window_button(
                 "titlebar-linux-maximize",
                 assets::ICON_SQUARE,
-                "Maximize window",
+                "最大化窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_ACTION_ICON_SIZE,
                     width: TITLEBAR_LINUX_WINDOW_BUTTON_SIZE,
@@ -168,7 +168,7 @@ pub(in crate::app) fn linux_window_controls(
             titlebar_window_button(
                 "titlebar-linux-close",
                 assets::ICON_CLOSE,
-                "Close window",
+                "关闭窗口",
                 TitlebarWindowButtonMetrics {
                     icon_size: TITLEBAR_ACTION_ICON_SIZE,
                     width: TITLEBAR_LINUX_WINDOW_BUTTON_SIZE,

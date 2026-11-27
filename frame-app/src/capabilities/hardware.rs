@@ -98,12 +98,12 @@ impl HardwareReason {
     #[must_use]
     pub const fn caption(self) -> &'static str {
         match self {
-            Self::NotChecked => "Encoder availability not checked",
-            Self::InitializationFailed => "Encoder could not start",
-            Self::TimedOut => "Encoder check timed out",
-            Self::Cancelled => "Encoder check cancelled",
-            Self::LaunchFailed => "Encoder check could not start",
-            Self::IncompleteProof => "Encoder check did not finish",
+            Self::NotChecked => "尚未检查编码器可用性",
+            Self::InitializationFailed => "编码器无法启动",
+            Self::TimedOut => "编码器检查超时",
+            Self::Cancelled => "编码器检查已取消",
+            Self::LaunchFailed => "编码器检查无法启动",
+            Self::IncompleteProof => "编码器检查未完成",
             Self::CleanupPending => "Previous encoder check is still stopping",
             Self::RuntimeChanged => "FFmpeg changed during the check",
         }
@@ -209,7 +209,7 @@ fn probe_args(policy: HardwareProbePolicy) -> Vec<std::ffi::OsString> {
     let mut args: Vec<_> = [
         "-hide_banner",
         "-loglevel",
-        "error",
+        "错误",
         "-nostdin",
         "-nostats",
         "-progress",
